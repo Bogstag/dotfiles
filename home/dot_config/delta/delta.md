@@ -49,11 +49,11 @@ Available placeholders are "{timestamp}", "{author}", and "{commit}".
 
 \[default: "{timestamp:<15} {author:<15.14} {commit:<8}"\]
 
-`--blame-palette <COLORS>`
-Background colors used for git blame lines (space-separated
+`--blame-palette <COLOURS>`
+Background colours used for git blame lines (space-separated
 string).
 
-Lines added by the same commit are painted with the same color; colors are recycled as needed.
+Lines added by the same commit are painted with the same color; colours are recycled as needed.
 
 `--blame-separator-format <FMT>`
 Separator between the blame format and the code section of a git
@@ -114,7 +114,7 @@ See STYLES section. The style 'omit' can be used to remove the commit hash line 
 \[default: raw\]
 
 `--dark`
-Use default colors appropriate for a dark terminal background.
+Use default colours appropriate for a dark terminal background.
 
 For more control, see the style options and --syntax-theme.
 
@@ -128,10 +128,10 @@ It will typically make sense to set this in the per-repository config file '.git
 
 `--detect-dark-light <DETECT_DARK_LIGHT>`
 Detect whether or not the terminal is dark or light by querying for
-its colors.
+its colours.
 
 Ignored if either `--dark` or `--light` is specified.
-Querying the terminal for its colors requires "exclusive" access since delta reads/writes
+Querying the terminal for its colours requires "exclusive" access since delta reads/writes
 from the terminal and enables/disables raw mode.
 This causes race conditions with pagers such as less when they are attached to the same terminal as delta.
 This is usually only an issue when the output is manually piped to a pager.
@@ -141,8 +141,8 @@ started _after_ the color is detected. `auto` tries to account for these situati
 The `--color-only` option is treated as an indicator that delta is used as `interactive.diffFilter`.
 In this case the color is queried from the terminal even though the output is redirected.
 
-Possible values: - auto: Only query the terminal for its colors if the output is
-not redirected - always: Always query the terminal for its colors - never: Never query the terminal for its colors
+Possible values: - auto: Only query the terminal for its colours if the output is
+not redirected - always: Always query the terminal for its colours - never: Never query the terminal for its colours
 
 \[default: auto\]
 
@@ -170,7 +170,7 @@ Emulate diff-so-fancy.
 `--diff-stat-align-width <N>`
 Width allocated for file paths in a diff stat section.
 
-If a relativized file path exceeds this width then the diff stat will be misaligned.
+If a relativised file path exceeds this width then the diff stat will be misaligned.
 
 \[default: 48\]
 
@@ -298,7 +298,7 @@ Separator symbol printed after the file path and line number in
 grep output.
 
 Defaults to ":" for both match and context lines, since many
-terminal emulators recognize constructs like "/path/to/file:7:".
+terminal emulators recognise constructs like "/path/to/file:7:".
 However, standard grep output uses "-" for context lines: set this
 option to "keep" to keep the original separator symbols.
 
@@ -395,10 +395,10 @@ to indicate wrapped lines. See STYLES section.
 Kill-switch for --color-moved support.
 
 Whether to examine ANSI color escape sequences in raw lines
-received from Git and handle lines colored in certain ways
+received from Git and handle lines coloured in certain ways
 specially. This is on by default: it is how Delta supports Git's
 --color-moved feature. Set this to "false" to disable this
-behavior.
+behaviour.
 
 \[default: true\]
 \[possible values: true, false\]
@@ -410,7 +410,7 @@ By default, delta does not emit any prefix, so code can be copied
 directly from delta's output.
 
 `--light`
-Use default colors appropriate for a light terminal background.
+Use default colours appropriate for a light terminal background.
 
 For more control, see the style options and --syntax-theme.
 
@@ -600,15 +600,15 @@ Used only if --minus-style has no background color.
 \[default: "normal auto"\]
 
 `--minus-emph-style <STYLE>`
-Style string for emphasized sections of removed lines.
+Style string for emphasised sections of removed lines.
 
 See STYLES section.
 
 \[default: "normal auto"\]
 
 `--minus-non-emph-style <STYLE>`
-Style string for non-emphasized sections of removed lines that have
-an emphasized section.
+Style string for non-emphasised sections of removed lines that have
+an emphasised section.
 
 See STYLES section.
 
@@ -659,7 +659,7 @@ can be used to help identify input style strings to use with
 map-styles.
 
 `--plus-emph-style <STYLE>`
-Style string for emphasized sections of added lines.
+Style string for emphasised sections of added lines.
 
 See STYLES section.
 
@@ -673,8 +673,8 @@ Used only if --plus-style has no background color.
 \[default: "normal auto"\]
 
 `--plus-non-emph-style <STYLE>`
-Style string for non-emphasized sections of added lines that have
-an emphasized section.
+Style string for non-emphasised sections of added lines that have
+an emphasised section.
 
 See STYLES section.
 
@@ -705,17 +705,17 @@ For example, a unified diff heading, a rename, or a chmod.
 
 \[default: "⟶ "\]
 
-`--show-colors`
-Show available named colors.
+`--show-colours`
+Show available named colours.
 
-In addition to named colors, arbitrary colors can be specified
-using RGB hex codes. See COLORS section.
+In addition to named colours, arbitrary colours can be specified
+using RGB hex codes. See COLOURS section.
 
 `--show-config`
 Display the active values for all Delta options.
 
 Style string options are displayed with foreground and background
-colors. This can be used to experiment with colors by combining
+colours. This can be used to experiment with colours by combining
 this option with other options such as --minus-style, --zero-style,
 --plus-style, --light, --dark, etc.
 
@@ -767,7 +767,7 @@ Options are auto, always, and never. "auto" means that delta will
 emit 24-bit color codes if the environment variable COLORTERM has
 the value "truecolor" or "24bit". If your terminal application (the
 application you use to enter commands at a shell prompt) supports
-24 bit colors, then it probably already sets this environment
+24 bit colours, then it probably already sets this environment
 variable, in which case you don't need to do anything.
 
 \[default: auto\]
@@ -788,8 +788,8 @@ Examples: "72" (exactly 72 characters), "-2" (auto-detected
 terminal width minus 2). An expression such as "74-2" is also valid
 (equivalent to 72 but may be useful if the caller has a variable
 holding the value "74"). Use --width=variable to extend decorations
-and background colors to the end of the text only. Otherwise
-background colors extend to the full terminal width.
+and background colours to the end of the text only. Otherwise
+background colours extend to the full terminal width.
 
 `--word-diff-regex <REGEX>`
 Regular expression defining a 'word' in within-line diff algorithm.
@@ -891,7 +891,7 @@ A feature name may not contain whitespace. You can activate multiple features:
 
 ```gitconfig
 \[delta\]
-features = my-highlight-styles-colors-feature my-line-number-styles-feature
+features = my-highlight-styles-colours-feature my-line-number-styles-feature
 ```
 
 If more than one feature sets the same option, the last one wins.
@@ -924,7 +924,7 @@ Here is an example:
 That means: For removed lines, set the foreground (text) color to 'red', make it bold and underlined,
 and set the background color to '#ffeeee'.
 
-See the Colors section below for how to specify a color. In addition to real colors,
+See the Colours section below for how to specify a color. In addition to real colours,
 there are 4 special color names: 'auto', 'normal', 'raw', and 'syntax'.
 
 Here is an example of using special color names together with a single attribute:
@@ -941,25 +941,25 @@ remove the element entirely from the output.
 
 A complete description of the style string syntax follows:
 
-- If the input that delta is receiving already has colors, and you want delta to output those colors unchanged,
-  then use the special style string 'raw'. Otherwise, delta will strip any colors from its input.
-- A style string consists of 0, 1, or 2 colors, together with an arbitrary number of style attributes,
+- If the input that delta is receiving already has colours, and you want delta to output those colours unchanged,
+  then use the special style string 'raw'. Otherwise, delta will strip any colours from its input.
+- A style string consists of 0, 1, or 2 colours, together with an arbitrary number of style attributes,
   all separated by spaces.
 - The first color is the foreground (text) color. The second color is the background color.
   Attributes can go in any position.
 - This means that in order to specify a background color you must also specify a foreground (text) color.
-- If you want delta to choose one of the colors automatically, then use the special color 'auto'.
+- If you want delta to choose one of the colours automatically, then use the special color 'auto'.
   This can be used for both foreground and background.
 - If you want the foreground/background color to be your terminal's foreground/background color,
   then use the special color 'normal'.
 - If you want the foreground text to be syntax-highlighted according to its language, then use the
   special foreground color 'syntax'. This can only be used for the foreground (text).
-- The minimal style specification is the empty string ''. This means: do not apply any colors or
+- The minimal style specification is the empty string ''. This means: do not apply any colours or
   styling to the element in question.
 
-## Colors
+## Colours
 
-There are four ways to specify a color (this section applies to foreground and background colors within a style string):
+There are four ways to specify a color (this section applies to foreground and background colours within a style string):
 
 1. CSS color name
    Any of the 140 color names used in CSS: <https://www.w3schools.com/colors/colors_groups.asp>
@@ -976,16 +976,16 @@ There are four ways to specify a color (this section applies to foreground and b
    Unlike RGB hex codes, ANSI color names are just names: you can choose the exact color that each name corresponds
    to in the settings of your terminal application (the application you use to enter commands at a shell prompt).
    This means that if you use ANSI color names, and you change the color theme used by your terminal, then delta's
-   colors will respond automatically, without needing to change the delta command line.
+   colours will respond automatically, without needing to change the delta command line.
 
    "purple" is accepted as a synonym for "magenta". Color names and codes are case-insensitive.
 
 1. ANSI color number
    An example of using an ANSI color number is: --file-style=28
 
-   There are 256 ANSI color numbers: 0-255. The first 16 are the same as the colors described in the
+   There are 256 ANSI color numbers: 0-255. The first 16 are the same as the colours described in the
    "ANSI color name" section above. See <https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit>.
-   Specifying colors like this is useful if your terminal only supports 256 colors (i.e. doesn't support 24-bit color).
+   Specifying colours like this is useful if your terminal only supports 256 colours (i.e. doesn't support 24-bit color).
 
 ## Line Numbers
 
@@ -993,7 +993,7 @@ To display line numbers, use --line-numbers.
 
 Line numbers are displayed in two columns. Here's what it looks like by default:
 
-```gitconfig1 ⋮  1 │ unchanged line
+```gitconfig ⋮  1 │ unchanged line
 2 ⋮│ removed line
   ⋮  2 │ added line
 ```
@@ -1002,7 +1002,7 @@ In that output, the line numbers for the old (minus) version of the file appear 
 and the line numbers for the new (plus) version of the file appear in the right column. In an unchanged (zero) line,
 both columns contain a line number.
 
-The following options allow the line number display to be customized:
+The following options allow the line number display to be customised:
 
 --line-numbers-left-format: Change the contents of the left column
 --line-numbers-right-format: Change the contents of the right column

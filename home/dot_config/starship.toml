@@ -5,64 +5,34 @@ command_timeout     = 200
 continuation_prompt = " "
 
 format = """
-[╭─](fg:#9a348e bg:#2b2d36)\
+[╭─](fg:section1 bg:bgterm)\
 $shell\
 ${env_var.yazi_level}\
-[](fg:#9a348e bg:#da627d)\
+[](fg:section1 bg:section2)\
 $os\
-[](fg:#da627d bg:#bd93f9)\
+[](fg:section2 bg:section3)\
 $directory\
-[](fg:#bd93f9 bg:#86bbd8)\
+[](fg:section3 bg:section4)\
 $git_branch\
 $git_status\
-[](fg:#86bbd8 bg:#ff79c6)\
+[](fg:section4 bg:section5)\
 $nodejs\
 $golang\
 $python\
 $docker_context\
 $terraform\
-[](fg:#ff79c6 bg:#06969a)\
+[](fg:section5 bg:section6)\
 $mise\
-[](fg:#06969a bg:#33658a)\
+[](fg:section6 bg:section7)\
 $jobs\
-[](fg:#33658a bg:#fca17d)\
+[](fg:section7 bg:section8)\
 $cmd_duration\
-[](fg:#fca17d bg:#50fa7b)\
+[](fg:section8 bg:section9)\
 $time\
-[](fg:#50fa7b bg:#2b2d36)\
+[](fg:section9 bg:bgterm)\
 $line_break\
-[╰─](fg:#9a348e bg:#2b2d36)\
+[╰─](fg:section1 bg:bgterm)\
 $character"""
-
-# format              = """
-# [╭─](fg:#9a348e bg:#2b2d36)\
-# $shell\
-# ${env_var.yazi_level}\
-# [](fg:#9a348e bg:#da627d)\
-# $os\
-# [](fg:#da627d bg:#fca17d)\
-# $directory\
-# [](fg:#fca17d bg:#86bbd8)\
-# $git_branch\
-# $git_status\
-# [](fg:#86bbd8 bg:#ff79c6)\
-# $nodejs\
-# $golang\
-# $python\
-# $docker_context\
-# $terraform\
-# [](fg:#ff79c6 bg:#06969a)\
-# $mise\
-# [](fg:#06969a bg:#33658a)\
-# $jobs\
-# [](fg:#33658a bg:#bd93f9)\
-# $cmd_duration\
-# [](fg:#bd93f9 bg:#50fa7b)\
-# $time\
-# [](fg:#50fa7b bg:#2b2d36)\
-# $line_break\
-# [╰─](fg:#9a348e bg:#2b2d36)\
-# $character"""
 
 # Use the color palette
 palette      = "orlok"
@@ -82,8 +52,8 @@ scan_timeout = 10
 
 [character]
   disabled                  = false
-  error_symbol              = "[](bold fg:red)"
-  success_symbol            = "[](bold fg:green)"
+  error_symbol              = "[](bold fg:error)"
+  success_symbol            = "[](bold fg:success)"
   vimcmd_replace_one_symbol = "[❮](bold fg:purple)"
   vimcmd_replace_symbol     = "[❮](bold fg:purple)"
   vimcmd_symbol             = "[❮](bold fg:green)"
@@ -95,12 +65,12 @@ scan_timeout = 10
   min_time_to_notify = 45000
   show_milliseconds  = false
   show_notifications = false
-  style              = "fg:#000000 bg:#fca17d"
+  style              = "fg:txt bg:section8"
 
 [directory]
   format            = "[ $path ]($style)"
   repo_root_format  = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
-  style             = "fg:#000000 bg:#bd93f9"
+  style             = "fg:txt bg:section3"
   substitutions     = [
     { from = "(/).?[Bb]at(/?)", to = "$1󰭟 $2", regex = true },
     { from = "(/).git(/?)", to = "$1 $2", regex = true },
@@ -165,7 +135,7 @@ scan_timeout = 10
 
 [docker_context]
   format = "[ $symbol( $context) ]($style)"
-  style  = "fg:#000000 bg:#ff79c6"
+  style  = "fg:txt bg:section5"
 
 [elixir]
   disabled = true
@@ -173,7 +143,7 @@ scan_timeout = 10
 [env_var.yazi_level]
   description = "Indicate the shell was launched by `yazi`"
   variable    = "YAZI_LEVEL"
-  style       = "bg:#9a348e fg:#ffffff"
+  style       = "fg:txt bg:section1"
   # 🦆: U+1f986 Duck
   symbol      = " "
   format      = "[ $symbol ]($style)"
@@ -183,7 +153,7 @@ scan_timeout = 10
 
 [git_branch]
   format = "[ $symbol $branch ]($style)"
-  style  = "fg:#000000 bg:#86bbd8"
+  style  = "fg:txt bg:section4"
   symbol = ""
 
 [git_status]
@@ -193,18 +163,18 @@ scan_timeout = 10
   format    = "[ $all_status $ahead_behind ]($style)"
   modified  = " ${count} "
   staged    = " ${count} "
-  style     = "fg:#000000 bg:#86bbd8"
+  style     = "fg:txt bg:section4"
   untracked = " ${count} "
 
 [golang]
   format = "[ $symbol( $version) ]($style)"
-  style  = "fg:#000000 bg:#ff79c6"
+  style  = "fg:txt bg:section5"
   symbol = ""
 
 [jobs]
   format           = "[ $symbol $number](fg:crust bg:comment) ]($style)"
   number_threshold = 1
-  style            = "fg:#ffffff bg:#33658a"
+  style            = "fg:txt bg:section7"
   symbol           = "󰒓"
   symbol_threshold = 1
 
@@ -215,19 +185,19 @@ scan_timeout = 10
   disabled         = false
   format           = "[ $symbol $health ]($style)"
   healthy_symbol   = ""
-  style            = "fg:#000000 bg:#06969a"
+  style            = "fg:txt bg:section6"
   symbol           = "󰭼"
   unhealthy_symbol = ""
 
 [nodejs]
   format = "[ $symbol( $version) ]($style)"
-  style  = "fg:#000000 bg:#ff79c6"
+  style  = "fg:txt bg:section5"
   symbol = ""
 
 [os]
   disabled = false
   format   = "[ $symbol ]($style)"
-  style    = "bg:#da627d fg:#000000"
+  style    = "fg:txt bg:section2"
 
 [os.symbols]
   Alpine   = ""
@@ -237,22 +207,43 @@ scan_timeout = 10
   Windows  = "󰍲"
 
 [palettes.orlok]
-  base    = "#1e1e2e"
-  blue    = "#644ac9"
-  comment = "#6272a4"
-  crust   = "#262935"
-  cyan    = "#8be9fd"
-  green   = "#50fa7b"
-  mantle  = "#181825"
-  pink    = "#ff79c6"
-  purple  = "#bd93f9"
-  red     = "#ff5555"
-  yellow  = "#f1fa8c"
-  # Original crust = "#11111b"
+  green     = "#00ff00"
+  purple    = "#644ac9"
+  yellow    = "#f1fa8c"
+  #
+  white     = "#ffffff"
+  black     = "#000000"
+  #
+  success   = "#50FA7B"
+  error     = "#ff5555"
+  txt       = "#ffffff"
+  #
+  # Pre and Post Sections, 1a1b26
+  bgterm    = "bgterm"
+  section1  = "#d21372"
+  # section1: Shell
+  section2  = "#2b00ea"
+  # section2: OS
+  section3  = "#960069"
+  # section3: Dir
+  section4  = "#1b5e00"
+  # section4: Git
+  section5  = "#8e00bd"
+  # section5: Apps
+  section6  = "#0049f3"
+  # section6: Mise
+  section7  = "#7033ff"
+  # section7: Jobs
+  section8  = "#ce000a"
+  # section8: cmd duration
+  section9  = "#cc00ad"
+  # section9: Time
+  section10 = "#e01160"
+  # section10: Unused
 
 [python]
   format = "[ $symbol( $version)( #$virtualenv) ]($style)"
-  style  = "fg:#000000 bg:#ff79c6"
+  style  = "fg:txt bg:section5"
   symbol = ""
 
 [shell]
@@ -262,18 +253,18 @@ scan_timeout = 10
   format               = "[ $indicator ]($style)"
   powershell_indicator = ""
   pwsh_indicator       = "_"
-  style                = "bg:#9a348e fg:#ffffff"
+  style                = "fg:txt bg:section1"
   unknown_indicator    = ""
 
 [terraform]
   disabled = false
   format   = "[via $symbol $workspace ]($style)"
-  style    = "fg:#000000 bg:#ff79c6"
+  style    = "fg:txt bg:section5"
 
 [time]
   disabled    = false
   format      = "[  $time ]($style)"
-  style       = "fg:#000000 bg:#50fa7b"
+  style       = "fg:txt bg:section9"
   time_format = "%H:%M"
 
 [username]

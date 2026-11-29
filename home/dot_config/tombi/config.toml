@@ -10,7 +10,7 @@ toml-version = "v1.1.0"
   rules = {
     indent-table-key-value-pairs    = true,  # default: false
     key-value-equals-sign-alignment = true,  # default: false
-    line-width                      = 100,   # default: 2
+    line-width                      = 120,   # default: 2
     trailing-comment-alignment      = true   # default: false
     # Defaults
     #   array-bracket-space-width = 0,

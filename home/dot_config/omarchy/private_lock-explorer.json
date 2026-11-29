@@ -12,5 +12,5 @@
   "powerActions": true,
   "tourSeen": true,
   "unlock": "rise",
-  "unlockMs": 6000
+  "unlockMs": 800
 }

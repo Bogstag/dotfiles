@@ -4,7 +4,7 @@
 
 ### Plugins
 
-I used to have a lot of plugins for managing colors in vscode, but now days it have some built ins functions. It have its own color picker, but the preview is to small for me so i still use the Color highlight (`naumovs.color-highlight`) plugin.
+I used to have a lot of plugins for managing colours in vscode, but now days it have some built ins functions. It have its own color picker, but the preview is to small for me so i still use the Color highlight (`naumovs.color-highlight`) plugin.
 
 Color detection at the same time with Color Highlight (CH) and VSCode (VC).
 
@@ -37,6 +37,10 @@ Color detection at the same time with Color Highlight (CH) and VSCode (VC).
 | rgb(0, 0, 0)                      | 🟩              | 🟩     |           |
 | rgb(255 0 221)                    | 🟩              | 🟩     |           |
 | rgb(255, 0, 221)                  | 🟩              | 🟩     |           |
+| rgba(255 0 221 / 0.7)             | 🟩              | 🟩     |           |
+| rgba(0, 180, 216, 0.9)            | 🟩              | 🟩     |           |
+| rgba(0 180 216 0.9)               | 🟥              | 🟩     | No ,      |
+| rgba(0, 180, 216, 90%)            | 🟩              | 🟥     |           |
 | `#ff00dd`                         | 🟩              | 🟥     | \`color\` |
 | hwb(308, 0%, 0%)                  | 🟩              | 🟥     |           |
 | lch(58.6% 100.4 334.0)            | 🟩              | 🟥     |           |
@@ -48,15 +52,12 @@ Color detection at the same time with Color Highlight (CH) and VSCode (VC).
 | lch(100% 100 334 / 20%)           | 🟨 Black text   | 🟥     |           |
 | lch(58.63% 100.42 334.06 / .3)    | 🟨 Black text   | 🟥     |           |
 | oklch(59.690% 0.302 336.105 / .3) | 🟨 Black text   | 🟥     |           |
-| rgb(255 0 221 / 0.3)              | 🟨 Black text   | 🟥     |           |
-| rgb(255 0 221 / 30%)              | 🟨 Black text   | 🟥     |           |
-| rgb(255, 0, 221, 30%)             | 🟨 Black text   | 🟥     |           |
 
 #### Dont work
 
 None of the formats below works, but they are in a correct format (in CSS)
 
-##### Named colors
+##### Named colours
 
 aliceblue
 rebeccapurple
@@ -67,6 +68,13 @@ red
 rgb(from #123456 calc(r + 40) calc(g + 40) b)
 rgb(from green r g b / 0.5)
 rgb(from hwb(120deg 10% 20%) r g calc(b + 200))
+
+##### RGBA (Red, Green, Blue, Alpha)
+
+rgba(3, 4, 94, 1)
+rgba(2, 62, 138, 1)
+rgba(0, 119, 182, 1)
+rgba(0, 150, 199, 0.9)
 
 ##### HSL (Hue, Saturation, Lightness)
 

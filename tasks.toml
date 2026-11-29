@@ -10,10 +10,7 @@
 
 ["HK-Fix"]
   description = "Check changed files and stage them if ok"
-  run         = [
-    "clear",
-    "hk fix --no-fail-fast --unstaged --stage --junit-xml ./tests/hk-fix.junit.xml"
-  ]
+  run         = ["clear", "hk fix --no-fail-fast --unstaged --stage --junit-xml ./tests/hk-fix.junit.xml"]
 
 ["Plan HK-Fix"]
   description = "Generate plan for Check-Stage-unstaged task"
@@ -34,9 +31,6 @@
 ["Plan Pre-Commit"]
   description = "Generate plan for Fix-Stage-unstaged task"
   run         = "mise run HK-Pre-Commit --plan"
-
-["Chezmoi Edit Config"]
-  run = "chezmoi edit-config"
 
 ["format:gotmpl:write"]
   description = "Format go templates"

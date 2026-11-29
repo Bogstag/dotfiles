@@ -23,6 +23,9 @@
   # [tasks.pre-commit]
   #   run = "hk run pre-commit --staged --junit-xml ./tests/mise-pre-commit.junit.xml"
 
+[tasks.pre-commit]
+  run = "hk run pre-commit"
+
 [tools]
   "github:apple/pkl-lsp"          = {
     version    = "latest",
@@ -32,18 +35,19 @@
   }
   "aqua:Kampfkarren/selene/light" = "latest"
   "aqua:owenlamont/ryl"           = "latest"
+  "npm:markdownlint-cli"          = "latest"
+  "packslip:github.com/jdx/fnox"  = "latest"
   actionlint                      = "latest"
   betterleaks                     = "latest"
-  fnox                            = "latest"
   hk                              = "latest"
   ls-lint                         = "latest"
-  markdownlint-cli2               = "latest"
   pkl                             = "latest"
   shellcheck                      = "latest"
   shfmt                           = "latest"
   tombi                           = "latest"
+  usage                           = "latest"
   vite-plus                       = "latest"
-  "npm:markdownlint-cli"          = "latest"
+  zizmor                          = { version = "latest", bin = "zizmor" }
 
 [wrappers.python]
   command = "uv"

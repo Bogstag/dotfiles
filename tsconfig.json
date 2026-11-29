@@ -1,13 +1,18 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "module": "nodenext",
-    "moduleResolution": "nodenext"
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // From vuejs-blog
+    "strict": true,
+    "jsx": "preserve"
   },
   "extends": [
     "@tsconfig/recommended/tsconfig.json",
     "@tsconfig/node-lts/tsconfig.json",
     "@tsconfig/node-ts/tsconfig.json"
   ],
-  "include": [".vitepress/**/*.mts", "vite.config.mts"]
+  // , "vite.config.mts"
+  // "include": [".vitepress/**/*.mts"]
+  "include": ["./.vitepress/**/*"]
 }

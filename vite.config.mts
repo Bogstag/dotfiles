@@ -1,6 +1,5 @@
 import { defineConfig } from "vite-plus";
 
-// Vite+ loads the toolchain configuration through its default export.
 export default defineConfig({
   fmt: {
     allowSeparatedGroups: true,

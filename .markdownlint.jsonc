@@ -196,11 +196,18 @@
   // Lists should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md
   // "MD032": true,
   // endregion
-  // region MD033 no-inline-htm
+  // region MD033 no-inline-html
   // Inline HTML : https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md
   "MD033": {
     // Allowed elements
-    "allowed_elements": ["details", "summary"],
+    "allowed_elements": [
+      "details",
+      "script",
+      "summary",
+      "VPTeamMembers",
+      "VPTeamPage",
+      "VPTeamPageTitle"
+    ],
     // Allowed elements in tables
     "table_allowed_elements": []
   },
@@ -246,14 +253,14 @@
   // endregion
   // region MD041 first-line-heading/first-line-h
   // First line in a file should be a top-level heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md
-  /*   "MD041": {
+  "MD041": {
     // Allow content before first heading
-    "allow_preamble": false,
+    "allow_preamble": true,
     // RegExp for matching title in front matter
     "front_matter_title": "^\\s*title\\s*[:=]",
     // Heading level
-    "level": 1,
-  }, */
+    "level": 1
+  },
   // endregion
   // region MD042 no-empty-link
   // No empty links : https://github.com/DavidAnson/markdownlint/blob/main/doc/md042.md

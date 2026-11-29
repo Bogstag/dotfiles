@@ -89,7 +89,7 @@
   }, */
   // endregion
 
-  // region MD013 line-lengt
+  // region MD013 line-length
   // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
   "MD013": {
     // Number of characters
@@ -111,7 +111,7 @@
   },
   // endregion
 
-  // region MD014 commands-show-outpu
+  // region MD014 commands-show-output
   // Dollar signs used before commands without showing output : https://github.com/DavidAnson/markdownlint/blob/main/doc/md014.md
   // "MD014": true,
   // endregion
@@ -231,7 +231,7 @@
   // Inline HTML : https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md
   "MD033": {
     // Allowed elements
-    "allowed_elements": ["details", "summary"],
+    "allowed_elements": ["details", "summary", "<script setup>"],
     // Allowed elements in tables
     "table_allowed_elements": []
   },
@@ -273,7 +273,7 @@
   // "MD039": true,
   // endregion
 
-  // region MD040 fenced-code-languag
+  // region MD040 fenced-code-language
   // Fenced code blocks should have a language specified : https://github.com/DavidAnson/markdownlint/blob/main/doc/md040.md
   /*   "MD040": {
     // List of languages
@@ -324,7 +324,7 @@
   // endregion
 
   // region MD044 proper-name
-  // Proper names should have the correct capitalization : https://github.com/DavidAnson/markdownlint/blob/main/doc/md044.md
+  // Proper names should have the correct capitalisation : https://github.com/DavidAnson/markdownlint/blob/main/doc/md044.md
   /*   "MD044": {
     // List of proper names
     "names": [],
@@ -340,7 +340,7 @@
   // "MD045": true,
   // endregion
 
-  // region MD046 code-block-styl
+  // region MD046 code-block-style
   // Code block style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md046.md
   "MD046": {
     // Block style
@@ -353,7 +353,7 @@
   // "MD047": true,
   // endregion
 
-  // region MD048 code-fence-styl
+  // region MD048 code-fence-style
   // Code fence style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md048.md
   /*   "MD048": {
     // Code fence style
@@ -361,7 +361,7 @@
   }, */
   // endregion
 
-  // region MD049 emphasis-styl
+  // region MD049 emphasis-style
   // Emphasis style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md049.md
   /*   "MD049": {
     // Emphasis style
@@ -369,7 +369,7 @@
   }, */
   // endregion
 
-  // region MD050 strong-styl
+  // region MD050 strong-style
   // Strong style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md050.md
   /*   "MD050": {
     // Strong style
@@ -405,7 +405,7 @@
   }, */
   // endregion
 
-  // region MD054 link-image-styl
+  // region MD054 link-image-style
   // Link and image style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md
   /*   "MD054": {
     // Allow autolinks
@@ -423,7 +423,7 @@
   }, */
   // endregion
 
-  // region MD055 table-pipe-styl
+  // region MD055 table-pipe-style
   // Table pipe style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md055.md
   /*   "MD055": {
     // Table pipe style
@@ -449,7 +449,7 @@
   }, */
   // endregion
 
-  // region MD060 table-column-styl
+  // region MD060 table-column-style
   // Table column style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md060.md
   "MD060": {
     // Table column style

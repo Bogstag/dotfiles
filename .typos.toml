@@ -45,6 +45,10 @@
   capitalize = "capitalize"
   Color      = "Color"
   summarize  = "summarize"
+  favorites  = "favorites"
+  center     = "center"
+  normalize  = "normalize"
+  catalog    = "catalog"
 
 [type.lua]
   extend-glob = ["**/*.lua"]

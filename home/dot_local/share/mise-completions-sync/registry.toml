@@ -1,15 +1,208 @@
 schema_version = 1
 
+# The registry (`registry.toml`) maps each tool to the command that prints its completion script.
+# The oracle registry: https://github.com/alltuner/mise-completions-sync/blob/main/registry.toml
+
+# More info:
+#   https://mise-completions.alltuner.com/tools/
+#   https://mise-completions.alltuner.com/how-it-works/
+#   https://mise-completions.alltuner.com/changelog/
+
+[patterns]
+  # Most tools share a handful of conventions, so those live in `[patterns]`, where `{}` stands in for the tool name.
+  standard          = { bash = "{} completion bash", powershell = "{} completion powershell" }
+  completions       = {
+    bash       = "{} completions bash",
+    powershell = "{} completion powershell",
+  }
+  gh_style          = {
+    bash       = "{} completion -s bash",
+    powershell = "{} completion -s powershell",
+  }
+  generate_shell    = {
+    bash       = "{} generate-shell-completion bash",
+    powershell = "{} generate-shell-completion powershell",
+  }
+  gen_completions   = {
+    bash       = "{} gen-completions --shell bash",
+    powershell = "{} gen-completions --shell powershell",
+  }
+  completions_flag  = { bash = "{} --completions bash", powershell = "{} --completions powershell" }
+  argcomplete       = {
+    requires   = "pipx:argcomplete",
+    bash       = "register-python-argcomplete -s bash {}",
+    powershell = "register-python-argcomplete -s powershell {}"
+  }
+  generate_complete = { bash = "{} --generate=complete-bash", powershell = "{} --generate=complete-pwsh" }
+
 [tools]
-  # example
-  # graphite-cli = { bash = "gt completion bash" }
-  betterleaks               = { bash = "betterleaks completion bash" }
-  bitwarden-secrets-manager = { bash = "bws completions bash" }
-  chezit                    = { bash = "chezit completion bash" }
-  codex                     = { bash = "codex completion bash" }
-  copilot                   = { bash = "copilot completion bash" }
-  hunk                      = { bash = "hunk completion bash" }
-  ryl                       = { bash = "ryl --generate-completions bash" }
-  tombi                     = { bash = "tombi completion bash" }
-  crush                     = { bash = "crush completion bash" }
-  npm                       = false
+  # My registry – should problems arise, seek help from the all-powerful oracle who guards the all-important, superior registry.
+  betterleaks               = "standard"
+  bitwarden-secrets-manager = { completion_name = "bws", bash = "standard", powershell = "standard" }
+  chezit                    = "standard"
+  codex                     = "standard"
+  copilot                   = "standard"
+  dasel                     = "standard"
+  hunk                      = "standard"
+  ryl                       = {
+    bash       = "ryl --generate-completions bash",
+    powershell = "ryl --generate-completions powershell"
+  }
+  tombi                     = "standard"
+  zizmor                    = { bash = "zizmor --completions bash", powershell = "zizmor --completions powershell" }
+  #
+  # ░█▄█░▀█▀░█▀▀░█▀▀░▀█▀░█▀█░█▀▀
+  # ░█░█░░█░░▀▀█░▀▀█░░█░░█░█░█░█
+  # ░▀░▀░▀▀▀░▀▀▀░▀▀▀░▀▀▀░▀░▀░▀▀▀
+  # cfv       = false
+  # pageres   = false
+  # emoj      = false
+  # worktrunk = false
+  #
+  #
+  # ░█▀█░█▄█░█▀█░█▀▄░█▀▀░█░█░█░█
+  # ░█░█░█░█░█▀█░█▀▄░█░░░█▀█░░█░
+  # ░▀▀▀░▀░▀░▀░▀░▀░▀░▀▀▀░▀░▀░░▀░
+  k9s                       = false                                                                                   # "standard"
+  #
+  # Tool i use that is builtin.
+  # bat = { zsh = "bat --completion zsh", bash = "bat --completion bash", fish = "bat --completion fish" }
+  # chezmoi = "standard"
+  # crush = "standard"
+  # delta = { zsh = "delta --generate-completion zsh", bash = "delta --generate-completion bash", fish = "delta --generate-completion fish" }
+  # fnox = { requires = "usage", bash = "fnox completion bash", powershell = "fnox completion pwsh" }
+  # gh = "gh_style"
+  # gitleaks = "standard"
+  # glow = "standard"
+  # hk = { requires = "usage", zsh = "hk completion zsh", bash = "hk completion bash", fish = "hk completion fish" }
+  # lazygit = "standard"
+  # mise = "standard"
+  # mise-completions-sync = { completion_name = "misecompsync", bash = "misecompsync completion bash", powershell = "misecompsync completion powershell" }
+  # npm = { bash = "npm completion" }
+  # opencode = { zsh = "opencode --completions zsh", bash = "opencode --completions bash", fish = "opencode --completions fish" }
+  # pitchfork = { requires = "usage", zsh = "pitchfork completion zsh", bash = "pitchfork completion bash", fish = "pitchfork completion fish" }
+  # pkl = { bash = "pkl shell-completion bash", fish = "pkl shell-completion fish" }
+  # rclone = { zsh = "rclone completion zsh -", bash = "rclone completion bash -", fish = "rclone completion fish -" }
+  # rg = { zsh = "rg --generate complete-zsh", bash = "rg --generate complete-bash", fish = "rg --generate complete-fish" }
+  # ripgrep = { completion_name = "rg", zsh = "rg --generate complete-zsh", bash = "rg --generate complete-bash", fish = "rg --generate complete-fish" }
+  # ruff = "generate_shell"
+  # starship = "completions"
+  # usage = "completions_flag"
+  # uv = "generate_shell"
+  # uvx = { provided_by = "uv", zsh = "uvx --generate-shell-completion zsh", bash = "uvx --generate-shell-completion bash", fish = "uvx --generate-shell-completion fish" }
+  # ya = { provided_by = "yazi", bundled = true, zsh = "_ya", bash = "ya.bash", fish = "ya.fish" }
+  # yazi = { bundled = true, zsh = "_yazi", bash = "yazi.bash", fish = "yazi.fish" }
+  # yq = "standard"
+  # zoxide = { bundled = true, zsh = "_zoxide", bash = "zoxide.bash", fish = "zoxide.fish" }
+  #
+  #
+  #
+  # ░█▄█░▀█▀░█▀▀░█▀▀░█▀▀░█▀█░█▄█░█▀█░█▀▀░█░█░█▀█░█▀▀
+  # ░█░█░░█░░▀▀█░█▀▀░█░░░█░█░█░█░█▀▀░▀▀█░░█░░█░█░█░░
+  # ░▀░▀░▀▀▀░▀▀▀░▀▀▀░▀▀▀░▀▀▀░▀░▀░▀░░░▀▀▀░░▀░░▀░▀░▀▀▀
+  # ░█▀▄░█▀▀░█▀▀░▀█▀░█▀▀░▀█▀░█▀▄░█░█
+  # ░█▀▄░█▀▀░█░█░░█░░▀▀█░░█░░█▀▄░░█░
+  # ░▀░▀░▀▀▀░▀▀▀░▀▀▀░▀▀▀░░▀░░▀░▀░░▀░
+  # argocd = "standard"
+  # asdf-hishtory = { completion_name = "hishtory", zsh = "hishtory completion zsh", bash = "hishtory completion bash", fish = "hishtory completion fish" }
+  # ast-grep = "completions"
+  # atuin = "gen_completions"
+  # bun = { zsh = "env SHELL=zsh bun completions", bash = "env SHELL=bash bun completions", fish = "env SHELL=fish bun completions" }
+  # cargo = { provided_by = "rust", zsh = "rustup completions zsh cargo", bash = "rustup completions bash cargo" }
+  # cf = { zsh = "cf complete zsh", bash = "cf complete bash", fish = "cf complete fish" }
+  # cilium-hubble = { completion_name = "hubble", zsh = "hubble completion zsh", bash = "hubble completion bash", fish = "hubble completion fish" }
+  # clusterctl = "standard"
+  # cmctl = "standard"
+  # cosign = "standard"
+  # cue = "standard"
+  # dagger = "standard"
+  # deno = "completions"
+  # dive = "standard"
+  # docker-cli = { completion_name = "docker", zsh = "docker completion zsh", bash = "docker completion bash", fish = "docker completion fish" }
+  # dockerfmt = "standard"
+  # doctl = "standard"
+  # doggo = "completions"
+  # dyff = "standard"
+  # fd = { zsh = "fd --gen-completions zsh", bash = "fd --gen-completions bash", fish = "fd --gen-completions fish" }
+  # flux2 = { completion_name = "flux", zsh = "flux completion zsh", bash = "flux completion bash", fish = "flux completion fish" }
+  # flyctl = "standard"
+  # fnox = { requires = "usage", zsh = "fnox completion zsh", bash = "fnox completion bash", fish = "fnox completion fish" }
+  # forgejo-cli = { completion_name = "fj", zsh = "fj completion zsh", bash = "fj completion bash", fish = "fj completion fish" }
+  # fx = { zsh = "fx --comp zsh", bash = "fx --comp bash", fish = "fx --comp fish" }
+  # ghorg = "standard"
+  # glab = "gh_style"
+  # golangci-lint = "standard"
+  # goreleaser = "standard"
+  # grafanactl = "standard"
+  # grype = "standard"
+  # helm = "standard"
+  # herdr = "standard"
+  # hishtory = "standard"
+  # hubble = "standard"
+  # hugo = "standard"
+  # hyperfine = { bundled = true, zsh = "_hyperfine", bash = "hyperfine.bash", fish = "hyperfine.fish" }
+  # ipython = "argcomplete"
+  # istioctl = "standard"
+  # jj = { zsh = "env COMPLETE=zsh jj", bash = "env COMPLETE=bash jj", fish = "env COMPLETE=fish jj" }
+  # jules = "standard"
+  # just = "completions_flag"
+  # k3d = "standard"
+  # killport = { bundled = true, zsh = "_killport", bash = "killport.bash", fish = "killport.fish" }
+  # kind = "standard"
+  # ko = "standard"
+  # kubectl = "standard"
+  # kubectl-ai = "standard"
+  # kubescape = "standard"
+  # kubeseal = { audit_skip = "needs a reachable cluster config even to print completions", zsh = "kubeseal completion zsh", bash = "kubeseal completion bash", fish = "kubeseal completion fish" }
+  # kustomize = "standard"
+  # lefthook = "standard"
+  # linkerd = "standard"
+  # mdbook = "completions"
+  # mermaid-ascii = "standard"
+  # minikube = "standard"
+  # nerdctl = "standard"
+  # nova = "standard"
+  # oc = "standard"
+  # oci = { zsh = "env _OCI_COMPLETE=zsh_source oci", bash = "env _OCI_COMPLETE=bash_source oci", fish = "env _OCI_COMPLETE=fish_source oci" }
+  # openspec = { zsh = "openspec completion generate zsh", bash = "openspec completion generate bash", fish = "openspec completion generate fish" }
+  # oras = "standard"
+  # patool = "argcomplete"
+  # pdm = { zsh = "pdm completion zsh | sed -n '/^#compdef/,$p'", bash = "pdm completion bash", fish = "pdm completion fish" }
+  # pipx = "argcomplete"
+  # pluto = "standard"
+  # pnpm = { zsh = "pnpm completion zsh", bash = "pnpm completion bash" }
+  # podman = "standard"
+  # poetry = "completions"
+  # prek = { zsh = "prek util generate-shell-completion zsh", bash = "prek util generate-shell-completion bash", fish = "prek util generate-shell-completion fish" }
+  # pulumi = "standard"
+  # ratarmount = "argcomplete"
+  # regctl = "standard"
+  # restic = { zsh = "restic generate --zsh-completion -", bash = "restic generate --bash-completion -", fish = "restic generate --fish-completion -" }
+  # rumdl = "completions"
+  # rustup = { provided_by = "rust", zsh = "rustup completions zsh", bash = "rustup completions bash", fish = "rustup completions fish" }
+  # saml2aws = { zsh = "saml2aws --completion-script-zsh", bash = "saml2aws --completion-script-bash" }
+  # scaleway-cli = { completion_name = "scw", bash = "scw autocomplete script shell=bash", fish = "scw autocomplete script shell=fish" }
+  # skaffold = "standard"
+  # sops = { zsh = "sops completion zsh", bash = "sops completion bash" }
+  # step = "standard"
+  # stern = "standard"
+  # syft = "standard"
+  # talosctl = "standard"
+  # task = { zsh = "task --completion zsh", bash = "task --completion bash", fish = "task --completion fish" }
+  # television = { completion_name = "tv", zsh = "tv init zsh", bash = "tv init bash", fish = "tv init fish" }
+  # tilt = "standard"
+  # tlrc = { completion_name = "tldr", bundled = true, zsh = "_tldr", bash = "tldr.bash", fish = "tldr.fish" }
+  # trash = { provided_by = "trash-cli", zsh = "trash --print-completion zsh", bash = "trash --print-completion bash" }
+  # trash-empty = { provided_by = "trash-cli", zsh = "trash-empty --print-completion zsh", bash = "trash-empty --print-completion bash" }
+  # trash-list = { provided_by = "trash-cli", zsh = "trash-list --print-completion zsh", bash = "trash-list --print-completion bash" }
+  # trash-put = { provided_by = "trash-cli", zsh = "trash-put --print-completion zsh", bash = "trash-put --print-completion bash" }
+  # trash-restore = { provided_by = "trash-cli", zsh = "trash-restore --print-completion zsh", bash = "trash-restore --print-completion bash" }
+  # tree-sitter = { zsh = "tree-sitter complete --shell zsh", bash = "tree-sitter complete --shell bash", fish = "tree-sitter complete --shell fish" }
+  # trivy = "standard"
+  # ty = "generate_shell"
+  # velero = "standard"
+  # watchexec = "completions_flag"
+  # whosthere = "standard"
+  # xh = "generate_complete"
+  # zellij = { zsh = "zellij setup --generate-completion zsh", bash = "zellij setup --generate-completion bash", fish = "zellij setup --generate-completion fish" }
+  # zshellcheck = { bundled = true, zsh = "_zshellcheck", bash = "zshellcheck-completion.bash" }
