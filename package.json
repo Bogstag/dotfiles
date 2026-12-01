@@ -18,27 +18,32 @@
   },
   "type": "module",
   "scripts": {
-    "docs:build": "vitepress build .",
-    "docs:dev": "vitepress dev .",
-    "docs:preview": "vitepress preview .",
+    "docs:build": "vitepress build",
+    "docs:dev": "vitepress --open",
+    "docs:preview": "vitepress preview",
+    "docs:serve": "vitepress serve",
     "knip": "knip",
     "vp:check": "vp check",
     "vp:danger": "vp check --fix-dangerously",
-    "vp:fix": "vp check --fix"
+    "vp:fix": "vp check --fix",
+    "vp:staged": "vp staged"
   },
   "devDependencies": {
     "@tsconfig/node-lts": "26.0.1",
     "@tsconfig/node-ts": "23.6.5",
     "@tsconfig/recommended": "1.0.14",
-    "@types/node": "26.6.10",
-    "knip": "6.48.0",
+    "@types/node": "26.6.11",
+    "knip": "6.49.0",
     "typescript": "7.0.2",
     "vite-plus": "1.8.0",
     "vitepress": "1.6.4",
     "vitepress-sidebar": "1.41.0"
   },
+  "optionalDependencies": {
+    "@vitejs/plugin-vue": "*"
+  },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   },
   "devEngines": {
     "packageManager": {

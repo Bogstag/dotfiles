@@ -56,9 +56,9 @@
   command = "code"
 
 [diff]
+  pager = "delta --paging never --config /home/bogge/.config/delta/delta.gitconfig"
   # command = "/home/bogge/.local/share/mise/installs/github-ivankovic-omnidiff/latest/omnidiff"
   # args = ["--color", "always", "{{ `{{ .Destination }}` }}", "{{ `{{ .Target }}` }}"]
-  pager = "delta --paging never"
 
 [merge]
   args    = ["{{ `{{ .Destination }}` }}", "{{ `{{ .Source }}` }}", "{{ `{{ .Target }}` }}"]

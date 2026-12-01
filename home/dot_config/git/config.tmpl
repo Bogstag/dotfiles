@@ -5,30 +5,38 @@
 	br = branch
 	ci = commit
 	st = status
+
 [init]
 	defaultBranch = main
+
 [pull]
 	rebase = true 			# Rebase (instead of merge) on pull
+
 [push]
 	autoSetupRemote = true 	# Automatically set upstream branch on push
+
 [diff]
 	algorithm = histogram  	# Clearer diffs on moved/edited lines
 	colorMoved = plain     	# Highlight moved blocks in diffs
 	mnemonicPrefix = true  	# More intuitive refs in diff output
 	tool = omnidiff			# Not default
+
 [commit]
 	verbose = true         	# Include diff comment in commit message template
 	gpgsign = true
+
 [column]
 	ui = auto 			   	# Output in columns when possible
+
 [branch]
 	sort = -committerdate  	# Sort branches by most recent commit first
+
 [tag]
 	sort = -version:refname	# Sort version numbers as you would expect
+
 [rerere]
 	enabled = true         	# Record and reuse conflict resolutions
 	autoupdate = true       # Apply stored conflict resolutions automatically
-# All above is default
 
 [core]
 	excludesfile = {{ .chezmoi.destDir }}/.gitignore_global
@@ -60,19 +68,6 @@
 
 [gpg "ssh"]
 	allowedSignersFile = {{ .chezmoi.destDir }}/.ssh/allowed_signers
-
-[hook "hk-commit-msg"]
-	# command = test \"${HK:-1}\" = \"0\" || /usr/bin/mise x hk -- hk run commit-msg --from-hook
-	# event = commit-msg
-[hook "hk-pre-commit"]
-	command = test \"${HK:-1}\" = \"0\" || /usr/bin/mise x hk -- hk run pre-commit --from-hook --staged
-	event = pre-commit
-[hook "hk-pre-push"]
-	# command = test \"${HK:-1}\" = \"0\" || /usr/bin/mise x hk -- hk run pre-push --from-hook
-	# event = pre-push
-[hook "hk-prepare-commit-msg"]
-	command = test \"${HK:-1}\" = \"0\" || /usr/bin/mise x hk -- hk run prepare-commit-msg --from-hook
-	event = prepare-commit-msg
 
 [include]
 	path = /home/bogge/.config/delta/delta.gitconfig

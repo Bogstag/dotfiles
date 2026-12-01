@@ -20,7 +20,7 @@
   MISE_COMPLETIONS_SYNC_BASH_DIR = "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
 
 [hooks]
-  postinstall = "misecompsync --shell bash --new-only"
+  # postinstall = "mise run hooks:postinstall"
 
 [plugins]
   eza       = "https://github.com/jdx/vfox-eza.git"
@@ -28,20 +28,12 @@
   vite-plus = "https://github.com/markmals/mise-vite-plus"
 
 [settings]
-  color_theme                         = "dracula"
-  experimental                        = true
-  lockfile                            = false
-  minimum_release_age                 = "1d"
-  upgrade.auto_prune                  = true
-  idiomatic_version_file_enable_tools = [
-    "chezmoi",
-    "go",
-    "goreleaser",
-    "node",
-    "npm",
-    "pre-commit",
-    "python",
-  ]
+  color_theme         = "dracula"
+  experimental        = true
+  lockfile            = false
+  minimum_release_age = "1d"
+  upgrade.auto_prune  = true
+  # idiomatic_version_file_enable_tools = []
 
 [settings.github]
   credential_command  = "gh auth token"
@@ -64,55 +56,64 @@
   show_env   = false
   show_tools = false
 
-  # [task_config]
-  #   includes = ["tasks.toml"]
-
 [tool_alias]
-  go          = "core:go"
-  java        = "core:java"
-  node        = "core:node"
-  python      = "core:python"
-  rust        = "core:rust"
+  go                   = "core:go"
+  java                 = "core:java"
+  node                 = "core:node"
+  python               = "core:python"
+  rust                 = "core:rust"
   #
-  dagu        = "packslip:dagucloud/dagu"
-  fnox        = "packslip:jdx/fnox"
-  hk          = "packslip:jdx/hk"
-  jactionlint = "packslip:jdx/jactionlint"
-  jouet       = "packslip:jdx/jouet"
-  pitchfork   = "packslip:jdx/pitchfork"
-  worktrunk   = "packslip:max-sixty/worktrunk"
+  editorconfig-checker = "github:editorconfig-checker/editorconfig-checker"
+  dagu                 = "packslip:dagucloud/dagu"
+  fnox                 = "packslip:jdx/fnox"
+  hk                   = "packslip:jdx/hk"
+  jactionlint          = "packslip:jdx/jactionlint"
+  jouet                = "packslip:jdx/jouet"
+  pitchfork            = "packslip:jdx/pitchfork"
+  usage                = "packslip:jdx/usage"
+  worktrunk            = "packslip:max-sixty/worktrunk"
 
 [tools]
-  "aqua:Kampfkarren/selene"               = "latest"
+  "aqua:charmbracelet/freeze"             = "latest"
+  "aqua:Kampfkarren/selene/light"         = "latest"
+  "aqua:lasantosr/intelli-shell"          = "latest"
   "aqua:owenlamont/ryl"                   = "latest"
-  "cargo:chezmoi-tui"                     = "latest"
   "github:alltuner/mise-completions-sync" = "latest"
+  "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
   "github:daptify14/chezit"               = { version = "latest", os = ["linux"] }
+  "github:ddddddO/gtree"                  = "latest"
   "github:github/gh-actions-lock"         = { version = "latest", bin = "gh-actions-lock" }
   "github:ivankovic/omnidiff"             = { version = "latest", bin = "omnidiff" }
-  "github:microsoft/apm"                  = { version = "latest", bin = "apm" }
-  7zip                                    = "latest"
+  "npm:emoj"                              = "latest"
+  "npm:markdownlint-cli"                  = "latest"
+  "npm:pageres-cli"                       = "latest"
+  7zip                                    = { version = "latest", bin = ["7zz", "7zzs"] }
   actionlint                              = "latest"
-  age                                     = "latest"
+  age                                     = { version = "latest", bin = ["age", "age-keygen"] }
   betterleaks                             = "latest"
-  bitwarden-secrets-manager               = "latest"
+  bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
   codegraph                               = "latest"
   dagu                                    = "latest"
+  dasel                                   = "latest"
+  edit                                    = "latest"
   editorconfig-checker                    = "latest"
   fnox                                    = "latest"
-  go                                      = "latest"
-  hk                                      = "latest"
+  go                                      = { version = "latest", bin = ["go", "gofmt"] }
+  grex                                    = "latest"
+  hk                                      = { version = "latest", workflow = "release.yml" }
   java                                    = "latest"
-  lua                                     = "latest"
-  lua-language-server                     = "latest"
+  lua                                     = { version = "latest", bin = "lua" }
+  lua-language-server                     = { version = "latest", bin = "lua-language-server" }
   markdownlint-cli2                       = "latest"
-  node                                    = ["lts"]
+  node                                    = { version = "lts", bin = ["node", "npm", "npx"] }
+  oxfmt                                   = "latest"
+  oxlint                                  = "latest"
   pitchfork                               = "latest"
   pkl                                     = "latest"
   python                                  = "latest"
   resvg                                   = "latest"
-  ripgrep                                 = "latest"
+  ripgrep                                 = { version = "latest", bin = "rg" }
   rust                                    = "latest"
   shellcheck                              = "latest"
   shellharden                             = "latest"
@@ -122,6 +123,5 @@
   typos                                   = "latest"
   usage                                   = "latest"
   worktrunk                               = "latest"
-  yazi                                    = "latest"
-  "aqua:charmbracelet/freeze"             = "latest"
-  "npm:markdownlint-cli"                  = "latest"
+  yazi                                    = { version = "latest", bin = ["yazi", "ya"] }
+  zizmor                                  = { version = "latest", bin = "zizmor" }

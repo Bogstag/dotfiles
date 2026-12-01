@@ -44,3 +44,7 @@ hl.monitor({
 -- - 1920x1080@144.00Hz
 -- - 1920x1080@60.00Hz
 --
+-- omacontrol: the internal panel's scale is kept here as well, because
+-- omacontrol: omarchy-hyprland-monitor-clamshell reads this file and puts
+-- omacontrol: the panel back to it every couple of seconds while docked.
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })  -- omacontrol

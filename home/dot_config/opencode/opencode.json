@@ -32,10 +32,7 @@
         "meta-llama/Llama-3.2-1B-Instruct:Q8_0": {
           "name": "Llama-3.2-1B-Instruct-GGUF",
           "family": "llama",
-          "limit": {
-            "context": 128000,
-            "output": 4096
-          }
+          "limit": { "context": 128000, "output": 4096 }
         }
       }
     },
@@ -51,15 +48,8 @@
         "big-pickle": {
           "family": "big-pickle",
           "name": "Big Pickle",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 200000,
-            "input": 160000,
-            "output": 32000
-          },
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 200000, "input": 160000, "output": 32000 },
           "headers": {
             "x-opencode-org-id": "org_01M3FTW4ZN6KVAJKD8E04C63GW"
           }
@@ -67,93 +57,48 @@
         "ling-3.0-flash-fin-free": {
           "family": "ling",
           "name": "Ling 3.0 Flash Fin Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 262144, "output": 32768 }
         },
         "ling-3.1-flash-free": {
           "family": "ling",
           "name": "Ling 3.1 Flash Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 262144, "output": 32768 }
         },
         "longcat-2.5-preview-free": {
           "family": "longcat",
           "name": "LongCat 2.5 Preview Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 131072
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 1000000, "output": 131072 }
         },
         "mimo-v2.6-flash-free": {
           "family": "mimo",
           "name": "MiMo-V2.6-Flash Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 200000, "output": 32000 }
         },
         "muse-spark-1.3-contributor-free": {
           "family": "muse-free",
           "name": "Muse Spark 1.3 Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 1048576, "output": 131072 }
         },
         "nemotron-3-ultra-free": {
           "family": "nemotron-free",
           "name": "Nemotron 3 Ultra Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 128000
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 1000000, "output": 128000 }
         },
         "nemotron-3.5-lightning-free": {
           "family": "nemotron-free",
           "name": "Nemotron 3.5 Lightning Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          }
+          "cost": { "input": 0, "output": 0 },
+          "limit": { "context": 262144, "output": 262144 }
         },
         "space-bunny-free": {
           "name": "Space Bunny Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
+          "cost": { "input": 0, "output": 0 },
           "limit": {
             "context": 1048576,
             "input": 524288,
@@ -162,10 +107,7 @@
         },
         "step-5-preview-free": {
           "name": "Step 5 Preview Free",
-          "cost": {
-            "input": 0,
-            "output": 0
-          },
+          "cost": { "input": 0, "output": 0 },
           "limit": {
             "context": 1000000,
             "input": 1000000,
@@ -182,30 +124,14 @@
         "apiKey": "not-required"
       },
       "models": {
-        "auto-review": {
-          "name": "auto-review"
-        },
-        "gemini-2.5-flash": {
-          "name": "gemini-2.5-flash"
-        },
-        "gemini-3.1-flash-lite": {
-          "name": "gemini-3.1-flash-lite"
-        },
-        "gemini-3.5-flash": {
-          "name": "gemini-3.5-flash"
-        },
-        "gemini-3.5-flash-lite": {
-          "name": "gemini-3.5-flash-lite"
-        },
-        "gemini-3.6-flash": {
-          "name": "gemini-3.6-flash"
-        },
-        "gemma-4-26b-a4b-it": {
-          "name": "gemma-4-26b-a4b-it"
-        },
-        "gemma-4-31b-it": {
-          "name": "gemma-4-31b-it"
-        }
+        "auto-review": { "name": "auto-review" },
+        "gemini-2.5-flash": { "name": "gemini-2.5-flash" },
+        "gemini-3.1-flash-lite": { "name": "gemini-3.1-flash-lite" },
+        "gemini-3.5-flash": { "name": "gemini-3.5-flash" },
+        "gemini-3.5-flash-lite": { "name": "gemini-3.5-flash-lite" },
+        "gemini-3.6-flash": { "name": "gemini-3.6-flash" },
+        "gemma-4-26b-a4b-it": { "name": "gemma-4-26b-a4b-it" },
+        "gemma-4-31b-it": { "name": "gemma-4-31b-it" }
       }
     },
     "aperture-openai": {
@@ -231,9 +157,7 @@
         "google/gemma-4-31b-it:free": {
           "name": "google/gemma-4-31b-it:free"
         },
-        "liquid/lfm-2.5-2.6b:free": {
-          "name": "liquid/lfm-2.5-2.6b:free"
-        },
+        "liquid/lfm-2.5-2.6b:free": { "name": "liquid/lfm-2.5-2.6b:free" },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         },
@@ -249,9 +173,7 @@
         "nvidia/nemotron-3.5-lightning:free": {
           "name": "nvidia/nemotron-3.5-lightning:free"
         },
-        "openrouter/free": {
-          "name": "openrouter/free"
-        },
+        "openrouter/free": { "name": "openrouter/free" },
         "poolside/laguna-s-2.1:free": {
           "name": "poolside/laguna-s-2.1:free"
         },
@@ -274,9 +196,7 @@
         "apiKey": "not-required"
       },
       "models": {
-        "allam-2-7b": {
-          "name": "allam-2-7b"
-        },
+        "allam-2-7b": { "name": "allam-2-7b" },
         "apodex/apodex-1.1-mini:free": {
           "name": "apodex/apodex-1.1-mini:free"
         },
@@ -292,9 +212,7 @@
         "google/gemma-4-31b-it:free": {
           "name": "google/gemma-4-31b-it:free"
         },
-        "liquid/lfm-2.5-2.6b:free": {
-          "name": "liquid/lfm-2.5-2.6b:free"
-        },
+        "liquid/lfm-2.5-2.6b:free": { "name": "liquid/lfm-2.5-2.6b:free" },
         "meta-llama/llama-prompt-guard-2-22m": {
           "name": "meta-llama/llama-prompt-guard-2-22m"
         },
@@ -316,27 +234,19 @@
         "nvidia/nemotron-3.5-lightning:free": {
           "name": "nvidia/nemotron-3.5-lightning:free"
         },
-        "openai/gpt-oss-120b": {
-          "name": "openai/gpt-oss-120b"
-        },
-        "openai/gpt-oss-20b": {
-          "name": "openai/gpt-oss-20b"
-        },
+        "openai/gpt-oss-120b": { "name": "openai/gpt-oss-120b" },
+        "openai/gpt-oss-20b": { "name": "openai/gpt-oss-20b" },
         "openai/gpt-oss-safeguard-20b": {
           "name": "openai/gpt-oss-safeguard-20b"
         },
-        "openrouter/free": {
-          "name": "openrouter/free"
-        },
+        "openrouter/free": { "name": "openrouter/free" },
         "poolside/laguna-s-2.1:free": {
           "name": "poolside/laguna-s-2.1:free"
         },
         "poolside/laguna-xs-2.1:free": {
           "name": "poolside/laguna-xs-2.1:free"
         },
-        "qwen/qwen3.8-27b": {
-          "name": "qwen/qwen3.8-27b"
-        },
+        "qwen/qwen3.8-27b": { "name": "qwen/qwen3.8-27b" },
         "thinkingmachines/inkling-small:free": {
           "name": "thinkingmachines/inkling-small:free"
         },

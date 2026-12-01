@@ -1,0 +1,25 @@
+# Config file for intelli-shell
+# TODO: Config intelli-shell and run intelli-shell init
+# Like IntelliSense, but for shells
+
+# Usage: intelli-shell <COMMAND>
+
+# Commands:
+#   init        Generates the shell integration script
+#   config      Opens the config file in the default editor
+#   logs        Displays logs from the last execution, if they were enabled
+#   new         Bookmarks a new command
+#   search      Search stored commands
+#   replace     Replace the variables of a command
+#   fix         Fix a command that is failing
+#   export      Exports stored user commands and completions to an external location
+#   import      Imports user commands and completions from an external location
+#   tldr        Manages tldr integration
+#   completion  Manages dynamic completions for variables
+#   update      Updates intelli-shell to the latest version if possible, or shows update instructions
+#   changelog   Displays the changelog of the application
+#   help        Print this message or the help of the given subcommand(s)
+
+# Options:
+#   -h, --help     Print help (see more with '--help')
+#   -V, --version  Print version

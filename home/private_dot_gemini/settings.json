@@ -1,17 +1,10 @@
 {
   "mcpServers": {
     "codegraph": {
-      "args": [
-        "serve",
-        "--mcp"
-      ],
+      "args": ["serve", "--mcp"],
       "command": "codegraph",
       "type": "stdio"
     }
   },
-  "security": {
-    "auth": {
-      "selectedType": "gemini-api-key"
-    }
-  }
+  "security": { "auth": { "selectedType": "gemini-api-key" } }
 }

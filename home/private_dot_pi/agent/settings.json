@@ -24,9 +24,7 @@
         { "id": "cohere/north-mini-code:free" },
         { "id": "nvidia/nemotron-3.5-content-safety:free" },
         { "id": "nvidia/nemotron-3-ultra-550b-a55b:free" },
-        {
-          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-        },
+        { "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" },
         { "id": "google/gemma-4-26b-a4b-it:free" },
         { "id": "google/gemma-4-31b-it:free" },
         { "id": "nvidia/nemotron-3-super-120b-a12b:free" },
@@ -64,9 +62,7 @@
         { "id": "cohere/north-mini-code:free" },
         { "id": "nvidia/nemotron-3.5-content-safety:free" },
         { "id": "nvidia/nemotron-3-ultra-550b-a55b:free" },
-        {
-          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-        },
+        { "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" },
         { "id": "google/gemma-4-26b-a4b-it:free" },
         { "id": "google/gemma-4-31b-it:free" },
         { "id": "nvidia/nemotron-3-super-120b-a12b:free" },

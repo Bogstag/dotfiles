@@ -1,8 +1,8 @@
 {
   "avatar": "/home/bogge/Pictures/rclone/profile/2841.png",
-  "blankMs": 300000,
+  "blankMs": 6000,
   "boot": "video:orlok-deer.mp4",
-  "bootClipSeconds": 6,
+  "bootClipSeconds": 7,
   "clipWallpaper": true,
   "design": "my-mylayout",
   "favorites": ["my-mylayout"],

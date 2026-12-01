@@ -23,15 +23,12 @@
   # [tasks.pre-commit]
   #   run = "hk run pre-commit --staged --junit-xml ./tests/mise-pre-commit.junit.xml"
 
-[tasks.pre-commit]
-  run = "hk run pre-commit"
-
 [tools]
   "github:apple/pkl-lsp"          = {
     version    = "latest",
     bin_path   = "bin",
     bin        = "pkl-lsp",
-    rename_exe = { " pkl-lsp-*" = "pkl-lsp" }
+    rename_exe = { "pkl-lsp-*" = "pkl-lsp" }
   }
   "aqua:Kampfkarren/selene/light" = "latest"
   "aqua:owenlamont/ryl"           = "latest"
