@@ -1,10 +1,6 @@
 # Dotfiles
 
-Personliga dotfiles för Omarchy, hanterade med [chezmoi](https://www.chezmoi.io/).
-Repot är publikt och ska aldrig innehålla hemligheter eller lokal kontodata.
-Bitwarden Secrets Manager är avsedd lagringsplats om framtida mallar behöver hemligheter och
-SSH-nycklar. Den GitHub-e-postadress som används av mallarna finns i
-`.chezmoidata.toml` under `github.noreply_email`.
+Personliga dotfiles för Omarchy, hanterade med [chezmoi](https://www.chezmoi.io/). Repot är publikt och ska aldrig innehålla hemligheter eller lokal kontodata. Bitwarden Secrets Manager är avsedd lagringsplats om framtida mallar behöver hemligheter och SSH-nycklar. Den GitHub-e-postadress som används av mallarna finns i `.chezmoidata.toml` under `github.noreply_email`.
 
 ## Installera på Omarchy
 
@@ -53,8 +49,7 @@ gh auth status
 
 ### Bitwarden SSH-agent och GitHub-signering
 
-Bitwarden Desktop ska ha SSH-agenten aktiverad.
-Mallen för `~/.ssh/config` ansluter GitHub till den lokala socketen `~/.bitwarden-ssh-agent.sock` Bitwarden ber om auth för att godkänna signeringen.
+Bitwarden Desktop ska ha SSH-agenten aktiverad. Mallen för `~/.ssh/config` ansluter GitHub till den lokala socketen `~/.bitwarden-ssh-agent.sock` Bitwarden ber om auth för att godkänna signeringen.
 
 ## Daglig användning av chezmoi
 
@@ -118,20 +113,13 @@ vp run docs:build
 vp run docs:preview
 ```
 
-`vp check` kör formatteringskontroll, lint och typkontroll. När du kör via
-mise, till exempel `mise exec -- vp run docs:dev`, synkar mise beroendena
-med `npm ci` när manifestet eller låsfilen ändras.
+`vp check` kör formatteringskontroll, lint och typkontroll. När du kör via mise, till exempel `mise exec -- vp run docs:dev`, synkar mise beroendena med `npm ci` när manifestet eller låsfilen ändras.
 
-Build-workflowen uppdaterar `gh-pages` när `main` ändras. Granska den
-genererade branchen och starta sedan **Publish docs** manuellt med den granskade
-branchens fullständiga commit-SHA. GitHub Pages ska ha **GitHub Actions** valt
-som källa.
+Build-workflowen uppdaterar `gh-pages` när `main` ändras. Granska den genererade branchen och starta sedan **Publish docs** manuellt med den granskade branchens fullständiga commit-SHA. GitHub Pages ska ha **GitHub Actions** valt som källa.
 
 ## Installera applikationerna igen
 
-Bootstrap-scriptet är ett `run_once`-script och körs därför automatiskt en gång
-per dator. Ändringar i scriptet gör inte att det körs igen. Det kan köras
-manuellt från terminalen och är säkert att upprepa:
+Bootstrap-scriptet är ett `run_once`-script och körs därför automatiskt en gång per dator. Ändringar i scriptet gör inte att det körs igen. Det kan köras manuellt från terminalen och är säkert att upprepa:
 
 ```sh
 bash "$(chezmoi source-path)/run_once_after_10-install-applications.sh"
@@ -143,8 +131,7 @@ Tailscale behöver därefter aktiveras och godkännas en gång per dator:
 omarchy install service tailscale
 ```
 
-Kommandot startar tjänsten, aktiverar Taildropoch lägger till Tailscale i panelen.
-Tailscales maskinidentitet och autentisering är lokala och sparas inte i dotfiles.
+Kommandot startar tjänsten, aktiverar Taildropoch lägger till Tailscale i panelen. Tailscales maskinidentitet och autentisering är lokala och sparas inte i dotfiles.
 
 ## Konfiguration
 
@@ -161,8 +148,7 @@ en_US.UTF-8 UTF-8
 sv_SE.UTF-8 UTF-8
 ```
 
-Alternativt så går det att generera dessa direkt utan .gen filen.
-**Jag har aldrig testat.**
+Alternativt så går det att generera dessa direkt utan .gen filen. **Jag har aldrig testat.**
 
 ```bash
 sudo locale-gen en_GB.UTF-8 en_US.UTF-8 sv_SE.UTF-8

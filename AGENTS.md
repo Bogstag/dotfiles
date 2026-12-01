@@ -2,8 +2,7 @@
 
 This is Bogstag's public dotfiles repository. It is managed with chezmoi and is used primarily on Omarchy Linux. Keep this file concise and update it when an important repository convention changes.
 
-Bitwarden constraints, approval boundaries, and verified versus pending facts.
-Those decisions govern agent execution. Setup examples do not grant approval.
+Bitwarden constraints, approval boundaries, and verified versus pending facts. Those decisions govern agent execution. Setup examples do not grant approval.
 
 ## Safety and privacy
 
@@ -19,9 +18,7 @@ Prefer this tools over other methods
 
 ## Skills
 
-Project skills is installed in .agents/skills (~/.local/share/chezmoi/.agents). This are the skills installed:
-.agents/skills/hk-configure/SKILL.md
-.agents/skills/hk-debug/SKILL.md
+Project skills is installed in .agents/skills (~/.local/share/chezmoi/.agents). This are the skills installed: .agents/skills/hk-configure/SKILL.md .agents/skills/hk-debug/SKILL.md
 
 ## hk
 
@@ -66,8 +63,7 @@ Project skills is installed in .agents/skills (~/.local/share/chezmoi/.agents). 
 - Creation of `~/Sync` and activation of the Syncthing user service. Folder and device pairing remain manual.
 - VitePress documentation built from tracked Markdown files, with GitHub Pages deployment started manually.
 
-Use the Omarchy-specific Codex skill whenever changing Omarchy, Hyprland, terminal, display, bar, theme, or related
-desktop configuration.
+Use the Omarchy-specific Codex skill whenever changing Omarchy, Hyprland, terminal, display, bar, theme, or related desktop configuration.
 
 ## Using Vite+, the Unified Toolchain for the Web
 
@@ -85,10 +81,7 @@ Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./script
 
 ### Tool Versions
 
-Run `vp toolchain` to show versions and relationships in the active Vite+
-release. Add a tool name to select part of the graph. For example, run
-`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
-`vp why <package>` to show the package-manager dependency graph.
+Run `vp toolchain` to show versions and relationships in the active Vite+ release. Add a tool name to select part of the graph. For example, run `vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use `vp why <package>` to show the package-manager dependency graph.
 
 ### Review Checklist
 

@@ -2,10 +2,10 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "moduleResolution": "NodeNext"
     // From vuejs-blog
-    "strict": true,
-    "jsx": "preserve"
+    // "strict": true,
+    // "jsx": "preserve"
   },
   "extends": [
     "@tsconfig/recommended/tsconfig.json",

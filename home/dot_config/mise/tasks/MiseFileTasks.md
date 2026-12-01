@@ -59,10 +59,7 @@ Add #MISE comments near the top of the script to set [task properties](https://m
 - run, run_windows and file is replaced by the script.
 - usage is replaced by `#USAGE` lines.
 
-The comment marker can be:
-`#`
-`//` - Js, Ts, or Go
-`::` for shell and bash
+The comment marker can be: `#` `//` - Js, Ts, or Go `::` for shell and bash
 
 The keyword can also be bracketed. `#MISE`, `# MISE`, `// MISE`, and `# [MISE]` all work, so space after # does not break the header.
 
@@ -89,27 +86,27 @@ Dotted keys is a toml table one line at a time and without braces: `#MISE tools.
 
 ### #USAGE comments
 
-| Spec                                              | Meaning                                                                        |
-| ------------------------------------------------- | ------------------------------------------------------------------------------ |
-| arg "\<file\>"                                    | Required positional argument, ${usage_file}                                    |
-| arg "\[file\]"                                    | Optional positional argument                                                   |
-| default="config.toml"                             | Value used when the argument or flag is not given                              |
-| arg "\[files\]" var=#true                         | Zero or more values; arg "\<files\>" var=#true needs at least one              |
-| var_min=2, var_max=5                              | Limits on the number of values for a variadic argument                         |
-| arg "\<level\>" { choices "debug" "info" "warn" } | Accept only the listed values                                                  |
-| env="API_TOKEN"                                   | Take the value from an environment variable; see backing                       |
-| flag "-f --force"                                 | Boolean flag; also flag "-f" or flag "--force" alone                           |
-| flag "-o --output \<file\>"                       | Flag that takes a value                                                        |
-| required=#true                                    | Fail unless the flag is passed                                                 |
-| flag "-v --verbose" count=#true                   | Repeatable flag whose value is the count, such as 3 for -vvv                   |
-| flag "--color" negate="--no-color" default=#true  | Boolean flag that --no-color turns off                                         |
-| help="…"                                          | One-line help                                                                  |
-| long_help="…"                                     | Longer help that replaces help in --help output                                |
-| hide=#true                                        | Hide the argument or flag from help                                            |
-| double_dash="required"                            | Accept the argument's values only after --                                     |
-| arg "\<file\>", arg "\<dir\>"                     | An argument named file or path completes file names; dir completes directories |
-| complete "user" run="mycli users"                 | Complete the user argument or flag from a command's output, one value per line |
-| cmd "staging" { … }                               | A subcommand with its own arguments and flags; see subcommands                 |
+| Spec | Meaning |
+| --- | --- |
+| arg "\<file\>" | Required positional argument, ${usage_file} |
+| arg "\[file\]" | Optional positional argument |
+| default="config.toml" | Value used when the argument or flag is not given |
+| arg "\[files\]" var=#true | Zero or more values; arg "\<files\>" var=#true needs at least one |
+| var_min=2, var_max=5 | Limits on the number of values for a variadic argument |
+| arg "\<level\>" { choices "debug" "info" "warn" } | Accept only the listed values |
+| env="API_TOKEN" | Take the value from an environment variable; see backing |
+| flag "-f --force" | Boolean flag; also flag "-f" or flag "--force" alone |
+| flag "-o --output \<file\>" | Flag that takes a value |
+| required=#true | Fail unless the flag is passed |
+| flag "-v --verbose" count=#true | Repeatable flag whose value is the count, such as 3 for -vvv |
+| flag "--color" negate="--no-color" default=#true | Boolean flag that --no-color turns off |
+| help="…" | One-line help |
+| long_help="…" | Longer help that replaces help in --help output |
+| hide=#true | Hide the argument or flag from help |
+| double_dash="required" | Accept the argument's values only after -- |
+| arg "\<file\>", arg "\<dir\>" | An argument named file or path completes file names; dir completes directories |
+| complete "user" run="mycli users" | Complete the user argument or flag from a command's output, one value per line |
+| cmd "staging" { xxx } | A subcommand with its own arguments and flags; see subcommands |
 
 ### Extend with a task template
 
@@ -155,13 +152,8 @@ cargo build
 
 #### Arguments
 
-`[TASK]` - Task to run (default: default); separate several tasks with :::
-`[ARGS]` - Arguments for the task; ::: starts the next task
+`[TASK]` - Task to run (default: default); separate several tasks with ::: `[ARGS]` - Arguments for the task; ::: starts the next task
 
 #### Flags
 
-`--affected` - Run matching tasks only where Git changes affect them
-`-c`, `--continue-on-error` - Continue running tasks even if one fails
-`-C`, `--cd <DIR>` - Change to this directory before running the tasks
-`-n`, `--dry-run` - Print the tasks in the order they would run, without running them
-`-q`, `--quiet` - Do not show extra output
+`--affected` - Run matching tasks only where Git changes affect them `-c`, `--continue-on-error` - Continue running tasks even if one fails `-C`, `--cd <DIR>` - Change to this directory before running the tasks `-n`, `--dry-run` - Print the tasks in the order they would run, without running them `-q`, `--quiet` - Do not show extra output

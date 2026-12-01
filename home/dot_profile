@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+
+# Vite+ bin (https://viteplus.dev)
+# shellcheck source-path=/home/bogge
+. "$HOME/.vite-plus/env"

@@ -3,7 +3,6 @@
 
 [deps.npm]
   auto = true
-  run  = "npm ci"
 
 [env]
   _.path = ["node_modules/.bin"]
@@ -20,9 +19,6 @@
 [task_config]
   includes = ["tasks.toml"]
 
-  # [tasks.pre-commit]
-  #   run = "hk run pre-commit --staged --junit-xml ./tests/mise-pre-commit.junit.xml"
-
 [tools]
   "github:apple/pkl-lsp"          = {
     version    = "latest",
@@ -33,7 +29,7 @@
   "aqua:Kampfkarren/selene/light" = "latest"
   "aqua:owenlamont/ryl"           = "latest"
   "npm:markdownlint-cli"          = "latest"
-  "packslip:github.com/jdx/fnox"  = "latest"
+  fnox                            = "latest"
   actionlint                      = "latest"
   betterleaks                     = "latest"
   hk                              = "latest"
@@ -44,7 +40,7 @@
   tombi                           = "latest"
   usage                           = "latest"
   vite-plus                       = "latest"
-  zizmor                          = { version = "latest", bin = "zizmor" }
+  zizmor                          = "latest"
 
 [wrappers.python]
   command = "uv"

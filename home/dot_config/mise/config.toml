@@ -14,10 +14,10 @@
     "/home/bogge/.local/share/mise/installs/go/latest/bin",
   ]
   HK_MISE                        = 1
-  UV_PYTHON                      = { value = "{{ tools.python.path }}", tools = true }
-  VP_SETUP_NODE_VERSION          = "26"
-  VP_PM_MANAGER                  = "yes"
   MISE_COMPLETIONS_SYNC_BASH_DIR = "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
+  UV_PYTHON                      = { value = "{{ tools.python.path }}", tools = true }
+  VP_PM_MANAGER                  = "yes"
+  VP_SETUP_NODE_VERSION          = "26"
 
 [hooks]
   # postinstall = "mise run hooks:postinstall"
@@ -32,8 +32,8 @@
   experimental        = true
   lockfile            = false
   minimum_release_age = "1d"
+  self_update.auto    = false
   upgrade.auto_prune  = true
-  # idiomatic_version_file_enable_tools = []
 
 [settings.github]
   credential_command  = "gh auth token"
@@ -73,23 +73,17 @@
   usage                = "packslip:jdx/usage"
   worktrunk            = "packslip:max-sixty/worktrunk"
 
+# tombi: format.rules.table-keys-order = "ascending"
 [tools]
-  "aqua:charmbracelet/freeze"             = "latest"
+  # codex                        = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
+  7zip                                    = "latest"
+  actionlint                              = "latest"
+  age                                     = "latest"
+  antigravity-cli                         = "latest"
   "aqua:Kampfkarren/selene/light"         = "latest"
+  "aqua:charmbracelet/freeze"             = "latest"
   "aqua:lasantosr/intelli-shell"          = "latest"
   "aqua:owenlamont/ryl"                   = "latest"
-  "github:alltuner/mise-completions-sync" = "latest"
-  "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
-  "github:daptify14/chezit"               = { version = "latest", os = ["linux"] }
-  "github:ddddddO/gtree"                  = "latest"
-  "github:github/gh-actions-lock"         = { version = "latest", bin = "gh-actions-lock" }
-  "github:ivankovic/omnidiff"             = { version = "latest", bin = "omnidiff" }
-  "npm:emoj"                              = "latest"
-  "npm:markdownlint-cli"                  = "latest"
-  "npm:pageres-cli"                       = "latest"
-  7zip                                    = { version = "latest", bin = ["7zz", "7zzs"] }
-  actionlint                              = "latest"
-  age                                     = { version = "latest", bin = ["age", "age-keygen"] }
   betterleaks                             = "latest"
   bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
@@ -99,14 +93,29 @@
   edit                                    = "latest"
   editorconfig-checker                    = "latest"
   fnox                                    = "latest"
+  gh                                      = "latest"
+  "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
+  "github:alltuner/mise-completions-sync" = "latest"
+  "github:daptify14/chezit"               = "latest"
+  "github:ddddddO/gtree"                  = "latest"
+  "github:github/gh-actions-lock"         = "latest"
+  "github:ivankovic/omnidiff"             = "latest"
   go                                      = { version = "latest", bin = ["go", "gofmt"] }
   grex                                    = "latest"
   hk                                      = { version = "latest", workflow = "release.yml" }
+  hunk                                    = "latest"
   java                                    = "latest"
-  lua                                     = { version = "latest", bin = "lua" }
-  lua-language-server                     = { version = "latest", bin = "lua-language-server" }
+  lua                                     = "latest"
+  lua-language-server                     = "latest"
   markdownlint-cli2                       = "latest"
-  node                                    = { version = "lts", bin = ["node", "npm", "npx"] }
+  node                                    = {
+    version = "lts",
+    bin     = ["node", "npm", "npx"],
+  }
+"npm:@shikijs/cli" = "latest"
+  "npm:emoj"                              = "latest"
+  "npm:markdownlint-cli"                  = "latest"
+  "npm:pageres-cli"                       = "latest"
   oxfmt                                   = "latest"
   oxlint                                  = "latest"
   pitchfork                               = "latest"
@@ -122,6 +131,8 @@
   tombi                                   = "latest"
   typos                                   = "latest"
   usage                                   = "latest"
+  uv                                      = "latest"
+  vite-plus                               = "latest"
   worktrunk                               = "latest"
-  yazi                                    = { version = "latest", bin = ["yazi", "ya"] }
-  zizmor                                  = { version = "latest", bin = "zizmor" }
+  yazi                                    = "latest"
+  zizmor                                  = "latest"

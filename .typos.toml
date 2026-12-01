@@ -49,6 +49,7 @@
   center     = "center"
   normalize  = "normalize"
   catalog    = "catalog"
+capitalized = "capitalized"
 
 [type.lua]
   extend-glob = ["**/*.lua"]

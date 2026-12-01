@@ -72,25 +72,21 @@ Usage: figlet [ -cklnoprstvxDELNRSWX ] [ -d fontdirectory ]
 
 ## Software
 
-The current version of FIGlet is 2.2.5 (May 2012)
-When using figlet raw, you can write and end/exit with `EOF` or `CTRL + D`
+The current version of FIGlet is 2.2.5 (May 2012) When using figlet raw, you can write and end/exit with `EOF` or `CTRL + D`
 
 ### Scripts
 
 #### figlist
 
-Script that lists available fonts and control files.
-Usage: `figlist [ -d directory ]`
+Script that lists available fonts and control files. Usage: `figlist [ -d directory ]`
 
 #### showfigfonts
 
-Script that gives a sample of each available font.
-Usage: `showfigfonts [ -d directory ] [ word ]`
+Script that gives a sample of each available font. Usage: `showfigfonts [ -d directory ] [ word ]`
 
 #### chkfont
 
-Checks figlet 2.0/2.1 font files for format errors.
-Usage: chkfont fontfile
+Checks figlet 2.0/2.1 font files for format errors. Usage: chkfont fontfile
 
 It gives a lot of errors, but the FIGlet works.
 

@@ -1,6 +1,9 @@
 shell=auto
-external-sources=true
 enable=all
+
+external-sources=true
+source-path=SCRIPTDIR
+source-path=/home/bogge
 
 # In POSIX sh, [[ ]] is undefined.
 #disable=SC3010
