@@ -120,5 +120,6 @@ export default defineConfig({
       "vite-plus/prefer-vite-plus-imports": "error",
     },
   },
+  plugins: [],
   staged: { "*": "vp check --fix" },
 });

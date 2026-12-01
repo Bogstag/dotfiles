@@ -5,6 +5,8 @@
 .config/fnox/config.toml
 .config/rclone/rclone.conf
 **/*secret*/**
+chezmoi.data.json
+.vscode/template-data/chezmoi.data.json
 ##################################################################
 # ░█▄█░█▀█░█░█░█▀▄░█▀▀░░░█▀▀░█▀▀░█▀▀░█▀▄░█▀▀░▀█▀░█▀▀             #
 # ░█░█░█▀█░░█░░█▀▄░█▀▀░░░▀▀█░█▀▀░█░░░█▀▄░█▀▀░░█░░▀▀█             #
@@ -46,7 +48,6 @@ tests/
 chezmoi.code-workspace
 notes.md
 ascii-fonts-figlets.md
-.agents/skills/.mise-skills.json
 
 # Do not add external docs to my repo
 home/dot_config/omarchy/plugins/*/*.md

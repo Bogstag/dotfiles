@@ -28,9 +28,9 @@
   #   description = "Fixes changed files and stage them if ok"
   #   run         = "hk run pre-commit --junit-xml ./tests/hk-pre-commit.junit.xml"
 
-["Plan Pre-Commit"]
-  description = "Generate plan for Fix-Stage-unstaged task"
-  run         = "mise run HK-Pre-Commit --plan"
+# ["Plan Pre-Commit"]
+#   description = "Generate plan for Fix-Stage-unstaged task"
+#   run         = "mise run HK-Pre-Commit --plan"
 
 ["format:gotmpl:write"]
   description = "Format go templates"
