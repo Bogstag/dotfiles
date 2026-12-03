@@ -49,7 +49,11 @@
           "family": "big-pickle",
           "name": "Big Pickle",
           "cost": { "input": 0, "output": 0 },
-          "limit": { "context": 200000, "input": 160000, "output": 32000 },
+          "limit": {
+            "context": 200000,
+            "input": 160000,
+            "output": 32000
+          },
           "headers": {
             "x-opencode-org-id": "org_01M3FTW4ZN6KVAJKD8E04C63GW"
           }
@@ -157,7 +161,9 @@
         "google/gemma-4-31b-it:free": {
           "name": "google/gemma-4-31b-it:free"
         },
-        "liquid/lfm-2.5-2.6b:free": { "name": "liquid/lfm-2.5-2.6b:free" },
+        "liquid/lfm-2.5-2.6b:free": {
+          "name": "liquid/lfm-2.5-2.6b:free"
+        },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         },
@@ -212,7 +218,9 @@
         "google/gemma-4-31b-it:free": {
           "name": "google/gemma-4-31b-it:free"
         },
-        "liquid/lfm-2.5-2.6b:free": { "name": "liquid/lfm-2.5-2.6b:free" },
+        "liquid/lfm-2.5-2.6b:free": {
+          "name": "liquid/lfm-2.5-2.6b:free"
+        },
         "meta-llama/llama-prompt-guard-2-22m": {
           "name": "meta-llama/llama-prompt-guard-2-22m"
         },

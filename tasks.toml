@@ -2,7 +2,7 @@
 
 ["HK-Check"]
   description = "Check changed files and stage them if ok"
-  run         = "hk check --junit-xml ./output/tests/hk-check.junit.xml"
+  run         = "hk check"
 
 ["Plan HK-Check"]
   description = "Generate plan for Check-Stage-unstaged task"
@@ -10,7 +10,7 @@
 
 ["HK-Fix"]
   description = "Check changed files and stage them if ok"
-  run         = ["clear", "hk fix --no-fail-fast --unstaged --stage --junit-xml ./output/tests/hk-fix.junit.xml"]
+  run         = ["clear", "hk fix --no-fail-fast --unstaged --stage"]
 
 ["Plan HK-Fix"]
   description = "Generate plan for Check-Stage-unstaged task"
@@ -18,7 +18,7 @@
 
 ["Fix-All"]
   description = "Fix changed files and stage them if ok"
-  run         = "hk fix --all --junit-xml ./output/tests/fix-all.junit.xml"
+  run         = "hk fix --all"
 
 ["Plan Fix-All"]
   description = "Generate plan for Fix-Stage-unstaged task"
@@ -26,7 +26,7 @@
 
   # ["HK-Pre-Commit"]
   #   description = "Fixes changed files and stage them if ok"
-  #   run         = "hk run pre-commit --junit-xml ./output/tests/hk-pre-commit.junit.xml"
+  #   run         = "hk run pre-commit"
 
   # ["Plan Pre-Commit"]
   #   description = "Generate plan for Fix-Stage-unstaged task"

@@ -107,7 +107,12 @@
   "GithubGistExplorer.explorer.gistSortBy": "Last Updated",
   "GithubGistExplorer.explorer.subscriptionAscending": false,
   "GithubGistExplorer.explorer.subscriptionSortBy": "Last Updated",
-  "highlight-bad-chars.additionalUnicodeChars": ["\u2018", "\u2019", "\u201d", "\u201c"],
+  "highlight-bad-chars.additionalUnicodeChars": [
+    "\u2018",
+    "\u2019",
+    "\u201d",
+    "\u201c"
+  ],
   "jupyter.insidersChannel": "off",
   "liveshare.languages.allowGuestCommandControl": true,
   "markdownlint.focusMode": 2,

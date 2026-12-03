@@ -22,26 +22,26 @@ The go env command exposes [several environment variables](https://go.dev/src/cm
 
 ### 📁 Core Workspace & Cache Paths
 
-| Variable   | Description                                 | Linux Default                 | Windows Default                                               |
-| ---------- | ------------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
-| GOPATH     | Root of the user workspace.                 | $HOME/go                      | %USERPROFILE%\go                                              |
-| GOCACHE    | Build and test cache directory.             | $HOME/.cache/go-build (Linux) | $HOME/Library/Caches/go-build (macOS) %LocalAppData%\go-build |
-| GOMODCACHE | Downloaded module dependency storage.       | {GOPATH:-$HOME/go}/pkg/mod    | %GOPATH%\pkg\mod                                              |
-| GOBIN      | Directory where go install places binaries. | {GOPATH:-$HOME/go}/bin        | %GOPATH%\bin                                                  |
+| Variable | Description | Linux Default | Windows Default |
+| --- | --- | --- | --- |
+| GOPATH | Root of the user workspace. | $HOME/go | %USERPROFILE%\go |
+| GOCACHE | Build and test cache directory. | $HOME/.cache/go-build (Linux) | $HOME/Library/Caches/go-build (macOS) %LocalAppData%\go-build |
+| GOMODCACHE | Downloaded module dependency storage. | {GOPATH:-$HOME/go}/pkg/mod | %GOPATH%\pkg\mod |
+| GOBIN | Directory where go install places binaries. | {GOPATH:-$HOME/go}/bin | %GOPATH%\bin |
 
 ### 🛠️ Toolchain Paths
 
-| Variable  | Description                                   | Linux Default                  | Windows Default                 |
-| --------- | --------------------------------------------- | ------------------------------ | ------------------------------- |
-| GOROOT    | Root of the Go SDK/compiler installation.     | /usr/local/go                  | C:\Program Files\Go             |
+| Variable | Description | Linux Default | Windows Default |
+| --- | --- | --- | --- |
+| GOROOT | Root of the Go SDK/compiler installation. | /usr/local/go | C:\Program Files\Go |
 | GOTOOLDIR | Internal binaries for the compiler toolchain. | `$GOROOT/pkg/tool/<os>_<arch>` | `%GOROOT%\pkg\tool\<os>_<arch>` |
 
 ### 📊 System & Configuration Paths
 
-| Variable       | Description                                                                                  | Linux Default              | Windows Default        |
-| -------------- | -------------------------------------------------------------------------------------------- | -------------------------- | ---------------------- |
-| GOENV          | The path to your local persistent Go environment configuration file (managed via go env -w). | $HOME/.config/go/env       | %AppData%\go\env       |
-| GOTELEMETRYDIR | Location where Go telemetry data and local reports are saved.                                | $HOME/.config/go/telemetry | %AppData%\go\telemetry |
+| Variable | Description | Linux Default | Windows Default |
+| --- | --- | --- | --- |
+| GOENV | The path to your local persistent Go environment configuration file (managed via go env -w). | $HOME/.config/go/env | %AppData%\go\env |
+| GOTELEMETRYDIR | Location where Go telemetry data and local reports are saved. | $HOME/.config/go/telemetry | %AppData%\go\telemetry |
 
 ## Sources
 

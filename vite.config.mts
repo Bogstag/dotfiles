@@ -1,6 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  devtools: true,
   // Oxfmt configuration.
   fmt: {
     ignorePatterns: [
@@ -59,6 +60,7 @@ export default defineConfig({
     ],
     jsPlugins: [
       { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      { name: "tsdoc-js", specifier: "eslint-plugin-tsdoc" },
     ],
     options: {
       reportUnusedDisableDirectives: "error",
@@ -119,6 +121,7 @@ export default defineConfig({
         { allowLineSeparatedGroups: true, natural: true },
       ],
       "sort-vars": "error",
+      "tsdoc-js/syntax": "error",
       "typescript/no-magic-numbers": [
         "error",
         {

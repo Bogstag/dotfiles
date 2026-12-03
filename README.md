@@ -238,22 +238,6 @@ echo -n "{{ .chezmoi.sourceDir }}/dot_config/private_Code/User/keybindings.json"
 <details>
 <summary>Tasks docs</summary>
 <!-- mise-tasks -->
-## `Check`
-
-- **Usage:** `Check`
-
-Checks modified files
-
-## `Check Stage Unstaged`
-
-- **Usage:** `Check Stage Unstaged`
-
-Check changed files and stage them if ok
-
-## `Chezmoi Edit Config`
-
-- **Usage:** `Chezmoi Edit Config`
-
 ## `Docs:UpdatePluginsExternalMarkdown`
 
 - **Usage:** `Docs:UpdatePluginsExternalMarkdown`
@@ -266,19 +250,27 @@ Re add external plugins md files
 
 Re add yazi external plugins md files
 
-## `Fix`
+## `Fix-All`
 
-- **Usage:** `Fix`
-
-## `Fix Stage Unstaged`
-
-- **Usage:** `Fix Stage Unstaged`
+- **Usage:** `Fix-All`
 
 Fix changed files and stage them if ok
 
 ## `Get All Files Ext In Workspace`
 
 - **Usage:** `Get All Files Ext In Workspace`
+
+## `HK-Check`
+
+- **Usage:** `HK-Check`
+
+Check changed files and stage them if ok
+
+## `HK-Fix`
+
+- **Usage:** `HK-Fix`
+
+Check changed files and stage them if ok
 
 ## `Mise:SyncSkills`
 
@@ -290,17 +282,23 @@ Add or update skills in repo
 
 - **Usage:** `Mise:Upgrade`
 
-## `Plan Check Stage Unstaged`
+## `Plan Fix-All`
 
-- **Usage:** `Plan Check Stage Unstaged`
+- **Usage:** `Plan Fix-All`
+
+Generate plan for Fix-Stage-unstaged task
+
+## `Plan HK-Check`
+
+- **Usage:** `Plan HK-Check`
 
 Generate plan for Check-Stage-unstaged task
 
-## `Plan Fix Stage Unstaged`
+## `Plan HK-Fix`
 
-- **Usage:** `Plan Fix Stage Unstaged`
+- **Usage:** `Plan HK-Fix`
 
-Generate plan for Fix-Stage-unstaged task
+Generate plan for Check-Stage-unstaged task
 
 ## `Render:TasksDoc`
 

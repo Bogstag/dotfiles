@@ -232,7 +232,10 @@
         },
         "aperture-copilot.baseUrl": "https://ai.goldeye-monster.ts.net",
         "asciidecorator.defaultFont": "Pagga",
-        "better-todo-tree.filtering.excludeGlobs": ["**/node_modules/*/**", "**/.git/**"],
+        "better-todo-tree.filtering.excludeGlobs": [
+          "**/node_modules/*/**",
+          "**/.git/**"
+        ],
         "better-todo-tree.general.automaticGitRefreshInterval": 180,
         "better-todo-tree.general.periodicRefreshInterval": 600,
         "better-todo-tree.ripgrep.ripgrep": "/home/bogge/.local/share/mise/installs/ripgrep/latest/ripgrep-15.2.0-x86_64-unknown-linux-musl/rg",
@@ -362,7 +365,10 @@
             "schema": { "allowTrailingCommas": true }
           },
           {
-            "fileMatch": ["**/home/private_dot_codex/hooks.json", "**/codex/hooks.json"],
+            "fileMatch": [
+              "**/home/private_dot_codex/hooks.json",
+              "**/codex/hooks.json"
+            ],
             "schema": {
               "$schema": "https://json.schemastore.org/codex-hooks.json"
             }
@@ -388,7 +394,11 @@
         "scm.autoReveal": false,
         "scm.defaultViewMode": "tree",
         "search.defaultViewMode": "tree",
-        "settingsSync.ignoredSettings": ["-ryl.path", "-tombi.path", "-qt-python.preferUv"],
+        "settingsSync.ignoredSettings": [
+          "-ryl.path",
+          "-tombi.path",
+          "-qt-python.preferUv"
+        ],
         "taskexplorer.pathToPrograms": { "pipenv": "uv" },
         "telemetry.editStats.details.enabled": false,
         "telemetry.editStats.enabled": false,
