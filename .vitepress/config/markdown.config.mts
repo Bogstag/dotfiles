@@ -1,6 +1,6 @@
 import type { MarkdownOptions } from "vitepress";
 
-export const markdownOptions: MarkdownOptions = {
+export default {
   // https://mdit-plugins.github.io/
   headers: true,
 } satisfies MarkdownOptions;

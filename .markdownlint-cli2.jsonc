@@ -94,7 +94,7 @@
     // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
     "MD013": {
       // Number of characters for code blocks (integer, default 80)
-      "code_block_line_length": 205,
+      "code_block_line_length": 120,
       // Include code blocks (boolean, default true)
       // "code_blocks": true,
       // Number of characters for headings (integer, default 80)
@@ -104,11 +104,11 @@
       // Number of characters (integer, default 80)
       "line_length": 666,
       // Stern length checking (boolean, default false)
-      // "stern": false,
+      "stern": true
       // Strict length checking (boolean, default false)
       // "strict": false,
       // Include tables (boolean, default true)
-      "tables": false
+      // "tables": false
     },
     // endregion
 
@@ -466,19 +466,36 @@
       // Table column style
       "style": "aligned"
     },
-    // Rule name aliases: table-format (recommended) or table-column-style-fix.
+    // endregion MD060
+
+    // region table-format
     "table-format": {
       // "style": "aligned", // Default "aligned"
       "aligned_delimiter": true
       // "fix": true, // Default true
       // "fixApplicator": true // Default true
-    }
-    // endregion MD060
+    },
+    // endregion table-format
+
+    // region Semantic Line Breaks (SemBr)
+    // https://www.npmjs.com/package/markdownlint-rule-sembr
+    // Line starts with punctuation that belongs to the previous line
+    "SEMBR001": false,
+    //  Ordinary space where French typography requires a non-breaking one, fixable
+    "SEMBR002": false,
+    // A sentence ends mid-line, fixable
+    "SEMBR003": true,
+    // A code span is split across lines
+    "SEMBR004": false
+    // endregion Semantic Line Breaks (SemBr)
   },
 
   // region Settings
   // Include a custom rule package
-  "customRules": ["markdownlint-rule-table-format"],
+  "customRules": [
+    "markdownlint-rule-table-format",
+    "markdownlint-rule-sembr"
+  ],
 
   // Fix fixable errors
   "fix": true,
@@ -493,7 +510,13 @@
   // "globs": [],
 
   // Define glob expressions to ignore
-  // "ignores": [],
+  "ignores": [
+    "**/.git",
+    "**/*.code-search",
+    "**/bower_components",
+    "**/node_modules",
+    "**/vendor"
+  ],
 
   // Use a plugin to recognise math
   // "markdownItPlugins": [

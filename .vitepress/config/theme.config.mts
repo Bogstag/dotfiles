@@ -1,6 +1,6 @@
 import type { DefaultTheme } from "vitepress";
 
-export const defaultThemeConfig: DefaultTheme.Config = {
+export default {
   logo: {
     dark: "/sipping-coffee-by-laptop.svg",
     light: "/sipping-coffee-by-laptop-light.svg",

@@ -82,8 +82,6 @@
   mq-lsp               = "github:harehare/mq"
   mq-test              = "github:harehare/mq"
 
-
-
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
   # codex                        = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
@@ -135,7 +133,6 @@
   "npm:@343dev/optimizt"                  = "latest"
   "npm:@shikijs/cli"                      = "latest"
   "npm:emoj"                              = "latest"
-  "npm:markdownlint-cli"                  = "latest"
   "npm:pageres-cli"                       = "latest"
   oxfmt                                   = "latest"
   oxlint                                  = "latest"
