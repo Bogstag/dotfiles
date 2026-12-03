@@ -1,6 +1,15 @@
 #!/usr/bin/env -S usage bash
-# shellcheck shell=bash
-# USAGE about "Create a index.md in a folder and link to other files in that folder."
-# USAGE arg "<dir>" help="Directory of the index.md file and text in Heading 1"
-# USAGE arg "<heading>" help="Heading 2 in index.md"
-generate_md_index
+# shellcheck shell=bash disable=SC2312
+#USAGE about "Create a index.md in a folder and link to other files in that folder."
+#USAGE arg "<dir>" help="Directory of the index.md file and text in Heading 1"
+#USAGE arg "<heading>" default="Plugins" help="Heading 2 in index.md"
+
+{
+    printf '# %s\n\n' "${usage_dir##*/}"
+    printf '## %s\n\n' "${usage_heading:?}"
+    find "${dir:?}" -maxdepth 1 -type f -name '*.md' ! -name 'index.md' -printf '%f\n' \
+        | sort -V \
+        | while IFS= read -r file; do
+            printf -- '- [%s](%s)\n' "${file%.md}" "${file}"
+        done
+} > "${usage_dir:?}/index.md"

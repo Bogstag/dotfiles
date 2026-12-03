@@ -52,6 +52,7 @@ approvals_reviewer     = "user"
 [mcp_servers]
   aperture  = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
   codegraph = { command = "codegraph", args = ["serve", "--mcp"] }
+  mq        = { command = "mq", args = ["mcp"] }
 
 [mcp_servers.cua_repl]
   command = "/usr/lib/chatgpt/ChatGPT"

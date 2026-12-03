@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-export LANG=en_GB.UTF-8
+# export LANG=en_US.UTF-8
 export BAT_THEME=Dracula
 
 # Skip if HOME is set

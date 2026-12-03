@@ -35,6 +35,7 @@
     "@tsconfig/recommended": "1.0.14",
     "@types/node": "26.6.11",
     "knip": "6.50.0",
+    "markdownlint-rule-table-format": "^1.0.3",
     "typescript": "7.0.2",
     "vite-plus": "1.8.0",
     "vitepress": "1.6.4",

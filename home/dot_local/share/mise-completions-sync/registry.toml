@@ -44,6 +44,7 @@ schema_version = 1
   copilot                   = "standard"
   dasel                     = "standard"
   hunk                      = "standard"
+  mq                        = "standard"
   ryl                       = {
     bash       = "ryl --generate-completions bash",
     powershell = "ryl --generate-completions powershell"

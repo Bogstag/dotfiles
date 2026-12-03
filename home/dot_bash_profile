@@ -1,6 +1,5 @@
 #!/usr/bin/bash
 #
-# ~/.bash_profile
+# $HOME/.bash_profile
 #
-# shellcheck source=/home/bogge/.bashrc
-[[ -f ~/.bashrc ]] && . ~/.bashrc
+[[ -f ~/.bashrc ]] && . "${HOME}"/.bashrc

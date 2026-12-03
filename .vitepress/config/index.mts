@@ -1,4 +1,4 @@
-import type { DefaultTheme, UserConfig } from "vitepress";
+import type { UserConfig } from "vitepress";
 import type { VitePressSidebarOptions } from "vitepress-sidebar/types";
 
 import { defineConfig } from "vitepress";
@@ -9,7 +9,7 @@ import { defaultThemeConfig } from "./theme.config.mts";
 import { viteConfig } from "./vite.config.mts";
 import { vueConfig } from "./vue.config.mts";
 
-const vitePressOptions: UserConfig<DefaultTheme.Config> = defineConfig({
+const vitePressOptions: UserConfig = defineConfig({
   base: "/dotfiles/",
   description: "Small, practical notes about this repository.",
   head: [["link", { href: "/favicon.ico", rel: "icon" }]],

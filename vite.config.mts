@@ -3,10 +3,6 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   // Oxfmt configuration.
   fmt: {
-    allowSeparatedGroups: true,
-    checkExportFrom: true,
-    extendDefaultStyles: false,
-    ignoreDeclarationSort: true,
     ignorePatterns: [
       "*.min.js",
       // TOML formatting is handled by Tombi.
@@ -18,28 +14,28 @@ export default defineConfig({
       "test/snapshots/**",
       "vendor/**",
     ],
+    objectWrap: "collapse",
     overrides: [
       {
         files: ["**/*.jsonc", "[jsonc]", "**/*.json5", "[json5]"],
         options: { trailingComma: "none" },
       },
     ],
+    printWidth: 70,
     proseWrap: "never",
-    // singleAttributePerLine: true,
     sortImports: {
       groups: [
-        "type-import",
-        ["value-builtin", "value-external"],
+        "type",
         { newlinesBetween: true },
-        "type-internal",
-        "value-internal",
+        "builtin",
+        "external",
         { newlinesBetween: true },
-        ["type-parent", "type-sibling", "type-index"],
-        ["value-parent", "value-sibling", "value-index"],
+        ["internal", "subpath"],
+        ["parent", "sibling", "index"],
         { newlinesBetween: true },
+        "style",
         "unknown",
       ],
-      newlinesBetween: true,
     },
     sortPackageJson: { sortScripts: true },
   },
@@ -54,21 +50,39 @@ export default defineConfig({
       suspicious: "warn",
     },
     env: { builtin: true, esnext: true },
-    ignorePatterns: ["*.min.js", "coverage/**", "dist/**", "test/snapshots/**", "vendor/**"],
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    ignorePatterns: [
+      "*.min.js",
+      "coverage/**",
+      "dist/**",
+      "test/snapshots/**",
+      "vendor/**",
+    ],
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+    ],
     options: {
       reportUnusedDisableDirectives: "error",
       typeAware: true,
       typeCheck: true,
     },
-    overrides: [{ files: ["**/*.test.mjs", "cli/*.ts", "utils/*.ts"] }],
-    plugins: ["eslint", "import", "node", "oxc", "typescript", "vitest"],
+    overrides: [
+      { files: ["**/*.test.mjs", "cli/*.ts", "utils/*.ts"] },
+    ],
+    plugins: [
+      "eslint",
+      "typescript",
+      "oxc",
+      "import",
+      "jsdoc",
+      "node",
+      "vitest",
+      "vue",
+    ],
     rules: {
       "capitalized-comments": ["off"],
       "eslint/func-style": ["error", "declaration"],
       "eslint/no-console": ["warn", { allow: ["info", "error"] }],
       "eslint/one-var": "allow",
-      "eslint/sort-imports": ["allow", { allowSeparatedGroups: true }],
       "import/no-default-export": "off",
       "import/no-named-export": "off",
       "import/no-nodejs-modules": [
@@ -87,13 +101,23 @@ export default defineConfig({
       ],
       "import/prefer-default-export": "off",
       "no-continue": "warn",
-      "no-duplicate-imports": ["error", { allowSeparateTypeImports: true }],
+      "no-duplicate-imports": [
+        "error",
+        { allowSeparateTypeImports: true },
+      ],
       "node/no-sync": "allow",
       "node/no-top-level-await": "allow",
       "oxc/no-async-await": "allow",
       "oxc/no-optional-chaining": "off",
-      "sort-imports": "allow",
-      "sort-keys": ["error", "asc", { allowLineSeparatedGroups: true, natural: true }],
+      "sort-imports": [
+        "warn",
+        { allowSeparatedGroups: true, ignoreDeclarationSort: true },
+      ],
+      "sort-keys": [
+        "error",
+        "asc",
+        { allowLineSeparatedGroups: true, natural: true },
+      ],
       "sort-vars": "error",
       "typescript/no-magic-numbers": [
         "error",
@@ -114,9 +138,7 @@ export default defineConfig({
   run: {
     tasks: {
       "generate:icons": {
-        cache: {
-          env: ["ICON_THEME"],
-        },
+        cache: { env: ["ICON_THEME"] },
         command: "node scripts/generate-icons.js",
       },
     },
@@ -124,7 +146,5 @@ export default defineConfig({
   // `vp staged` configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.
-  test: {
-    include: ["src/**/*.test.ts"],
-  },
+  test: { include: ["src/**/*.test.ts"] },
 });

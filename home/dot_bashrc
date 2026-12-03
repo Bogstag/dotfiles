@@ -20,23 +20,18 @@ fi
 
 # Source this AFTER bash-completion.
 # shellcheck source=/home/bogge/.bashrc
-source <(usage g completion-init bash)
+source <(usage g completion-init bash || true)
 
 # Aliases.
 if [[ -f "${HOME}/.bash_aliases" ]]; then
-	# shellcheck source=/home/bogge/.bash_aliases
+	# shellcheck source=.bash_aliases
 	source "${HOME}/.bash_aliases"
 fi
 
 # .bashrc.d
 if [[ -d "${HOME}/.bashrc.d" ]]; then
 	for config in "${HOME}/.bashrc.d"/*.sh; do
-		# shellcheck source=/home/bogge/.bashrc.d/1-envs.sh
-		[[ -r "${config}" ]] && source "${config}"
+		# shellcheck source=.bashrc.d/1-envs.sh
+		[[ -r ${config} ]] && source "${config}"
 	done
 fi
-
-# {{- if ne .chezmoi.osRelease.id "omarchy" }}
-# Not Omarchy
-eval "$(mise activate bash)"
-# {{- end }}

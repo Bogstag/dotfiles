@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.24.2/schema/markdownlint-cli2-config-schema.json",
   "config": {
     // Defaults in this file is commented.
-    "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema-strict.json",
+    // "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema-strict.json",
     // Default state for all rules
     "default": true,
 
@@ -204,7 +204,14 @@
     // Inline HTML : https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md
     "MD033": {
       // Allowed elements
-      "allowed_elements": ["details", "summary"],
+      "allowed_elements": [
+        "details",
+        "script",
+        "summary",
+        "VPTeamMembers",
+        "VPTeamPage",
+        "VPTeamPageTitle"
+      ],
       // Allowed elements in tables
       "table_allowed_elements": []
     },
@@ -250,14 +257,14 @@
     // endregion
     // region MD041 first-line-heading/first-line-h
     // First line in a file should be a top-level heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md
-    /*   "MD041": {
-    // Allow content before first heading
-    "allow_preamble": false,
-    // RegExp for matching title in front matter
-    "front_matter_title": "^\\s*title\\s*[:=]",
-    // Heading level
-    "level": 1,
-  }, */
+    "MD041": {
+      // Allow content before first heading
+      "allow_preamble": true,
+      // RegExp for matching title in front matter
+      "front_matter_title": "^\\s*title\\s*[:=]",
+      // Heading level
+      "level": 1
+    },
     // endregion
     // region MD042 no-empty-link
     // No empty links : https://github.com/DavidAnson/markdownlint/blob/main/doc/md042.md
@@ -403,14 +410,21 @@
       "aligned_delimiter": true,
       // Table column style
       "style": "aligned"
+    },
+    // Rule name aliases: table-format (recommended) or table-column-style-fix.
+    "table-format": {
+      // "style": "aligned", // Default "aligned"
+      "aligned_delimiter": true
+      // "fix": true, // Default true
+      // "fixApplicator": true // Default true
     }
     // endregion
   },
 
   // Include a custom rule package
-  // "customRules": [],
+  "customRules": ["markdownlint-rule-table-format"],
 
-  // "fronty fixable errors
+  // Fix fixable errors
   "fix": true,
 
   // Define a custom front matter pattern
@@ -443,10 +457,13 @@
   // "noProgress": true,
 
   // Use a specific formatter (only valid at root)
-  "outputFormatters": [
-    ["markdownlint-cli2-formatter-pretty"],
-    ["markdownlint-cli2-formatter-summarize", { "byFileByRule": true }]
-  ],
+  // "outputFormatters": [
+  //   ["markdownlint-cli2-formatter-pretty"],
+  //   [
+  //     "markdownlint-cli2-formatter-summarize",
+  //     { "byFileByRule": true }
+  //   ]
+  // ],
 
   // Disable different rules for some files
   //   "overrides": [

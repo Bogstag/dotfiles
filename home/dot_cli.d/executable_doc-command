@@ -1,0 +1,73 @@
+#!/usr/bin/env -S usage bash
+#USAGE about "Simple command documenter, outputs help tp markdown. A way to remember"
+#USAGE arg "<command>" help="Command to document"
+#USAGE flag "-v --verbose" help="Enable logging"
+
+if [[ ${usage_verbose:-false} == "true" ]]; then
+    gum style --align center --width 40 --margin "1 2" --padding "2 4" \
+        --border double --border-foreground "#ff0000" \
+        --foreground "#0000ff" \
+        "Incoming args: $*@" \
+        "Try to document: ${usage_command:?}"
+fi
+
+OUTPUT_FILE="${HOME}/.local/share/chezmoi/docs/Commands/${usage_command}.md"
+
+if command -v "${usage_command:?}" > /dev/null 2>&1; then
+    usage="$(${usage_command} --help)"
+    {
+        printf '# %s\n\n' "${usage_command}"
+        printf '## %s\n\n' "Help"
+        printf '%s\n' '```sh'
+        printf '%s' "${usage}"
+        printf '\n%s\n' '```'
+    } > "${OUTPUT_FILE}"
+else
+    echo "That ${usage_command} cant be correct?"
+fi
+
+if [[ ${usage_verbose:-false} == "true" ]]; then
+    (bat "${OUTPUT_FILE}")
+fi
+
+## TODO: Loop protection
+## TODO: Check if usage is empty, if empty error.
+## TODO: -u, --update, dont overwrite existing md
+
+# ╰─ printf '%s#' $(mise bin-paths --bin-names) | xargs -d# -n 1 -t doc-command
+## Commands that dont work
+# doc-command actionlint
+# doc-command age
+# doc-command age-inspect
+# doc-command age-plugin-batchpass
+# doc-command age-plugin-pq
+# doc-command antigravity
+# doc-command cargo-miri
+# doc-command go
+# doc-command gofmt
+# doc-command idle3
+# doc-command idle3.15
+# doc-command jconsole
+# doc-command jinfo
+# doc-command jmap
+# doc-command jps
+# doc-command jshell
+# doc-command jstack
+# doc-command keytool
+# doc-command lua
+# doc-command luac
+# doc-command rls
+# doc-command rmiregistry
+# doc-command serialver
+# doc-command shfmt
+
+## Loop protection
+# doc-command rust-analyzer
+# Trying to document: rust-analyzer
+# info: `rust-analyzer` is unavailable for the active toolchain
+# info: falling back to "/home/bogge/.local/share/mise/shims/rust-analyzer"
+
+## same:
+# doc-command shiki
+# doc-command shiki-cli
+# doc-command skat

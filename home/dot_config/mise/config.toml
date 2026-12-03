@@ -1,4 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
+#:tombi schema.strict = false
 # tombi: format.rules.table-keys-order = "ascending"
 
 [bootstrap.mise_shell_activate]
@@ -70,8 +71,18 @@
   jactionlint          = "packslip:jdx/jactionlint"
   jouet                = "packslip:jdx/jouet"
   pitchfork            = "packslip:jdx/pitchfork"
-  usage                = "packslip:jdx/usage"
+  # usage                = "packslip:jdx/usage" # Omarchy Core
   worktrunk            = "packslip:max-sixty/worktrunk"
+  mq                   = "github:harehare/mq"
+  mq-check             = "github:harehare/mq"
+  mq-crawl             = "github:harehare/mq"
+  mq-dbg               = "github:harehare/mq"
+  mq-fmt               = "github:harehare/mq"
+  mq-lint              = "github:harehare/mq"
+  mq-lsp               = "github:harehare/mq"
+  mq-test              = "github:harehare/mq"
+
+
 
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
@@ -87,6 +98,7 @@
   betterleaks                             = "latest"
   bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
+  "cargo:mq-tui"                          = "latest"
   codegraph                               = "latest"
   dagu                                    = "latest"
   dasel                                   = "latest"
@@ -108,11 +120,20 @@
   lua                                     = "latest"
   lua-language-server                     = "latest"
   markdownlint-cli2                       = "latest"
+  mq                                      = { version = "latest", matching = "mq", rename_exe = "mq" }
+  mq-check                                = { version = "latest", matching = "mq-check", rename_exe = "mq-check" }
+  mq-crawl                                = { version = "latest", matching = "mq-crawl", rename_exe = "mq-crawl" }
+  mq-dbg                                  = { version = "latest", matching = "mq-dbg", rename_exe = "mq-dbg" }
+  mq-fmt                                  = { version = "latest", matching = "mq-fmt", rename_exe = "mq-fmt" }
+  mq-lint                                 = { version = "latest", matching = "mq-lint", rename_exe = "mq-lint" }
+  mq-lsp                                  = { version = "latest", matching = "mq-lsp", rename_exe = "mq-lsp" }
+  mq-test                                 = { version = "latest", matching = "mq-test", rename_exe = "mq-test" }
   node                                    = {
     version = "lts",
     bin     = ["node", "npm", "npx"],
   }
-"npm:@shikijs/cli" = "latest"
+  "npm:@343dev/optimizt"                  = "latest"
+  "npm:@shikijs/cli"                      = "latest"
   "npm:emoj"                              = "latest"
   "npm:markdownlint-cli"                  = "latest"
   "npm:pageres-cli"                       = "latest"
@@ -130,7 +151,6 @@
   stylua                                  = "latest"
   tombi                                   = "latest"
   typos                                   = "latest"
-  usage                                   = "latest"
   uv                                      = "latest"
   vite-plus                               = "latest"
   worktrunk                               = "latest"

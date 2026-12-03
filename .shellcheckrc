@@ -1,0 +1,26 @@
+shell=auto
+enable=all
+
+external-sources=true
+source-path=SCRIPTDIR
+source-path=/home/bogge
+
+# SC1054 dont work with chezmoi tmpl:
+# chezmoi:template:left-delimiter="# {{" right-delimiter=}}
+# You need a space after the {.
+disable=SC1054
+
+# All below is Optional checks
+# Keep in sync with master:
+# file://$HOME/.shellcheckrc
+
+enable=add-default-case
+enable=avoid-negated-conditions
+enable=avoid-nullary-conditions
+# SC2312 Disabled
+enable=check-set-e-suppressed
+# SC2154 Disabled
+enable=deprecate-which
+enable=quote-safe-variables
+enable=require-double-brackets
+enable=useless-use-of-cat #SC2002

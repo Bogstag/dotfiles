@@ -1,0 +1,46 @@
+readonly RED='\033[0;31m'
+readonly GREEN='\033[0;32m'
+readonly YELLOW='\033[1;33m'
+readonly BLUE='\033[0;34m'
+readonly PURPLE='\033[0;35m'
+readonly CYAN='\033[0;36m'
+readonly BOLD='\033[1m'
+readonly NC='\033[0m' # No Color
+
+red-s() {
+    printf "${RED}%s${NC}"
+}
+green-s() {
+    printf "${GREEN}%s${NC}"
+}
+yellow-s() {
+    printf "${YELLOW}%s${NC}"
+}
+blue-s() {
+    printf "${BLUE}%s${NC}"
+}
+purple-s() {
+    printf "${PURPLE}%s${NC}"
+}
+cyan-s() {
+    printf "${CYAN}%s${NC}"
+}
+bold-s() {
+    printf "${BOLD}%s${NC}"
+}
+nc-s() {
+    printf "${NC}%s"
+}
+
+log() {
+    echo -e "${GREEN}[ℹ Log]${NC}  $*" >&2
+}
+
+warn() {
+    echo -e "${YELLOW}[⚠️ Warn]${NC}  $*" >&2
+}
+
+error() {
+    echo -e "${RED}[❌ Error]${NC}  $*" >&2
+    exit 1
+}

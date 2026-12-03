@@ -172,7 +172,7 @@ scan_timeout = 10
   symbol = ""
 
 [jobs]
-  format           = "[ $symbol $number](fg:crust bg:comment) ]($style)"
+  format           = "[ $symbol $number ]($style)"
   number_threshold = 1
   style            = "fg:txt bg:section7"
   symbol           = "󰒓"

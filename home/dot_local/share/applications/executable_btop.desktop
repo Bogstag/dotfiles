@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=btop++
+GenericName=System Monitor
+GenericName[sv_SE]=Systemövervakare
+Comment=Resource monitor that shows usage and stats for processor, memory, disks, network and processes
+Comment[sv_SE]=Resursövervakare som visar användning och statistik för processor, minne, diskar, nätverk och processer
+Icon=btop
+Exec=btop
+Terminal=true
+Categories=System;Monitor;ConsoleOnly;
+Keywords=system;process;task
+Keywords[sv_SE]=system;process;uppgift
+StartupNotify=false

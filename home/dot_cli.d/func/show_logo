@@ -1,0 +1,9 @@
+show_logo() {
+    local text=${1:Example}
+    local font=${2:=pagga}
+
+    eval "$("fig ${font} ${text}" || true)"
+    echo -e "${PURPLE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+    echo ""
+}
+

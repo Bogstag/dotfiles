@@ -5,10 +5,10 @@ external-sources=true
 source-path=SCRIPTDIR
 source-path=/home/bogge
 
-# In POSIX sh, [[ ]] is undefined.
-#disable=SC3010
+# If you make changes here also check on:
+# file:///home/bogge/.local/share/chezmoi/.shellcheckrc
 
-# Dont work with chezmoi:
+# SC1054 dont work with chezmoi tmpl:
 # chezmoi:template:left-delimiter="# {{" right-delimiter=}}
 # You need a space after the {.
 disable=SC1054

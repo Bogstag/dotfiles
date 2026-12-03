@@ -38,7 +38,6 @@
   shellcheck                      = "latest"
   shfmt                           = "latest"
   tombi                           = "latest"
-  usage                           = "latest"
   vite-plus                       = "latest"
   zizmor                          = "latest"
 
