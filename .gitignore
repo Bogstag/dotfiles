@@ -28,19 +28,20 @@ chezmoi.data.json
 
 
 # Folders
+.agents/
 .codegraph/
 .codex/
+.devtools-oxc/
+.github/
 .ryl_cache/
+.vitepress/**/*.timestamp-*.mjs
 .vitepress/cache/
 .vitepress/dist/
-.vitepress/**/*.timestamp-*.mjs
 .vscode/
 bin/
 node_modules/
+output/
 tests/
-.agents/
-.github/
-
 # These are symlinks into the active tool version's install directory
 .agents/skills/
 
