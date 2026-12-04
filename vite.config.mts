@@ -1,5 +1,13 @@
 import { defineConfig } from "vite-plus";
 
+// function browserFileURLToPath(url) {
+//   const parsed = new URL(url);
+//   if (parsed.protocol !== "file:") {
+//     throw new TypeError("The URL must be of scheme file");
+//   }
+//   return decodeURIComponent(parsed.pathname);
+// }
+
 export default defineConfig({
   devtools: true,
   // Oxfmt configuration.
@@ -136,7 +144,7 @@ export default defineConfig({
     },
   },
   // Standard Vite configuration for dev/build/preview.
-  plugins: [],
+  // plugins: [],
   // Vite Task configuration.
   run: {
     tasks: {
@@ -146,6 +154,8 @@ export default defineConfig({
       },
     },
   },
+
+  resolve: { tsconfigPaths: true },
   // `vp staged` configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.

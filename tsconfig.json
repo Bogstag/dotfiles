@@ -1,18 +1,80 @@
 {
+  // Visit https://aka.ms/tsconfig to read more about this file
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext"
-    // From vuejs-blog
-    // "strict": true,
-    // "jsx": "preserve"
+    // File Layout
+    // No baseUrl: Vite+'s native type-aware linter (vp check / Oxlint) and TypeScript 6+ deprecate baseUrl.
+    // Omitting baseUrl and using ./ in "paths" ensures vp check and resolve: { tsconfigPaths: true } work without warnings.
+    // "rootDir": "./src",
+    "outDir": "./.vitepress/dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "target": "ESNext",
+    "module": "ESNext",
+    // "moduleResolution": "Bundler" & "noEmit": true: Matches how Vite, Vite+, and VitePress resolve ESM imports and guarantees TypeScript is only used for type checking (vp check / vue-tsc) while Vite handles bundling.
+    "moduleResolution": "Bundler",
+    // "lib": ["ESNext", "DOM", "DOM.Iterable"],
+
+    /* Vite, Node (for configs/data loaders), & Vitest types */
+    // "types": [
+    //   // vite/client for import.meta.env and .vue / asset imports.
+    //   "vite/client",
+    //   // node for vite.config.ts, .vitepress/config.ts, and VitePress *.data.ts loaders.
+    //   "node",
+    //   // vitest/globals if you enable test: { globals: true } in Vite+ (if you always explicitly import { describe, it, expect } from 'vitest', you can remove "vitest/globals").
+    //   "vitest/globals"
+    // ],
+
+    /* Path Aliases (picked up automatically by resolve.tsconfigPaths: true) */
+    "paths": {
+      "@theme/*": ["./.vitepress/theme/*"],
+      "@components/*": ["./.vitepress/theme/components/*"]
+    },
+
+    /* Bundler & Vue / VitePress Support */
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Type Checking & Linting Safety */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
   },
+
   "extends": [
     "@tsconfig/recommended/tsconfig.json",
     "@tsconfig/node-lts/tsconfig.json",
     "@tsconfig/node-ts/tsconfig.json"
   ],
-  // , "vite.config.mts"
-  // "include": [".vitepress/**/*.mts"]
-  "include": ["./.vitepress/**/*"]
+
+  // "include" covers .vitepress and vite.config.ts.
+  // Ensures your custom theme components, data loaders, and Vite config all receive full type checking and path alias resolution.
+  "include": [
+    ".vitepress/**/*.{mt,t}s",
+    ".vitepress/**/*.vue",
+    "src/**/*.{mt,t}s",
+    "src/**/*.vue",
+    "tests/**/*.ts",
+    "vite-env.d.ts",
+    "vite.config.{mt,t}s"
+  ],
+
+  "exclude": ["node_modules", ".vitepress/cache", ".vitepress/dist"]
 }

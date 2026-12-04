@@ -2,12 +2,12 @@ import type { DefaultTheme } from "vitepress";
 
 export default {
   logo: {
-    dark: "/sipping-coffee-by-laptop.svg",
-    light: "/sipping-coffee-by-laptop-light.svg",
+    dark: "./sipping-coffee-by-laptop.svg",
+    light: "./sipping-coffee-by-laptop-light.svg",
   },
   nav: [
-    { link: "/home", text: "~" },
-    { link: "/docs", text: "Docs" },
+    { link: "./home", text: "~" },
+    { link: "./docs", text: "Docs" },
   ],
   socialLinks: [
     {

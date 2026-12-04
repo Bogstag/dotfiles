@@ -1,8 +1,8 @@
-import type { UserConfig as ViteConfig } from "vite-plus";
+import type { UserConfig as ViteUserConfig } from "vite-plus";
 
-type ViteFileConf = ViteConfig & { configFile?: string | false };
+type ViteConfig = ViteUserConfig & { configFile?: string | false };
 
-export const viteConfig: ViteFileConf = {
+export default {
   assetsInclude: ["**/*.ico", "**/*.svg"],
-  configFile: false,
-};
+  configFile: "./vite.config.mts",
+} satisfies ViteConfig;

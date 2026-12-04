@@ -1,0 +1,13 @@
+# jhsdb
+
+## Help
+
+```sh
+    clhsdb         command line debugger
+    hsdb           ui debugger
+    debugd --help  to get more information (deprecated)
+    jstack --help  to get more information
+    jmap   --help  to get more information
+    jinfo  --help  to get more information
+    jsnap  --help  to get more information
+```
