@@ -6,10 +6,10 @@
   "design": "my-mylayout",
   "favorites": ["my-mylayout"],
   "followTheme": true,
+  "language": "sv",
   "mediaControls": true,
   "openAs": "full",
   "powerActions": true,
   "tourSeen": true,
-  "unlock": "fade",
-  "language": "sv"
+  "unlock": "fade"
 }

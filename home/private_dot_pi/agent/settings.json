@@ -1,4 +1,6 @@
 {
+  "collapseChangelog": true,
+  "quietStartup": true,
   "theme": "omarchy-system",
   "providers": {
     "aperture-completions": {

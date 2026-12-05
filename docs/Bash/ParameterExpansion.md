@@ -1,5 +1,21 @@
 # Parameter Expansion
 
+## Best Of Reverse Parameter Expansion
+
+| Var | `var=hello` | `unset var` | `var=""` | `echo "${var}"` |
+| --- | --- | --- | --- | --- |
+| `"${var}"` | hello |  | (empty string) |  |
+| `${var}_word` | hello_word | _word | _word |  |
+| `${var:-word}` | hello | word | word |  |
+| `${var-word}` | hello | word | (empty string) |  |
+| `${var:=word}` | hello | word | word | word |
+| `${var=word}` | hello | word | (empty string) | word |
+| `${var:?message}` | hello | error "message" | error "message" |  |
+| `${var?message}` | hello | error "message" | (empty string) |  |
+| `${var?}` | hello | error "(default)" | (empty string) |  |
+| `${var:+word}` | word | (empty string) | (empty string) |  |
+| `${var+word}` | word | (empty string) | word |  |
+
 ## Basic Expansion
 
 Braces mark where the variable name ends. Quote expansions to keep the value as one word.

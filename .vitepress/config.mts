@@ -1,9 +1,9 @@
 import { defineConfig } from "vitepress";
 
 import markdownOptions from "./config/markdown.config.mts";
+import defaultThemeConfig from "./config/theme.config.mts";
 import viteConfig from "./config/vite.config.mts";
 import vueConfig from "./config/vue.config.mts";
-import defaultThemeConfig from "./theme/index.mts";
 
 // const sidebarOptions: VitePressSidebarOptions = {
 //   // ============ [ RESOLVING PATHS ] ============
@@ -91,7 +91,7 @@ import defaultThemeConfig from "./theme/index.mts";
 export default defineConfig({
   // Site Metadata
   // dotfiles or /
-  base: "/",
+  base: "/dotfiles/",
   description: "Small, practical notes about this repository.",
   head: [["link", { href: "/favicon.ico", rel: "icon" }]],
   // Not sure yet.
@@ -111,7 +111,7 @@ export default defineConfig({
   // },
 
   // Build
-  srcDir: "../",
+  // srcDir: "../",
   srcExclude: [
     "**/AGENTS.md",
     "**/node_modules/**",

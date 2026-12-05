@@ -5,7 +5,7 @@ root = true
 [*]
 max_line_length = 100
 end_of_line = lf
-charset     = utf-8
+charset = utf-8
 spelling_language = en
 trim_trailing_whitespace = true
 insert_final_newline = true
@@ -13,50 +13,50 @@ insert_final_newline = true
 [*.{html}]
 # 4 space indent
 indent_style = space
-indent_size    = 4,
+indent_size = 4,
 
 [*.{cs,csx,vb,vbx,h,cpp,idl}]
-indent_size              = 4
-insert_final_newline     = true
+indent_size = 4
+insert_final_newline = true
 trim_trailing_whitespace = true
 
 [*.{js,ts,cjs,cts,mjs,mts}]
 # oxfmtrc reads all this
-indent_size    = 4,
+indent_size = 4,
 indent_style = space
 insert_final_newline = true
 max_line_length = 100
 
 [[json]]
 [*.json]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [[jsonc]]
 [*.jsonc]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [*.{ruleset,config,nuspec,resx,vsixmanifest,vsct,runsettings,editorconfig}]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [*.{yaml,yml}]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [*.lua]
 # see https://github.com/CppCXY/EmmyLuaCodeStyle
-indent_size  = 4
-indent_style = spacef
+indent_size = 4
+indent_style = space
 
 [*.ps1]
-indent_size  = 4
+indent_size = 4
 indent_style = space
 
 [*.py]
-charset      = utf-8
-indent_size  = 4
+charset = utf-8
+indent_size = 4
 indent_style = space
 
 [Dockerfile]
@@ -64,71 +64,34 @@ indent_size = 4
 indent_style = space
 binary_next_line = true
 
-[[shell]]
-# like -i=4
+[[shell],[bash],[posix],[mksh],[bats],[zsh],*.{sh,inc,bash,command,mksh,posix,bats,zsh}]
+charset = utf-8
+insert_final_newline = true
+# Command för shfmt that is the same as Editorconfig
+# Keep them in sync, but should use editorconfig and not flags.
+#  --indent 4 --simplify --case-indent --space-redirects
+# Current panic: LangAuto is not supported by the parser at this time add -ln bash
+# Check: shfmt --list --language-dialect bash --apply-ignore
+# Fix:   shfmt --write --language-dialect bash --apply-ignore
 indent_style = space
 indent_size = 4
-charset                     = utf-8
-insert_final_newline        = true
-# shfmt
-language_dialect   = auto
-simplify           = true
-binary_next_line   = true
-case_indent        = true
-space_redirects    = true
-keep_padding       = false
-function_next_line = false
-block_next_line    = true
-minify             = false
+language_dialect = auto
+simplify = true
+binary_next_line = false
+case_indent = true
+space_redirects = true
+block_next_line = false
+minify = false
+# shellcheck --rcfile=./.shellcheckrc
 # shellcheck
 shellcheck.external-sources = true
-shellcheck.shell            = bash
-
-[[bash]]
-# like -i=4
-indent_style = space
-indent_size = 4
-charset                     = utf-8
-insert_final_newline        = true
-# shfmt
-language_dialect   = bash
-simplify           = true
-binary_next_line   = true
-case_indent        = true
-space_redirects    = true
-keep_padding       = false
-function_next_line = false
-block_next_line    = true
-minify             = false
-# shellcheck
-shellcheck.external-sources = true
-shellcheck.shell            = bash
-
-[*.{sh,inc,bash,command}]
-# like -i=4
-indent_style = space
-indent_size = 4
-charset                     = utf-8
-insert_final_newline        = true
-# shfmt
-language_dialect   = auto
-simplify           = true
-binary_next_line   = true
-case_indent        = true
-space_redirects    = true
-keep_padding       = false
-function_next_line = false
-block_next_line    = true
-minify             = false
-# shellcheck
-shellcheck.external-sources = true
-shellcheck.shell            = bash
+shellcheck.shell = bash
 
 [Makefile]
 indent_style = tab
 
 [package.json]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [renovate.json*]
@@ -143,9 +106,9 @@ ignore = true
 
 [[toml]]
 [*.toml]
-indent_size  = 2
+indent_size = 2
 indent_style = space
 
 [*.ini,config]
 indent_style = tab
-indent_size  = 4
+indent_size = 4

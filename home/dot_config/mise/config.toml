@@ -132,6 +132,7 @@
   }
   "npm:@343dev/optimizt"                  = "latest"
   "npm:@shikijs/cli"                      = "latest"
+  "npm:bash-explainer"                    = "latest"
   "npm:emoj"                              = "latest"
   "npm:pageres-cli"                       = "latest"
   oxfmt                                   = "latest"

@@ -19,13 +19,16 @@
   "type": "module",
   "scripts": {
     "build": "vitepress build",
+    "check:shellcheck": "shellcheck --rcfile=./.shellcheckrc .",
+    "check:shfmt": "shfmt --list --language-dialect bash --apply-ignore .",
+    "check:vp": "vp check",
     "dev": "vitepress --open",
-    "md:fix": "markdownlint-cli2 --fix **/*.md",
+    "fix:md": "markdownlint-cli2 --fix .",
+    "fix:shfmt": "shfmt --write --language-dialect bash --apply-ignore .",
+    "fix:vp": "vp check --fix",
     "preview": "vitepress preview",
     "serve": "vitepress serve",
-    "vp:check": "vp check",
     "vp:danger": "vp check --fix-dangerously",
-    "vp:fix": "vp check --fix",
     "vp:staged": "vp staged"
   },
   "devDependencies": {
