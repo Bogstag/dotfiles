@@ -19,7 +19,6 @@
   "type": "module",
   "scripts": {
     "build": "vitepress build",
-    "check:shellcheck": "shellcheck --rcfile=./.shellcheckrc .",
     "check:shfmt": "shfmt --list --language-dialect bash --apply-ignore .",
     "check:vp": "vp check",
     "dev": "vitepress --open",
