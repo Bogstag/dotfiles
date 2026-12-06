@@ -5,16 +5,16 @@
 # get-vscode-settings > $HOME/.local/share/chezmoi/home/.chezmoidata/vscode.settings.jsonc
 # Hard coded export, no other usage
 
-command -v python > /dev/null 2>&1 || fail "python is not installed"
+command -v python >/dev/null 2>&1 || fail "python is not installed"
 
 storage="${HOME}/.config/Code/User/globalStorage/storage.json"
 if ! [[ -f ${storage} ]]; then
-    echo "Missing ${storage}"
+	echo "Missing ${storage}"
 fi
 
 settings="${HOME}/.config/Code/User/settings.json"
 if ! [[ -f ${settings} ]]; then
-    echo "Missing ${settings}"
+	echo "Missing ${settings}"
 fi
 
 python3 -c '
@@ -74,4 +74,4 @@ prejson = "{\n\t\"vscode\": {\n\t\t\"profiles\": "
 postjson = "\n\t}\n}"
 
 print(prejson + json.dumps(combined_settings, indent=4) + postjson)
-' > "${HOME}/.local/share/chezmoi/home/.chezmoidata/vscode.settings.jsonc"
+' >"${HOME}/.local/share/chezmoi/home/.chezmoidata/vscode.settings.jsonc"

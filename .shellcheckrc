@@ -1,5 +1,7 @@
-shell=auto
+shell=bash
 enable=all
+
+# TODO: Symlink this file from home
 
 external-sources=true
 source-path=SCRIPTDIR
@@ -17,10 +19,11 @@ disable=SC1054
 enable=add-default-case
 enable=avoid-negated-conditions
 enable=avoid-nullary-conditions
-# SC2312 Disabled
+disable=SC2312
 enable=check-set-e-suppressed
-# SC2154 Disabled
+disable=SC2154
 enable=deprecate-which
 enable=quote-safe-variables
 enable=require-double-brackets
-enable=useless-use-of-cat #SC2002
+disable=SC2250
+enable=useless-use-of-cat

@@ -7,7 +7,7 @@ import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtin
 
 // region MARK: Settings
 env { ["NODE_ENV"] = "production" }
-exclude = List("node_modules")
+exclude = List("node_modules", "dist", "build")
 display_skip_reasons =
   List(
     "profile-not-enabled",
@@ -44,43 +44,6 @@ local Secrets = new Group {
   }
 }
 // endregion Secrets
-
-// region MARK: Go
-local Go = new Group {
-  steps {
-    ["go_fix"] = (Builtins.go_fix) {
-    // description = "Go moderniser (requires Go 1.26+)"
-    // mise_tools = List("go")
-    // glob = "**/*.go"
-    }
-    ["go_fmt"] = (Builtins.go_fmt) {
-    // description = "Go formatter"
-    // mise_tools = List("go")
-    // glob = "**/*.go"
-    }
-    ["go_fumpt"] = (Builtins.go_fumpt) {
-    // description = "Strict Go formatter"
-    // mise_tools = List("gofumpt")
-    // glob = "**/*.go"
-    }
-    ["go_vet"] = (Builtins.go_vet) {
-    // description = "Go code vetting"
-    // mise_tools = List("go")
-    // glob = "**/*.go"
-    }
-    ["golangci_lint"] = (Builtins.golangci_lint) {
-    // description = "Go meta-linter"
-    // mise_tools = List("golangci-lint")
-    // glob = "**/*.go"
-    }
-    ["golangci_lint_fmt"] = (Builtins.golangci_lint_fmt) {
-    // description = "Go formatter (part of golangci-lint)"
-    // mise_tools = List("golangci-lint")
-    // glob = "**/*.go"
-    }
-  }
-}
-// endregion Go
 
 // region MARK: Lua
 local Lua = new Group {
@@ -212,37 +175,46 @@ local Hk = new Group {
 
 // region MARK: Shell
 local Shell = new Group {
+  dir = "."
+  stage = List("**/*.sh", "**/*.bash", "**/*.bats")
   steps {
     ["shellcheck"] = (Builtins.shellcheck) {
+      // profiles = List("linter")
       // description = "Shell script analyser"
       // mise_tools = List("shellcheck")
       // glob = List("**/*.sh", "**/*.bash")
+      stage = List("**/*.sh", "**/*.bash")
       // types = List("sh", "bash")
-      check = "shellcheck --rcfile=.shellcheckrc {{files}}"
-      fix = "shellcheck --rcfile=.shellcheckrc {{files}}"
-      check_diff = "shellcheck --rcfile=.shellcheckrc --format=diff {{files}}"
+      // check = "shellcheck --rcfile=./.shellcheckrc {{files}}"
+      fix = "shellcheck --rcfile=./.shellcheckrc {{files}}"
+      // check_diff = "shellcheck --rcfile=./.shellcheckrc --format=diff {{files}}"
     }
     ["shellharden"] = (Builtins.shellharden) {
+      // profiles = List("formatter")
       // description = "The corrective bash syntax highlighter"
       // mise_tools = List("shellharden")
+      stage = List("**/*.sh", "**/*.bash")
       // types = List("bash", "sh")
       depends = "shellcheck"
     }
     ["shfmt"] = (Builtins.shfmt) {
+      // profiles = List("formatter")
       // description = "Shell formatter"
       // mise_tools = List("shfmt")
       // glob = List("**/*.sh", "**/*.bash", "**/*.mksh", "**/*.bats", "**/*.zsh")
+      stage = List("**/*.sh", "**/*.bash", "**/*.mksh", "**/*.bats", "**/*.zsh")
       // types = List("sh", "bash", "zsh")
       depends = "shellcheck"
       // TODO: shfmt dont run without --language-dialect bash, it used to but not now.
+      // FIX: panic: LangAuto is not supported by the parser at this time
       check_diff = new CommandSpec {
-        command = "shfmt --language-dialect bash -d --apply-ignore {{ files }}"
+        command = "shfmt --language-dialect bash -diff --apply-ignore {{ files }}"
         effect = "read"
       }
       check_list_files = new CommandSpec {
         command =
           """
-          files=$(shfmt --language-dialect bash -l --apply-ignore {{ files }})
+          files=$(shfmt --language-dialect bash -list --apply-ignore {{ files }})
           if [ -n "$files" ]; then
           echo "$files"
           exit 1
@@ -251,7 +223,7 @@ local Shell = new Group {
         effect = "read"
       }
       fix = new CommandSpec {
-        command = "shfmt --language-dialect bash -w --apply-ignore {{ files }}"
+        command = "shfmt --language-dialect bash -write --apply-ignore {{ files }}"
         effect = "write"
       }
     }
@@ -296,6 +268,38 @@ local YAML = new Group {
 
 // region MARK: JS_TS
 local JS_TS = new Group {
+  stage =
+    List(
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.mts",
+      "**/*.cts",
+      "**/*.jsx",
+      "**/*.tsx",
+      "**/*.mdx",
+      "**/*.vue",
+      "**/*.svelte",
+      "**/*.astro",
+      "**/*.json",
+      "**/*.jsonc",
+      "**/*.json5",
+      "**/*.yaml",
+      "**/*.yml",
+      "**/*.md",
+      "**/*.markdown",
+      "**/*.html",
+      "**/*.htm",
+      "**/*.css",
+      "**/*.scss",
+      "**/*.less",
+      "**/*.graphql",
+      "**/*.gql",
+      "**/*.handlebars",
+      "**/*.hbs",
+      "**/*.toml",
+    )
   steps {
     ["vp_check"] = (Builtins.vp_check) {
     // description = "Formats, lints, and type checks code together"
@@ -364,11 +368,9 @@ local Infrastructure = new Group {
 local Special = new Group {
   steps {
     ["render:tasks"] = new Step {
-      glob = List("mise.toml", "tasks.toml")
-      //   check = ".utils/check-task-docs.sh"
-      //   fix = "mise run --force Render:TasksDoc"
+      glob = List("tasks.toml")
       fix = "mise run Render:TasksDoc"
-      output_summary = "hide"
+      // output_summary = "hide"
     }
     // ["update_ryl_schema"] = new Step {
     // glob = List("ryl")
@@ -379,38 +381,6 @@ local Special = new Group {
   }
 }
 // endregion Special
-
-// Steps declared here are shared by the implicit check, fix, and pre-commit hooks.
-// Explicit hook steps with the same name override these definitions.
-// check runs checks without fixing or staging.
-// fix applies fixes without staging.
-// pre-commit applies fixes, stages the resulting changes.
-steps {
-  ["Committing"] = Committing
-  ["Secrets"] = Secrets
-  ["Go"] = Go
-  ["Lua"] = Lua
-  ["Markdown"] = Markdown
-  ["Pkl"] = Pkl
-  ["EditorConfig"] = EditorConfig
-  ["Hk"] = Hk
-  ["Shell"] = Shell
-  ["TOML"] = TOML
-  ["JS_TS"] = JS_TS
-  ["YAML"] = YAML
-  ["Infrastructure"] = Infrastructure
-  ["Special"] = Special
-
-  // ["json"] = json
-  // ["mise"] = mise
-  // ["typos"] = Builtins.typos TODO: Add typos
-
-}
-
-// hk run pre-commit - Staged files
-// hk check / hk fix - Modified files: staged, unstaged, and untracked
-// hk check --all - Tracked files and eligible untracked files
-// hk check --staged	- Staged paths, using their current working-tree contents
 
 // local mise = new Group {
 //   TODO: Test the test, its to hard on me, so one of us is wrong.
@@ -426,33 +396,91 @@ steps {
 //   }
 // }
 
-// hooks {
-// ["pre-commit"] {
-// Staged file selection
-// fix = false // use cache
-// stage = true //Default true
-// timeout = "10s"
-// steps {
-//   ["conventional_commit"] = conventional_commit
-// }
-// }
-// ["prepare-commit-msg"] {
-//   // commit_msg_file, source, sha
-//   fix = false
-//   stage = false
-//   steps {
-//     ["conventional_commit"] = conventional_commit
-//   }
-// }
-// commit-msg - commit_msg_file
-// pre-push - hook_args (remote and URL), hook_stdin (updated refs)
-// Possible hooks not configured - Useful template variables
-// post-checkout - prev_head, new_head, is_branch_checkout
-// post-merge -	hook_args (squash flag)
-// post-rewrite -	hook_args (command), hook_stdin (rewritten refs)
-// pre-rebase -	hook_args (upstream and optional branch)
-// post-commit - No event-specific arguments
-// }
+// hk run pre-commit - Staged files
+// hk check / hk fix - Modified files: staged, unstaged, and untracked
+// hk check --all - Tracked files and eligible untracked files
+// hk check --staged	- Staged paths, using their current working-tree contents
+
+hooks {
+  ["check"] {
+    // check runs checks without fixing or staging.
+    fix = false
+    stage = true
+    steps {
+      ["EditorConfig"] = EditorConfig
+      // ["Go"] = Go
+      ["Hk"] = Hk
+      ["Infrastructure"] = Infrastructure
+      ["JS_TS"] = JS_TS
+      ["Lua"] = Lua
+      ["Markdown"] = Markdown
+      ["Pkl"] = Pkl
+      ["Secrets"] = Secrets
+      ["Shell"] = Shell
+      ["TOML"] = TOML
+      ["YAML"] = YAML
+    }
+  }
+
+  ["fix"] {
+    // fix applies fixes without staging.
+    fix = true
+    stage = true
+    steps {
+      ["EditorConfig"] = EditorConfig
+      // ["Go"] = Go
+      ["Hk"] = Hk
+      ["Infrastructure"] = Infrastructure
+      ["JS_TS"] = JS_TS
+      ["Lua"] = Lua
+      ["Markdown"] = Markdown
+      ["Pkl"] = Pkl
+      ["Secrets"] = Secrets
+      ["Shell"] = Shell
+
+      ["TOML"] = TOML
+      ["YAML"] = YAML
+    }
+  }
+
+  ["pre-commit"] {
+    // pre-commit applies fixes, stages the resulting changes.
+    fix = true
+    stage = true
+    steps {
+      ["EditorConfig"] = EditorConfig
+      // ["Go"] = Go
+      ["Hk"] = Hk
+      ["Infrastructure"] = Infrastructure
+      ["JS_TS"] = JS_TS
+      ["Lua"] = Lua
+      ["Markdown"] = Markdown
+      ["Pkl"] = Pkl
+      ["Secrets"] = Secrets
+      ["Shell"] = Shell
+      ["TOML"] = TOML
+      ["YAML"] = YAML
+    }
+  }
+
+  ["prepare-commit-msg"] {
+    // commit_msg_file, source, sha
+    fix = false
+    stage = false
+    steps {
+      ["Committing"] = Committing
+      ["Special"] = Special
+    }
+  }
+  // commit-msg - commit_msg_file
+  // pre-push - hook_args (remote and URL), hook_stdin (updated refs)
+  // Possible hooks not configured - Useful template variables
+  // post-checkout - prev_head, new_head, is_branch_checkout
+  // post-merge -	hook_args (squash flag)
+  // post-rewrite -	hook_args (command), hook_stdin (rewritten refs)
+  // pre-rebase -	hook_args (upstream and optional branch)
+  // post-commit - No event-specific arguments
+}
 
 // check
 // fix,

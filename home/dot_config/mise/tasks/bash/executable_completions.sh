@@ -7,13 +7,13 @@
 #USAGE flag "-c --clean" help="Clean up completions for uninstalled or switched-off tools"
 
 if [[ ${usage_clean:-false} == "true" ]]; then
-    misecompsync --shell "${usage_shell:-bash}" clean
+	misecompsync --shell "${usage_shell:-bash}" clean
 fi
 
 if [[ ${usage_new:-false} == "true" ]]; then
-    misecompsync --shell "${usage_shell:-bash}" --new-only
+	misecompsync --shell "${usage_shell:-bash}" --new-only
 fi
 
 if [[ ${usage_clean:-false} == "false" && ${usage_new:-false} == "false" ]]; then
-    misecompsync --shell "${usage_shell:-bash}"
+	misecompsync --shell "${usage_shell:-bash}"
 fi

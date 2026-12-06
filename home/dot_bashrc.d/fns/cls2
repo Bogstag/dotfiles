@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
+# shellcheck shell=bash
 # TODO: USAGE
 cls2() {
-    clear
+	clear
 }

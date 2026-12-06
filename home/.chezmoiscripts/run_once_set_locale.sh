@@ -4,8 +4,8 @@
 # Ensure script is run without sudo to avoid permission issues
 userId="$(id -u)"
 if [[ ${userId} == "0" ]]; then
-    echo "Please do not run this script with sudo. Exiting."
-    exit 1
+	echo "Please do not run this script with sudo. Exiting."
+	exit 1
 fi
 
 echo "Please do not run this script. Dont know if it works"
