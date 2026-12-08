@@ -138,13 +138,13 @@ cargo build
 ### run
 
 - `mise run 'test:*'`
-  - Runs test:code, test:units, not build:bin.
+    - Runs test:code, test:units, not build:bin.
 - `mise run 'test:*:local'`
-  - Runs test:code:local, test:units:local, not test:build:bin:local
+    - Runs test:code:local, test:units:local, not test:build:bin:local
 - `mise run 'test:**:local'`
-  - Runs test:code:local, test:units:local and test:build:bin:local
+    - Runs test:code:local, test:units:local and test:build:bin:local
 - `mise run --tag lint`
-  - Runs tasks with that tag.
+    - Runs tasks with that tag.
 
 #### Usage
 

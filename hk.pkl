@@ -66,30 +66,30 @@ local Lua = new Group {
 local Markdown = new Group {
   exclude = List("home/dot_config/yazi/plugins/*.md")
   steps {
-    ["markdown_lint"] = (Builtins.markdown_lint) {
-      // description = "Markdown linter"
-      // mise_tools = List("npm:markdownlint-cli")
-      // glob = List("**/*.md", "**/*.markdown")
-      check = new CommandSpec {
-        command = new Command { argv = List("markdownlint-cli2", "{{files}}") }
-        effect = "read"
-      }
-      fix = new CommandSpec {
-        command = new Command { argv = List("markdownlint-cli2", "--fix", "{{files}}") }
-        effect = "write"
-      }
-    }
-    ["ryl_markdown"] = (Builtins.ryl_markdown) {
-    // description = "Lint YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
-    // mise_tools = List("aqua:owenlamont/ryl")
-    // types = List("markdown")
-    }
-    ["ryl_markdown_format"] = (Builtins.ryl_markdown_format) {
-      // description = "Format YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
-      // mise_tools = List("aqua:owenlamont/ryl")
-      // types = List("markdown")
-      depends = "ryl_markdown"
-    }
+  // ["markdown_lint"] = (Builtins.markdown_lint) {
+  //   // description = "Markdown linter"
+  //   // mise_tools = List("npm:markdownlint-cli")
+  //   // glob = List("**/*.md", "**/*.markdown")
+  //   check = new CommandSpec {
+  //     command = new Command { argv = List("markdownlint-cli2", "{{files}}") }
+  //     effect = "read"
+  //   }
+  //   fix = new CommandSpec {
+  //     command = new Command { argv = List("markdownlint-cli2", "--fix", "{{files}}") }
+  //     effect = "write"
+  //   }
+  // }
+  // ["ryl_markdown"] = (Builtins.ryl_markdown) {
+  // // description = "Lint YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
+  // // mise_tools = List("aqua:owenlamont/ryl")
+  // // types = List("markdown")
+  // }
+  // ["ryl_markdown_format"] = (Builtins.ryl_markdown_format) {
+  //   // description = "Format YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
+  //   // mise_tools = List("aqua:owenlamont/ryl")
+  //   // types = List("markdown")
+  //   depends = "ryl_markdown"
+  // }
   }
 }
 // endregion Markdown
