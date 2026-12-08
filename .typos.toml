@@ -1,4 +1,4 @@
-# See https://github.com/crate-ci/typos/blob/master/docs/reference.md to configure typos
+# Docs: https://github.com/crate-ci/typos/blob/master/docs/reference.md
 [files]
   extend-exclude = [
     ".agents",
@@ -29,7 +29,10 @@
   locale                       = "en-gb"
   extend-ignore-identifiers-re = []
   extend-ignore-words-re       = []
-  extend-ignore-re             = []
+  extend-ignore-re             = [
+    "(?Rm)^.*#\\s*typos:\\s*ignore-line$",
+    "(?s)<!--\\s*typos:off\\s*-->.*?<!--\\s*typos:on\\s*-->",
+  ]
 
 [default.extend-identifiers]
   hass  = "hass"
@@ -52,6 +55,12 @@
   capitalized = "capitalized"
   processer   = "processer"
   som         = "som"
+  Colors      = "Colors"
+  chage       = "chage"
+  exportfs    = "exportfs"
+  mke         = "mke"
+  Armor       = "Armor"
+  SCAP        = "SCAP"
 
 [type.lua]
   extend-glob = ["**/*.lua"]

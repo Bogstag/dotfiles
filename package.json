@@ -19,18 +19,19 @@
   "type": "module",
   "scripts": {
     "build": "vitepress build",
-    "check:shfmt": "shfmt --list --language-dialect bash --apply-ignore .",
-    "check:vp": "vp check",
     "dev": "vitepress --open",
-    "fix:md": "markdownlint-cli2 --fix .",
-    "fix:shfmt": "shfmt --write --language-dialect bash --apply-ignore .",
-    "fix:vp": "vp check --fix",
+    "md:fix": "markdownlint-cli2 --fix .",
     "preview": "vitepress preview",
     "serve": "vitepress serve",
+    "shfmt:check": "shfmt --list --language-dialect bash --apply-ignore .",
+    "shfmt:fix": "shfmt --write --language-dialect bash --apply-ignore .",
+    "vp:check": "vp check",
     "vp:danger": "vp check --fix-dangerously",
+    "vp:fix": "vp check --fix",
     "vp:staged": "vp staged"
   },
   "devDependencies": {
+    "@nolebase/vitepress-plugin-sidebar": "^2.21.1",
     "@shikijs/vitepress-twoslash": "^4.6.0",
     "@tsconfig/node-lts": "26.0.1",
     "@tsconfig/node-ts": "23.6.5",
@@ -42,35 +43,38 @@
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/devtools-vite-task": "^0.9.1",
     "@vitejs/devtools-vitest": "^0.8.3",
-    "eslint-plugin-tsdoc": "^0.5.4",
-    "markdownlint-cli2": "^0.24.2",
-    "markdownlint-cli2-formatter-default": "^0.0.6",
-    "markdownlint-cli2-formatter-template": "^0.0.4",
-    "markdownlint-rule-sembr": "^0.2.0",
-    "markdownlint-rule-table-format": "^1.0.3",
+    "eslint-plugin-tsdoc": "0.5.4",
+    "markdownlint-cli2": "0.24.2",
+    "markdownlint-cli2-formatter-default": "0.0.6",
+    "markdownlint-cli2-formatter-template": "0.0.4",
+    "markdownlint-rule-sembr": "0.4.0",
+    "markdownlint-rule-table-format": "1.0.3",
+    "tsrs": "7.1.0-beta.tsrs7",
     "typescript": "7.0.2",
-    "vite-plus": "1.8.0",
+    "vite-plus": "1.9.0",
     "vitepress": "^2.0.0-alpha.21",
-    "vitepress-sidebar": "1.41.0"
+    "vitepress-sidebar": "1.41.0",
+    "vitest": "5.1.2"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": "^11.0.0",
+      "version": "11",
       "onFail": "warn"
     },
     "runtime": {
       "name": "node",
-      "version": ">=26",
+      "version": "26",
       "onFail": "warn"
     }
   },
   "engines": {
-    "node": ">=26",
-    "npm": "^11.0.0"
+    "node": "26",
+    "npm": "11"
   },
   "packageManager": "npm@11.21.3"
 }

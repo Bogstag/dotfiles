@@ -3,7 +3,6 @@
 #
 
 model_reasoning_effort = "medium"
-# Text verbosity for GPT-5 family (Responses API): low | medium | high
 model_verbosity        = "low"
 sandbox_mode           = "workspace-write"
 approval_policy        = "on-request"
@@ -25,6 +24,34 @@ approvals_reviewer     = "user"
   autoArchiveAfterDays               = 90
   default-workspace-full-view        = true
   migratedFollowUpQueueToSteer       = false
+  git-pull-request-merge-method      = "squash"
+  pagesFullWidth                     = true
+  appearanceDiffMarkerStyle          = "color"
+  usePointerCursors                  = true
+  preventSleepWhileRunning           = true
+  show-context-window-usage          = true
+  browser-show-full-url              = true
+
+[desktop.appearanceDarkChromeTheme]
+  accent        = "#ff79c6"
+  accentSource  = "custom"
+  contrast      = 50
+  ink           = "#f9f9f9"
+  opaqueWindows = true
+  surface       = "#282a36"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+  code    = '"CaskaydiaCove Nerd Font Mono"'
+  content = '"CaskaydiaCove Nerd Font"'
+  ui      = '"CaskaydiaCove Nerd Font Propo"'
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+  diffAdded   = "#50fa7b"
+  diffRemoved = "#ff5555"
+  skill       = "#ad7bf9"
+
+[features]
+  memories = true
 
 [features.guardianv2]
   enabled = false
@@ -37,6 +64,22 @@ approvals_reviewer     = "user"
     trusted_hash = "sha256:5849b1ce2c0aa3d2b8ac8f9fede3219f44ddbb394075ff4cb7ff19acfabb7e02"
   }
 
+[hooks.state."worktrunk-markers@worktrunk:plugin.json#hooks[0]:permission_request:0:0"]
+  trusted_hash         = "sha256:b5f6112154fd814298da679652ea096e11434b7f2876d471eb00c790a68045d0"
+  trusted_content_hash = "sha256:71ea74f6c706bec1d3fff129ed70e29fd52f2f22d17ce00312341a9126a3479a"
+
+[hooks.state."worktrunk-markers@worktrunk:plugin.json#hooks[0]:session_end:0:0"]
+  trusted_hash         = "sha256:09b9fff83447c926af5f61010bc3dd3c8f2e6194c7c06b08f8acbf808a51710d"
+  trusted_content_hash = "sha256:71ea74f6c706bec1d3fff129ed70e29fd52f2f22d17ce00312341a9126a3479a"
+
+[hooks.state."worktrunk-markers@worktrunk:plugin.json#hooks[0]:user_prompt_submit:0:0"]
+  trusted_hash         = "sha256:e2ffec558188fd0988ad51768594f675801fd2a1ba2895b5df2aca2650d70c2a"
+  trusted_content_hash = "sha256:71ea74f6c706bec1d3fff129ed70e29fd52f2f22d17ce00312341a9126a3479a"
+
+[hooks.state."worktrunk-markers@worktrunk:plugin.json#hooks[0]:stop:0:0"]
+  trusted_hash         = "sha256:350c210fba4996f546f4d0483fc29286d73880ca5ef01fda3583ea2ce676945d"
+  trusted_content_hash = "sha256:71ea74f6c706bec1d3fff129ed70e29fd52f2f22d17ce00312341a9126a3479a"
+
 [marketplaces.plugins]
   source_type = "local"
   source      = "/home/bogge/Projects/plugins"
@@ -48,6 +91,10 @@ approvals_reviewer     = "user"
 [marketplaces.openai-bundled]
   source_type = "local"
   source      = "/home/bogge/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.worktrunk]
+  source_type = "git"
+  source      = "https://github.com/max-sixty/worktrunk.git"
 
 [mcp_servers]
   aperture  = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
@@ -65,13 +112,14 @@ approvals_reviewer     = "user"
     "BROWSER_USE_ACCESS_EXECUTOR_ID",
     "BROWSER_USE_ACCESS_PIPE_PATH",
     "BROWSER_USE_ACCESS_VERIFYING_IDENTITY",
+    "CODEX_APP_RUNTIME_CLI_PATH"
   ]
   startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
   BROWSER_USE_AVAILABLE_BACKENDS           = "chrome,iab,mcpapps"
   BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
-  BROWSER_USE_CODEX_APP_VERSION            = "26.1117.31558"
+  BROWSER_USE_CODEX_APP_VERSION            = "26.1123.101703"
   BROWSER_USE_TINYSKY_ENABLED              = "1"
   CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
   CODEX_HOME                               = "/home/bogge/.codex"
@@ -82,7 +130,7 @@ approvals_reviewer     = "user"
   NODE_REPL_NODE_MODULE_DIRS               = "/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
   NODE_REPL_NODE_PATH                      = "/usr/lib/chatgpt/resources/cua_node/bin/node"
   NODE_REPL_TRUSTED_CODE_PATHS             = "/home/bogge/.codex:/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
-  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1111.71025/scripts/browser-service.mjs"}'
+  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1123.101703/scripts/browser-service.mjs"}'
 
 [memories]
   generate_memories = true
@@ -107,6 +155,12 @@ approvals_reviewer     = "user"
   "template-creator@openai-primary-runtime" = { enabled = false }
   "unified-computer-use@openai-bundled"     = { enabled = false }
   "visualize@openai-bundled"                = { enabled = true }
+
+[plugins."worktrunk@worktrunk"]
+  enabled = true
+
+[plugins."worktrunk-markers@worktrunk"]
+  enabled = true
 
 [projects]
   "/home/bogge/.local/share/chezmoi"      = { trust_level = "trusted" }
@@ -179,11 +233,15 @@ approvals_reviewer     = "user"
 
 [[skills.config]]
   path    = "/home/bogge/.agents/skills/wayfinder/SKILL.md"
-  enabled = true
+  enabled = false
 
 [[skills.config]]
   path    = "/home/bogge/.agents/skills/writing-for-agents/SKILL.md"
   enabled = true
+
+[[skills.config]]
+  path    = "/home/bogge/.agents/skills/jouet-init/SKILL.md"
+  enabled = false
 
 [tui]
   fullscreen_transcript        = true

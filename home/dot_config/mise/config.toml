@@ -21,7 +21,10 @@
   VP_SETUP_NODE_VERSION          = "26"
 
 [hooks]
-  # postinstall = "mise run hooks:postinstall"
+  preinstall    = "mise run hooks:pre-install"
+  preuninstall  = "mise run hooks:pre-uninstall"
+  postinstall   = "mise run hooks:post-install"
+  postuninstall = "mise run hooks:post-uninstall"
 
 [plugins]
   eza       = "https://github.com/jdx/vfox-eza.git"
@@ -88,7 +91,6 @@
   7zip                                    = "latest"
   actionlint                              = "latest"
   age                                     = "latest"
-  antigravity-cli                         = "latest"
   "aqua:Kampfkarren/selene/light"         = "latest"
   "aqua:charmbracelet/freeze"             = "latest"
   "aqua:lasantosr/intelli-shell"          = "latest"
@@ -110,6 +112,7 @@
   "github:ddddddO/gtree"                  = "latest"
   "github:github/gh-actions-lock"         = "latest"
   "github:ivankovic/omnidiff"             = "latest"
+  # "github:mgit-at/cert-viewer"            = { version = "latest", attestations_since = "1.0.1" }
   go                                      = { version = "latest", bin = ["go", "gofmt"] }
   grex                                    = "latest"
   hk                                      = { version = "latest", workflow = "release.yml" }
@@ -133,6 +136,7 @@
   "npm:@343dev/optimizt"                  = "latest"
   "npm:@shikijs/cli"                      = "latest"
   "npm:bash-explainer"                    = "latest"
+  "npm:chrome-devtools-mcp"               = "latest"
   "npm:emoj"                              = "latest"
   "npm:pageres-cli"                       = "latest"
   oxfmt                                   = "latest"

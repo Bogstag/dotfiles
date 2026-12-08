@@ -5,8 +5,12 @@
   auto = true
 
 [env]
-  _.path        = ["node_modules/.bin"]
+  _.path        = ["./node_modules/.bin"]
   HK_OUTPUT_DIR = "./output/hk/"
+  NODE_ENV      = { default = "development" }
+
+[settings]
+  idiomatic_version_file_enable_tools = ["npm"]
 
 [settings.packslip]
   exec = true
@@ -17,11 +21,14 @@
   fetch     = true
   prune     = true
 
+  # dirs      = [".agents/skills", ".claude/skills", ".github/skills"]
+  # mise skills add --global --name, --dry-run
+  # kills.dirs and skills.global_dirs (MISE_SKILLS_DIRS, MISE_SKILLS_GLOBAL_DIRS
+  # [skills.release-notes]
+  # source = "path:skills/release-notes"
+
 [task_config]
   includes = ["tasks.toml"]
-
-[tasks.pre-commit]
-  run = "hk run pre-commit"
 
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
@@ -38,6 +45,8 @@
   }
   hk                              = "latest"
   ls-lint                         = "latest"
+  node                            = "26"
+  npm                             = "11"
   "npm:typescript"                = "latest"
   pkl                             = "latest"
   shellcheck                      = "latest"

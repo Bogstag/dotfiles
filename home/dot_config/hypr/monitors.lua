@@ -9,7 +9,7 @@ if type(o) == "table" then
 end
 --
 --
--- DP-4 (external) Centered layout above eDP-2
+-- DP-4 (external) Centred layout above eDP-2
 hl.monitor({
 	output = "DP-4",
 	mode = "1920x1080@60",
@@ -33,7 +33,7 @@ hl.monitor({
 	output = "eDP-1",
 	mode = "1920x1080@60",
 	position = "0x0",
-	scale = 1.25,
+	scale = 1,
 	vrr = false,
 	sdr_min_luminance = 0.2,
 	sdr_max_luminance = 80,
@@ -44,7 +44,3 @@ hl.monitor({
 -- - 1920x1080@144.00Hz
 -- - 1920x1080@60.00Hz
 --
--- omacontrol: the internal panel's scale is kept here as well, because
--- omacontrol: omarchy-hyprland-monitor-clamshell reads this file and puts
--- omacontrol: the panel back to it every couple of seconds while docked.
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })  -- omacontrol

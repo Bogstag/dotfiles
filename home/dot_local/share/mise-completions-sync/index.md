@@ -36,9 +36,9 @@ misecompsync clean
 By default, completions are synced for every installed tool. You can narrow the set with the following scope flags that `mise ls` accepts — they're passed straight through:
 
 - Scope flags
-  - `--global` or `-g`, cant run with local
-  - `--local` or `-l`, cant run with global
-  - `--current` or `-c`
+    - `--global` or `-g`, cant run with local
+    - `--local` or `-l`, cant run with global
+    - `--current` or `-c`
 - ⚠️ Dont run `--global clean` will remove completions for tools _not_ in the global config.
 - `--new-only` Sync new tools.
 

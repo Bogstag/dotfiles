@@ -515,7 +515,8 @@
     "**/*.code-search",
     "**/bower_components",
     "**/node_modules",
-    "**/vendor"
+    "**/vendor",
+    "LICENSE"
   ],
 
   // Use a plugin to recognise math

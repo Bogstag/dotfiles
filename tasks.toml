@@ -7,7 +7,7 @@
 
 ["Check:Hk"]
   description = "Check changed files and stage them if ok"
-  run         = "mise exec -- hk check --unstaged --stage"
+  run         = "mise exec -- hk check --unstaged --stage --no-fail-fast"
 
 ["Docs:UpdatePluginsExternalMarkdown"]
   # TODO: Find a way to run this auto after plugin update.
@@ -45,7 +45,7 @@
 
 ["Fix:Hk"]
   description = "Check changed files and stage them if ok"
-  run         = "mise exec -- hk fix --unstaged --stage"
+  run         = "mise exec -- hk fix --unstaged --stage --no-fail-fast"
 
 ["Get All Files Ext In Workspace"]
   run = '''
@@ -93,9 +93,56 @@
 ["Ryl:UpdateSchema"]
   run = "ryl --print-toml-config-schema > $HOME/.config/ryl/ryl.json"
 
+[build]
+  alias = "b"
+  run   = "vpr build"
+
+[check]
+  alias       = "c"
+  description = "Run the project's check script"
+  run         = "vpr '*:check'"
+
+[ci]
+  depends     = ["check", "build", "test"]
+  description = "Run all CI checks"
+
+[dev]
+  alias = "d"
+  run   = "vpr dev"
+
+[fix]
+  alias       = "f"
+  description = "Run the project's fix script"
+  run         = "vpr '*:fix'"
+
 ["format:gotmpl:write"]
   description = "Format go templates"
   env         = { CLICOLOR_FORCE = "0" }
   outputs     = [""]
   run         = "gotmplfmt -w ${file}"
   sources     = ["gotmplfmt"]
+
+[install]
+  alias = "i"
+  run   = "vp install"
+
+[npm-build]
+  description = "Build the project"
+  run         = "npm run build"
+
+[test]
+  alias       = "t"
+  description = "Run the project's tests"
+  run         = "vp test"
+
+  # Possible to run parallel
+  # [check]
+  # run = [
+  #   { parallel = ["cargo fmt --check", "cargo clippy"] },
+  #   { parallel = ["cargo test", "cargo doc"] },
+  # ]
+  # sources = ["src/**"]
+  # outputs = ["dist"]
+  # cache = { enabled = true, sandbox = true }
+  # Each script runs with the task's dir, env, tools, shell, secrets, usage values and cache.sandbox.
+  # Output is labelled [check#1], [check#2] and so on. The step works like { tasks = [...] }: it finishes when every script has finished

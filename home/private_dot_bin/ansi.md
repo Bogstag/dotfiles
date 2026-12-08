@@ -28,19 +28,19 @@ Leverage `ansi` as a Bash library, you gain access to the following functions.
 - `ansi::hideCursor` - Makes the cursor invisible.
 - `ansi::showCursor` - Restores the normal cursor to the screen.
 - Moves the cursor
-  - `ansi::up` - Optional argument for the number of lines.
-  - `ansi::down` - Optional argument for the number of lines.
-  - `ansi::forward` - Optional argument for the number of characters.
-  - `ansi::backward` - Optional argument for the number of characters.
-  - `ansi::nextLine` - Optional argument for the number of lines.
-  - `ansi::previousLine` - Optional argument for the number of lines.
-  - `ansi::column` - Optional argument for which column.
-  - `ansi::position` - Optional argument for the rows and columns in the format `R,C`. Both the row and the column are also optional.
-  - `ansi::tabForward` - Optional argument for the number of tab stops.
-  - `ansi::tabBackward` - Optional argument for the number of tab stops.
-  - `ansi::columnRelative` - Optional argument for the number of columns.
-  - `ansi::line` - Optional argument for the line number.
-  - `ansi::lineRelative` - Optional argument for the number of lines.
+    - `ansi::up` - Optional argument for the number of lines.
+    - `ansi::down` - Optional argument for the number of lines.
+    - `ansi::forward` - Optional argument for the number of characters.
+    - `ansi::backward` - Optional argument for the number of characters.
+    - `ansi::nextLine` - Optional argument for the number of lines.
+    - `ansi::previousLine` - Optional argument for the number of lines.
+    - `ansi::column` - Optional argument for which column.
+    - `ansi::position` - Optional argument for the rows and columns in the format `R,C`. Both the row and the column are also optional.
+    - `ansi::tabForward` - Optional argument for the number of tab stops.
+    - `ansi::tabBackward` - Optional argument for the number of tab stops.
+    - `ansi::columnRelative` - Optional argument for the number of columns.
+    - `ansi::line` - Optional argument for the line number.
+    - `ansi::lineRelative` - Optional argument for the number of lines.
 
 ### Text Attributes
 
@@ -57,9 +57,9 @@ All will automatically reset, unless `--no-reset`
 - `ansi::overline` is removed with `ansi::noOverline`
 - `ansi::font` Optional argument is 0-9, 0 = default font
 - `ansi::resetIdeogram` removes all below
-  - `ansi::ideogramRight`, `ansi::ideogramLeft`
-  - `ansi::ideogramRightDouble`, `ansi::ideogramLeftDouble`
-  - `ansi::ideogramStress`
+    - `ansi::ideogramRight`, `ansi::ideogramLeft`
+    - `ansi::ideogramRightDouble`, `ansi::ideogramLeftDouble`
+    - `ansi::ideogramStress`
 
 ### Foreground Text
 
@@ -104,9 +104,9 @@ Stop `--no-reset`.
 ### Reporting
 
 - `ansi::report`
-  - Writes a query to stderr (file descriptor 2)
-  - Listens for information from stdin (file descriptor 0)
-  - Returns the result through the environment variable `ANSI_REPORT`.
+    - Writes a query to stderr (file descriptor 2)
+    - Listens for information from stdin (file descriptor 0)
+    - Returns the result through the environment variable `ANSI_REPORT`.
 - `ansi::reportPosition` - ROW,COL
 - `ansi::reportWindowState` - "open" or "iconified"
 - `ansi::reportWindowPosition` - X,Y

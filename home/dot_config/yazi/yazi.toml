@@ -1,6 +1,6 @@
 #:schema https://yazi-rs.github.io/schemas/yazi.json
-# default file:///home/bogge/.config/yazi/yazi-default.toml
-# file:///home/bogge/.config/yazi/yazi.toml
+# Default file:///home/bogge/.config/yazi/yazi-default.toml
+# Source: file:///home/bogge/.config/yazi/yazi.toml
 
 [mgr]
   # linemode    = "size"
@@ -18,3 +18,21 @@
   # { url = "remote://*", run = "mime-ext.remote", prio = "high", group = "mime" },
   # { url = "", run = "", prio = "", group = "" },
   # ]
+
+[opener]
+  vscode = [
+    { run = "code %s", desc = "VS Code", for = "linux", orphan = true },
+    { run = "code --new-window %s", desc = "VS Code in new window", for = "linux", orphan = true },
+  ]
+
+[open]
+  prepend_rules = [
+    # Text
+    { mime = "text/*", use = ["edit", "reveal", "vscode"] },
+    # Image
+    { mime = "image/svg+xml", use = ["open", "reveal", "vscode"] },
+    # Code
+    { mime = "application/{javascript,json,ndjson,toml,wine-extension-ini,x-python-code,x-python-script,x-shellscript,x-shellscript,x-aml,xml,yaml}", use = ["edit", "reveal", "vscode"] },
+    # Fallback
+    { url = "*", use = ["open", "reveal", "vscode"] },
+  ]

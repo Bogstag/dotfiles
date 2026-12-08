@@ -4,36 +4,30 @@ layout: doc
 
 # ~
 
-- [.bashrc.d](./dot_bashrc.d)
-- [.bin](./private_dot_bin)
-- [.cargo](./dot_cargo)
-- [.cli.d](./dot_cli.d)
-- [.codex](./private_dot_codex)
-- [.config](./dot_config)
-- [.copilot](./private_dot_copilot)
-- [.gemini](./private_dot_gemini)
-- [.local](./dot_local)
-- [.pi](./private_dot_pi)
-- [.ssh](./private_dot_ssh)
-
-## .bashrc.d
+## [.bashrc.d](./dot_bashrc.d)
 
 Contains things to do with bash, but dont what to clutter bashrc file.
 
-- [.bashrc.d](./dot_bashrc.d)
+## [.bin](./private_dot_bin)
 
-## .bin
+My .bin folder contains some executable scripts
 
-My .bin folder. Contains some executable scripts
+## [.cargo](./dot_cargo)
 
-- [.bin](./private_dot_bin)
-
-## .cli.d
+## [.cli.d](./dot_cli.d)
 
 Starting a cli
 
-- [.cli.d](./dot_cli.d)
+## [.codex](./private_dot_codex)
 
-## .config
+## [.config](./dot_config)
 
-## .local
+## [.copilot](./private_dot_copilot)
+
+## [.gemini](./private_dot_gemini)
+
+## [.local](./dot_local)
+
+## [.pi](./private_dot_pi)
+
+## [.ssh](./private_dot_ssh)

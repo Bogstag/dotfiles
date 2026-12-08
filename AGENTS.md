@@ -54,8 +54,8 @@ Project skills is installed in .agents/skills (~/.local/share/chezmoi/.agents). 
 
 ## Current managed scope
 
-- Starship prompt configuration, including Tokyo Night styling.
-- Omarchy/Hyprland monitor configuration.
+- Starship prompt configuration.
+- Omarchy/Hyprland configuration.
 - Bitwarden SSH-agent integration for GitHub and Git SSH-signing configuration.
 - GitHub noreply email stored as reusable chezmoi template data.
 - Codex Aperture connection bootstrap, while mutable Codex preferences remain local.
