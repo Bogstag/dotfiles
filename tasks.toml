@@ -124,16 +124,12 @@
 
 [install]
   alias = "i"
-  run   = "vp install"
-
-[npm-build]
-  description = "Build the project"
-  run         = "npm run build"
+  run   = "vpr install"
 
 [test]
   alias       = "t"
   description = "Run the project's tests"
-  run         = "vp test"
+  run         = "vpr test"
 
   # Possible to run parallel
   # [check]

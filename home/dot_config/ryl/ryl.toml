@@ -1,6 +1,6 @@
 #:schema https://json.schemastore.org/ryl.json
 
-exclude = ["**/modify_*.yml", "**/modify_*.toml"]
+# exclude = ["**/modify_*.yml", "**/modify_*.toml"]
 
 [files]
   markdown = ["**/*.md", "*.mdx"]

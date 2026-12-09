@@ -2,22 +2,17 @@
   "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.24.2/schema/markdownlint-cli2-config-schema.json",
   "config": {
     // Defaults in this file is commented.
-    // "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema-strict.json",
-
     // Default state for all rules
     "default": true,
-
     // Path to configuration file to extend
     // "extends": "$HOME/.markdownlint-cli2.jsonc",
-
-    // region MD001 heading-incrementv0.41.1
+    // region MD001 heading-increment
     // Heading levels should only increment by one level at a time : https://github.com/DavidAnson/markdownlint/blob/main/doc/md001.md
     /*   "MD001": {
       // RegExp for matching title in front matter
       "front_matter_title": "^\\s*title\\s*[:=]",
     }, */
     // endregion
-
     // region MD003 heading-style
     // Heading style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md
     /*   "MD003": {
@@ -25,7 +20,6 @@
       "style": "consistent",
     }, */
     // endregion
-
     // region MD004 ul-style
     // Unordered list style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md004.md
     // List style
@@ -33,12 +27,10 @@
     //    "style": "consistent",
     // },
     // endregion
-
     // region MD005 list-indent
     // Inconsistent indentation for list items at the same level : https://github.com/DavidAnson/markdownlint/blob/main/doc/md005.md
     // "MD005": true,
     // endregion
-
     // region MD007 ul-inden
     // Unordered list indentation : https://github.com/DavidAnson/markdownlint/blob/main/doc/md007.md
     /*   "MD007": {
@@ -50,7 +42,6 @@
       "start_indent": 2,
     }, */
     // endregion
-
     // region MD009 no-trailing-space
     // Trailing spaces : https://github.com/DavidAnson/markdownlint/blob/main/doc/md009.md
     /*   "MD009": {
@@ -64,7 +55,6 @@
       "strict": false,
     }, */
     // endregion
-
     // region MD010 no-hard-tab
     // Hard tabs : https://github.com/DavidAnson/markdownlint/blob/main/doc/md010.md
     "MD010": {
@@ -76,12 +66,10 @@
       "spaces_per_tab": 2
     },
     // endregion
-
     // region MD011 no-reversed-link
     // Reversed link syntax : https://github.com/DavidAnson/markdownlint/blob/main/doc/md011.md
     // "MD011": true,
     // endregion
-
     // region MD012 no-multiple-blank
     // Multiple consecutive blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md
     /*   "MD012": {
@@ -89,7 +77,6 @@
       "maximum": 1,
     }, */
     // endregion
-
     // region MD013 line-length
     // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
     "MD013": {
@@ -111,32 +98,26 @@
       // "tables": false
     },
     // endregion
-
     // region MD014 commands-show-output
     // Dollar signs used before commands without showing output : https://github.com/DavidAnson/markdownlint/blob/main/doc/md014.md
     // "MD014": true,
     // endregion
-
     // region MD018 no-missing-space-at
     // No space after hash on atx style heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md018.md
     // "MD018": true,
     // endregion
-
     // region MD019 no-multiple-space-at
     // Multiple spaces after hash on atx style heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md019.md
     // "MD019": true,
     // endregion
-
     // region MD020 no-missing-space-closed-at
     // No space inside hashes on closed atx style heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md020.md
     // "MD020": true,
     // endregion
-
     // region MD021 no-multiple-space-closed-at
     // Multiple spaces inside hashes on closed atx style heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md021.md
     // "MD021": true,
     // endregion
-
     // region MD022 blanks-around-heading
     // Headings should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md
     /*   "MD022": {
@@ -148,12 +129,10 @@
       "lines_below": 1,
     }, */
     // endregion
-
     // region MD023 heading-start-lef
     // Headings must start at the beginning of the line : https://github.com/DavidAnson/markdownlint/blob/main/doc/md023.md
     // "MD023": true,
     // endregion
-
     // region MD024 no-duplicate-heading
     // Multiple headings with the same content : https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md
     "MD024": {
@@ -161,7 +140,6 @@
       // "siblings_only": false
     },
     // endregion
-
     // region MD025 single-title/single-h
     // Multiple top-level headings in the same document : https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md
     /*   "MD025": {
@@ -171,7 +149,6 @@
       "level": 1,
     }, */
     // endregion
-
     // region MD026 no-trailing-punctuatio
     // Trailing punctuation in heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md026.md
     /*   "MD026": {
@@ -179,7 +156,6 @@
       "punctuation": ".,;:!。，；：！",
     }, */
     // endregion
-
     // region MD027 no-multiple-space-blockquot
     // Multiple spaces after blockquote symbol : https://github.com/DavidAnson/markdownlint/blob/main/doc/md027.md
     /*   "MD027": {
@@ -187,12 +163,10 @@
       "list_items": true,
     }, */
     // endregion
-
     // region MD028 no-blanks-blockquot
     // Blank line inside blockquote : https://github.com/DavidAnson/markdownlint/blob/main/doc/md028.md
     // "MD028": true,
     // endregion
-
     // region MD029 ol-prefi
     // Ordered list item prefix : https://github.com/DavidAnson/markdownlint/blob/main/doc/md029.md
     /*   "MD029": {
@@ -200,7 +174,6 @@
       "style": "one_or_ordered",
     }, */
     // endregion
-
     // region MD030 list-marker-spac
     // Spaces after list markers : https://github.com/DavidAnson/markdownlint/blob/main/doc/md030.md
     /*   "MD030": {
@@ -214,7 +187,6 @@
       "ol_multi": 1,
     }, */
     // endregion
-
     // region MD031 blanks-around-fence
     // Fenced code blocks should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md031.md
     /*   "MD031": {
@@ -222,12 +194,10 @@
       "list_items": true,
     }, */
     // endregion
-
     // region MD032 blanks-around-list
     // Lists should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md
     // "MD032": true,
     // endregion
-
     // region MD033 no-inline-htm
     // Inline HTML : https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md
     "MD033": {
@@ -244,12 +214,10 @@
       "table_allowed_elements": []
     },
     // endregion
-
     // region MD034 no-bare-url
     // Bare URL used : https://github.com/DavidAnson/markdownlint/blob/main/doc/md034.md
     // "MD034": true,
     // endregion
-
     // region MD035 hr-style
     // Horizontal rule style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md035.md
     "MD035": {
@@ -257,7 +225,6 @@
       "style": "---"
     },
     // endregion
-
     // region MD036 no-emphasis-as-headin
     // Emphasis used instead of a heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md036.md
     /*   "MD036": {
@@ -265,22 +232,18 @@
       "punctuation": ".,;:!?。，；：！？",
     }, */
     // endregion
-
     // region MD037 no-space-in-emphasi
     // Spaces inside emphasis markers : https://github.com/DavidAnson/markdownlint/blob/main/doc/md037.md
     // "MD037": true,
     // endregion
-
     // region MD038 no-space-in-cod
     // Spaces inside code span elements : https://github.com/DavidAnson/markdownlint/blob/main/doc/md038.md
     // "MD038": true,
     // endregion
-
     // region MD039 no-space-in-link
     // Spaces inside link text : https://github.com/DavidAnson/markdownlint/blob/main/doc/md039.md
     // "MD039": true,
     // endregion
-
     // region MD040 fenced-code-language
     // Fenced code blocks should have a language specified : https://github.com/DavidAnson/markdownlint/blob/main/doc/md040.md
     /*   "MD040": {
@@ -290,7 +253,6 @@
       "language_only": false,
     }, */
     // endregion
-
     // region MD041 first-line-heading/first-line-h
     // First line in a file should be a top-level heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md
     "MD041": {
@@ -302,12 +264,10 @@
       "level": 1
     },
     // endregion
-
     // region MD042 no-empty-link
     // No empty links : https://github.com/DavidAnson/markdownlint/blob/main/doc/md042.md
     // "MD042": true,
     // endregion
-
     // region MD043 required-heading
     // Required heading structure : https://github.com/DavidAnson/markdownlint/blob/main/doc/md043.md
     // I dont understand this, so setting it to false.
@@ -331,7 +291,6 @@
     //   "match_case": false,
     // },
     // endregion
-
     // region MD044 proper-name
     // Proper names should have the correct capitalisation : https://github.com/DavidAnson/markdownlint/blob/main/doc/md044.md
     /*   "MD044": {
@@ -343,12 +302,10 @@
       "html_elements": true,
     }, */
     // endregion
-
     // region MD045 no-alt-tex
     // Images should have alternate text (alt text) : https://github.com/DavidAnson/markdownlint/blob/main/doc/md045.md
     // "MD045": true,
     // endregion
-
     // region MD046 code-block-style
     // Code block style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md046.md
     "MD046": {
@@ -356,12 +313,10 @@
       "style": "fenced"
     },
     // endregion
-
     // region MD047 single-trailing-newline
     // Files should end with a single newline character : https://github.com/DavidAnson/markdownlint/blob/main/doc/md047.md
     // "MD047": true,
     // endregion
-
     // region MD048 code-fence-style
     // Code fence style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md048.md
     /*   "MD048": {
@@ -369,7 +324,6 @@
       "style": "consistent",
     }, */
     // endregion
-
     // region MD049 emphasis-style
     // Emphasis style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md049.md
     /*   "MD049": {
@@ -377,7 +331,6 @@
       "style": "consistent",
     }, */
     // endregion
-
     // region MD050 strong-style
     // Strong style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md050.md
     /*   "MD050": {
@@ -385,7 +338,6 @@
       "style": "consistent",
     }, */
     // endregion
-
     // region MD051 link-fragment
     // Link fragments should be valid : https://github.com/DavidAnson/markdownlint/blob/main/doc/md051.md
     /*   "MD051": {
@@ -395,7 +347,6 @@
       "ignored_pattern": "",
     }, */
     // endregion
-
     // region MD052 reference-links-image
     // Reference links and images should use a label that is defined : https://github.com/DavidAnson/markdownlint/blob/main/doc/md052.md
     /*   "MD052": {
@@ -405,7 +356,6 @@
       "shortcut_syntax": false,
     }, */
     // endregion
-
     // region MD053 link-image-reference-definition
     // Link and image reference definitions should be needed : https://github.com/DavidAnson/markdownlint/blob/main/doc/md053.md
     /*   "MD053": {
@@ -413,7 +363,6 @@
       "ignored_definitions": ["//"],
     }, */
     // endregion
-
     // region MD054 link-image-style
     // Link and image style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md
     /*   "MD054": {
@@ -431,7 +380,6 @@
       "url_inline": true,
     }, */
     // endregion
-
     // region MD055 table-pipe-style
     // Table pipe style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md055.md
     /*   "MD055": {
@@ -439,17 +387,14 @@
       "style": "consistent",
     }, */
     // endregion
-
     // region MD056 table-column-coun
     // Table column count : https://github.com/DavidAnson/markdownlint/blob/main/doc/md056.md
     // "MD056": true,
     // endregion
-
     // region MD058 blanks-around-table
     // Tables should be surrounded by blank lines : https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md
     // "MD058": true,
     // endregion
-
     // region MD059 descriptive-link-tex
     // Link text should be descriptive : https://github.com/DavidAnson/markdownlint/blob/main/doc/md059.md
     /*   "MD059": {
@@ -457,7 +402,6 @@
       "prohibited_texts": ["click here", "here", "link", "more"],
     }, */
     // endregion
-
     // region MD060 table-column-style
     // Table column style : https://github.com/DavidAnson/markdownlint/blob/main/doc/md060.md
     "MD060": {
@@ -466,17 +410,7 @@
       // Table column style
       "style": "aligned"
     },
-    // endregion MD060
-
-    // region table-format
-    "table-format": {
-      // "style": "aligned", // Default "aligned"
-      "aligned_delimiter": true
-      // "fix": true, // Default true
-      // "fixApplicator": true // Default true
-    },
     // endregion table-format
-
     // region Semantic Line Breaks (SemBr)
     // https://www.npmjs.com/package/markdownlint-rule-sembr
     // Line starts with punctuation that belongs to the previous line
@@ -486,29 +420,31 @@
     // A sentence ends mid-line, fixable
     "SEMBR003": true,
     // A code span is split across lines
-    "SEMBR004": false
+    "SEMBR004": false,
     // endregion Semantic Line Breaks (SemBr)
+    // endregion MD060
+    // region table-format
+    "table-format": {
+      // "style": "aligned", // Default "aligned"
+      "aligned_delimiter": true
+      // "fix": true, // Default true
+      // "fixApplicator": true // Default true
+    }
   },
-
   // region Settings
   // Include a custom rule package
   "customRules": [
     "markdownlint-rule-table-format",
     "markdownlint-rule-sembr"
   ],
-
   // Fix fixable errors
   "fix": true,
-
   // Define a custom front matter pattern
   // "frontMatter": "<head>[\\s\\S]*<\/head>",
-
   // Ignore files referenced by .gitignore (only valid at root)
   "gitignore": true,
-
   // Define glob expressions to use (only valid at root)
   // "globs": [],
-
   // Define glob expressions to ignore
   "ignores": [
     "**/.git",
@@ -517,24 +453,18 @@
     "**/node_modules",
     "**/vendor"
   ],
-
   // Use a plugin to recognise math
   // "markdownItPlugins": [
   //   [ "markdown-it-emoji/dist/light.cjs.js" ]
   // ],
-
   // Additional paths to resolve module locations from
   // "modulePaths": [],
-
   // Disable banner message on stdout (only valid at root)
   "noBanner": true,
-
   // Disable inline config comments
   "noInlineConfig": true,
-
   // Disable progress on stdout (only valid at root)
   // "noProgress": true,
-
   // Use a specific formatter (only valid at root)
   "outputFormatters": [
     ["markdownlint-cli2-formatter-default"],
@@ -545,7 +475,6 @@
       }
     ]
   ],
-
   // Disable different rules for some files
   //   "overrides": [
   //     // Add another rule for CHANGELOG.md
@@ -563,7 +492,6 @@
   //       "combine": "replace"
   //     }
   //   ],
-
   // Show found files on stdout (only valid at root)
   "showFound": true
   // endregion Settings

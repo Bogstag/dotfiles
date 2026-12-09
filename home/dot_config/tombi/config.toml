@@ -4,7 +4,7 @@ toml-version = "v1.1.0"
 
 [files]
   exclude = [".cache/**/*.toml", "**/modify_*.toml"]
-  include = ["**/*.toml"]
+  include = ["**/*.toml", "**/*.toml.tmpl"]
 
 [format]
   rules = {
@@ -80,6 +80,7 @@ toml-version = "v1.1.0"
     "$HOME/.config/chezmoi.toml",
     "**/.chezmoi.toml",
     "**/chezmoi.toml",
+    "**/.chezmoi.toml.tmpl",
   ]
   overrides = [
     {
@@ -277,4 +278,7 @@ toml-version = "v1.1.0"
     "**/yazi/keymap.toml",
     "**/yazi/theme.toml",
   ]
-  format.rules  = { line-width = 255 }
+  format        = {
+    enabled = true,
+    rules   = { line-width = 255 },
+  }

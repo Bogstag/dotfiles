@@ -20,7 +20,7 @@
   "scripts": {
     "build": "vitepress build",
     "dev": "vitepress --open",
-    "md:fix": "markdownlint-cli2 --fix .",
+    "md:fix": "markdownlint-cli2 --config ./.markdownlint-cli2.jsonc --fix **/*.md",
     "preview": "vitepress preview",
     "serve": "vitepress serve",
     "shfmt:check": "shfmt --list --language-dialect bash --apply-ignore .",

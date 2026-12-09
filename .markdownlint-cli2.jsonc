@@ -511,12 +511,18 @@
 
   // Define glob expressions to ignore
   "ignores": [
+    ".agents/",
+    ".codegraph/",
+    ".codex/",
+    ".devtools-oxc/",
+    ".ryl_cache/",
+    ".vite-hooks/",
     "**/.git",
     "**/*.code-search",
-    "**/bower_components",
     "**/node_modules",
-    "**/vendor",
-    "LICENSE"
+    "LICENSE",
+    "node_modules/",
+    "output/"
   ],
 
   // Use a plugin to recognise math
@@ -531,7 +537,7 @@
   "noBanner": true,
 
   // Disable inline config comments
-  "noInlineConfig": true,
+  "noInlineConfig": false,
 
   // Disable progress on stdout (only valid at root)
   // "noProgress": true,

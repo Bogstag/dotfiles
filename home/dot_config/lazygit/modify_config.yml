@@ -1,21 +1,24 @@
-{{/* gotmplfmt-ignore-start */}}
 # $schema: https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+# chezmoi:template:left-delimiter="# {{" right-delimiter="}}"
+# source: file:///home/bogge/.config/lazygit/config.yml
 
 git:
   diffRenderers:
     - command: delta --dark --paging=never
-{{/* gotmplfmt-ignore-end */}}
-{{/* chezmoi:modify-template */ -}}
-{{/* Load existing configuration */ -}}
-{{ $config := toYaml dict -}}
-{{ if not (.chezmoi.stdin | empty) -}}
-{{   $config = .chezmoi.stdin -}}
-{{ end -}}
 
-{{/* Load dracula theme */ -}}
-{{ $theme := include (joinPath .chezmoi.destDir ".config/lazygit/dracula.yml") | fromYaml -}}
+# {{/* chezmoi:modify-template */ -}}
+# {{/* chezmoi:template:format-indent=" " */}}
+# {{/* chezmoi:template:format-indent-width=2 */}}
+# {{/* Load existing configuration */ -}}
+# {{ $config := toYaml dict -}}
+# {{ if not (.chezmoi.stdin | empty) -}}
+# {{   $config = .chezmoi.stdin -}}
+# {{ end -}}
 
-{{/* Set dracula theme */ -}}
-{{ $output := setValueAtPath "gui" $theme $config  -}}
+# {{/* Load dracula theme */ -}}
+# {{ $theme := include (joinPath .chezmoi.destDir ".config/lazygit/dracula.yml") | fromYaml -}}
 
-{{ toYaml $output -}}
+# {{/* Set dracula theme */ -}}
+# {{ $output := setValueAtPath "gui" $theme $config  -}}
+
+# {{ toYaml $output -}}
