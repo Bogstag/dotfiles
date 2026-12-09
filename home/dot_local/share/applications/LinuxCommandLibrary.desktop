@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=LinuxCommandLibrary
+Comment=LinuxCommandLibrary
+Exec=omarchy-launch-webapp "https://linuxcommandlibrary.com/"
+Terminal=false
+Type=Application
+Icon=linuxcommandlibrary
+StartupNotify=true
+StartupWMClass=chrome-linuxcommandlibrary.com__-Default

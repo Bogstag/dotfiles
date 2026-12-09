@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=wttrv1
+Comment=wttr version 1 TODO: It do not work, fix it
+Exec=xdg-terminal-exec --hold  --title=wttr_v1 curl v1.wttr.in
+Terminal=false
+Type=Application
+Icon=wttrv1
+StartupNotify=false
