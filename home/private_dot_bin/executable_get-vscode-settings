@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # TODO: I dont like to mix like this, but see it as a POC
 # Example:

@@ -192,7 +192,7 @@ local Hk = new Group {
 // region MARK: Shell
 local Shell = new Group {
   // dir = "."
-  stage =
+  local shellfiles =
     List(
       "**/*.bash",
       "**/*.bats",
@@ -200,7 +200,13 @@ local Shell = new Group {
       "**/*.sh.tmpl",
       "**/*.sh",
       "**/*.zsh",
-      "executable_*",
+      "**/executable_*",
+    )
+  stage = shellfiles
+  local shellfiles_match_any =
+    List(
+      new FileSelector { glob = shellfiles },
+      new FileSelector { types = List("sh", "bash") },
     )
   steps {
     ["shellcheck"] = (Builtins.shellcheck) {
@@ -209,6 +215,7 @@ local Shell = new Group {
       // mise_tools = List("shellcheck")
       // glob = List("**/*.sh", "**/*.bash")
       // types = List("sh", "bash")
+      match_any = shellfiles_match_any
       // check = "shellcheck --rcfile=./.shellcheckrc {{files}}"
       fix = "shellcheck --rcfile=./.shellcheckrc {{files}}"
       // check_diff = "shellcheck --rcfile=./.shellcheckrc --format=diff {{files}}"
@@ -225,8 +232,8 @@ local Shell = new Group {
       // description = "Shell formatter"
       // mise_tools = List("shfmt")
       // glob = List("**/*.sh", "**/*.bash", "**/*.mksh", "**/*.bats", "**/*.zsh")
-
       // types = List("sh", "bash", "zsh")
+      match_any = shellfiles_match_any
       depends = "shellcheck"
       // TODO: shfmt dont run without --language-dialect bash, it used to but not now.
       // FIX: panic: LangAuto is not supported by the parser at this time

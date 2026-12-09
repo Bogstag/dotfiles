@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+shopt -s nullglob
+
+# shellcheck source=./func/cls2
+for f in "$HOME"/.cli.d/func/*; do source "$f"; done
