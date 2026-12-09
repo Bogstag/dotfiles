@@ -86,20 +86,26 @@ if [[ ${LC_IDENTIFICATION} != "$sv" ]]; then
 	echo "[Wrong]: ${LC_IDENTIFICATION} should be: LC_IDENTIFICATION=${sv} | Score: ${score}"
 fi
 
-userLocaleFile="/home/${USER}/.config/locale.conf"
+echo "${score} settings is wrong."
 
-# ${XDG_CONFIG_HOME:-${HOME:-/home/${USER}}/.config}/locale.conf
-
-if [[ ! -f $userLocaleFile ]]; then
-	echo "Creating ${userLocaleFile}"
-	touch "$userLocaleFile"
-fi
 # Removed GB English locales too much work with spelling and so on.
 # I give up, and I hate myself for it.
 
-echo "Setting locale in ${userLocaleFile}"
+if [[ ${score} -gt 0 ]]; then
+	echo "Setting settings for user locale..."
 
-bash -c 'cat > /home/${USER:?}/.config/locale.conf <<EOF
+	userLocaleFile="/home/${USER}/.config/locale.conf"
+
+	# ${XDG_CONFIG_HOME:-${HOME:-/home/${USER}}/.config}/locale.conf
+
+	if [[ ! -f $userLocaleFile ]]; then
+		echo "Creating ${userLocaleFile}"
+		touch "$userLocaleFile"
+	fi
+
+	echo "Setting locale in ${userLocaleFile}"
+
+	bash -c 'cat > /home/${USER:?}/.config/locale.conf <<EOF
 # Do not set LC_ALL it overrides everything below!
 # LC_ALL
 
@@ -150,21 +156,19 @@ LC_TELEPHONE=sv_SE.UTF-8
 LC_TIME=sv_SE.UTF-8
 EOF'
 
-echo "User locale done. Reboot to apply changes. > sudo reboot"
-
-echo "Trying setting settings for system locale..."
-if [[ ${score} -lt 6 ]]; then
-	echo "${score} settings is wrong. Set the them manual."
-	exit 0
+	echo "User locale done. Reboot to apply changes. > sudo reboot"
 fi
 
-# Add Swedish and US English locales,
-echo "Generating en_US.UTF-8 sv_SE.UTF-8 locales..."
-sudo locale-gen en_US.UTF-8 sv_SE.UTF-8
+if [[ ${score} -gt 5 ]]; then
+	echo "Setting settings for system locale..."
 
-# Write desired locales directly to /etc/locale.conf
-echo "Setting locale in /etc/locale.conf..."
-sudo bash -c 'cat > /etc/locale.conf <<EOF
+	# Add Swedish and US English locales,
+	echo "Generating en_US.UTF-8 sv_SE.UTF-8 locales..."
+	sudo locale-gen en_US.UTF-8 sv_SE.UTF-8
+
+	# Write desired locales directly to /etc/locale.conf
+	echo "Setting locale in /etc/locale.conf..."
+	sudo bash -c 'cat > /etc/locale.conf <<EOF
 # Do not set LC_ALL it overrides everything below!
 # LC_ALL
 
@@ -206,4 +210,5 @@ LC_TELEPHONE=sv_SE.UTF-8
 LC_TIME=sv_SE.UTF-8
 EOF'
 
-echo "Reboot to apply changes. > sudo reboot"
+	echo "Reboot to apply changes. > sudo reboot"
+fi

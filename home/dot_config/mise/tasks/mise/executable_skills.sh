@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-#MISE description="Add or update global skills"
-#USAGE arg "<shell>" help="Bash or Powershell" default="bash" {
-#USAGE   choices "bash" "powershell"
-#USAGE }
-#USAGE flag "-n --new" help="Sync new tools"
-#USAGE flag "-c --clean" help="Clean up completions for uninstalled or switched-off tools"
+# #MISE description="Add or update global skills"
+# #USAGE arg "<shell>" help="Bash or Powershell" default="bash" {
+# #USAGE   choices "bash" "powershell"
+# #USAGE }
+# #USAGE flag "-n --new" help="Sync new tools"
+# #USAGE flag "-c --clean" help="Clean up completions for uninstalled or switched-off tools"
 
-mise skills sync --global
+# mise skills sync --global
 
 # List and link the agent skills that active tools ship
 # Usage: mise skills [SUBCOMMAND]

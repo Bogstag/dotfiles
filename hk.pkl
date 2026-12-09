@@ -47,16 +47,22 @@ local Secrets = new Group {
 
 // region MARK: Lua
 local Lua = new Group {
+  stage = List("**/*.lua")
   steps {
     ["selene"] = (Builtins.selene) {
-    // description = "Lua linter"
-    // mise_tools = List("aqua:Kampfkarren/selene/light")
-    // types = List("lua")
+      // description = "Lua linter"
+      // mise_tools = List("aqua:Kampfkarren/selene/light")
+      // types = List("lua")
+      fix = new CommandSpec {
+        command = new Command { argv = List("selene", "{{files}}") }
+        effect = "read"
+      }
     }
     ["stylua"] = (Builtins.stylua) {
-    // description = "Lua formatter"
-    // mise_tools = List("stylua")
-    // types = List("lua")
+      // description = "Lua formatter"
+      // mise_tools = List("stylua")
+      // types = List("lua")
+      depends = "selene"
     }
   }
 }
@@ -65,42 +71,59 @@ local Lua = new Group {
 // region MARK: Markdown
 local Markdown = new Group {
   exclude = List("home/dot_config/yazi/plugins/*.md")
+  stage = List("**/*.md", "**/*.markdown")
   steps {
-  // ["markdown_lint"] = (Builtins.markdown_lint) {
-  //   // description = "Markdown linter"
-  //   // mise_tools = List("npm:markdownlint-cli")
-  //   // glob = List("**/*.md", "**/*.markdown")
-  //   check = new CommandSpec {
-  //     command = new Command { argv = List("markdownlint-cli2", "{{files}}") }
-  //     effect = "read"
-  //   }
-  //   fix = new CommandSpec {
-  //     command = new Command { argv = List("markdownlint-cli2", "--fix", "{{files}}") }
-  //     effect = "write"
-  //   }
-  // }
-  // ["ryl_markdown"] = (Builtins.ryl_markdown) {
-  // // description = "Lint YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
-  // // mise_tools = List("aqua:owenlamont/ryl")
-  // // types = List("markdown")
-  // }
-  // ["ryl_markdown_format"] = (Builtins.ryl_markdown_format) {
-  //   // description = "Format YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
-  //   // mise_tools = List("aqua:owenlamont/ryl")
-  //   // types = List("markdown")
-  //   depends = "ryl_markdown"
-  // }
+    ["markdown_lint"] = (Builtins.markdown_lint) {
+      // description = "Markdown linter"
+      // mise_tools = List("npm:markdownlint-cli")
+      // glob = List("**/*.md", "**/*.markdown")
+      check = new CommandSpec {
+        command = new Command {
+          argv = List("markdownlint-cli2", "--config", "./.markdownlint-cli2.jsonc", "{{files}}")
+        }
+        effect = "read"
+      }
+      fix = new CommandSpec {
+        command = new Command {
+          argv =
+            List(
+              "markdownlint-cli2",
+              "--config",
+              "./.markdownlint-cli2.jsonc",
+              "--fix",
+              "{{files}}",
+            )
+        }
+        effect = "write"
+      }
+    }
+    ["ryl_markdown"] = (Builtins.ryl_markdown) {
+    // description = "Lint YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
+    // mise_tools = List("aqua:owenlamont/ryl")
+    // types = List("markdown")
+    }
+    ["ryl_markdown_format"] = (Builtins.ryl_markdown_format) {
+      // description = "Format YAML embedded in Markdown (front matter + fenced yaml blocks) with ryl"
+      // mise_tools = List("aqua:owenlamont/ryl")
+      // types = List("markdown")
+      depends = "ryl_markdown"
+    }
   }
 }
 // endregion Markdown
 
 // region MARK: Pkl
 local Pkl = new Group {
+  stage = List("hk.pkl", ".config/hk.pkl", "**/*.pkl")
   steps {
     ["pkl"] = (Builtins.pkl) {
-    // description = "Pkl configuration language"
-    // mise_tools = List("pkl")
-    // types = List("pkl")
+      // description = "Pkl configuration language"
+      // mise_tools = List("pkl")
+      // types = List("pkl")
+      fix = new CommandSpec {
+        command = "pkl eval {{files}} >/dev/null"
+        effect = "write"
+      }
     }
 
     ["pkl_format"] = (Builtins.pkl_format) {
@@ -109,12 +132,31 @@ local Pkl = new Group {
       // types = List("pkl")
       depends = "pkl"
     }
+
+    ["hk_test"] = (Builtins.hk_test) {
+      // description = "Run step-defined hk's tests"
+      // glob = List("hk.pkl", ".config/hk.pkl")
+      fix = new CommandSpec {
+        command = "hk test --quiet"
+        effect = "write"
+      }
+    }
+
+    ["hk_validate"] = (Builtins.hk_validate) {
+      // description = "Validate hk.pkl and fail on warnings"
+      // glob = List("hk.pkl", ".config/hk.pkl")
+      fix = new CommandSpec {
+        command = "hk validate --deny-warnings"
+        effect = "read"
+      }
+    }
   }
 }
 // endregion Pkl
 
 // region MARK: EditorConfig
 local EditorConfig = new Group {
+  stage = List("**/.editorconfig", "**/dot_editorconfig")
   steps {
     ["editorconfig_checker"] = (Builtins.editorconfig_checker) {
       // description = "Validate files against EditorConfig rules"
@@ -127,25 +169,7 @@ local EditorConfig = new Group {
 
 // region MARK: Hk
 local Hk = new Group {
-  exclude =
-    List(
-      // "**/*.ps1",
-      // "**/*.tmpl",
-      "**/executable_*" // They becomes executable, they are not now.
-      // "home/dot_bash_profile",
-      // "home/dot_bashrc.d/**",
-    )
   steps {
-    ["check_shebang_scripts_are_executable"] = (Builtins.check_shebang_scripts_are_executable) {
-    // category = "Special Purpose"
-    // description = "Verify files with shebang lines are executable"
-    // mise_tools = List("hk")
-    // types = List("text")
-    }
-    ["check-executables-have-shebangs"] = (Builtins.check_executables_have_shebangs) {
-    // description = "Verify executable files have shebang lines"
-    // types = List("text")
-    }
     ["trailing_whitespace"] = (Builtins.trailing_whitespace) {
     // description = "Detect and remove trailing whitespace"
     // types = List("text")
@@ -161,29 +185,29 @@ local Hk = new Group {
     ["destroyed-symlinks"] = (Builtins.destroyed_symlinks) {
     // description = "Detect symlinks replaced by regular files holding their target path"
     }
-    ["hk_test"] = (Builtins.hk_test) {
-    // description = "Run step-defined hk's tests"
-    // glob = List("hk.pkl", ".config/hk.pkl")
-    }
-    ["hk_validate"] = (Builtins.hk_validate) {
-    // description = "Validate hk.pkl and fail on warnings"
-    // glob = List("hk.pkl", ".config/hk.pkl")
-    }
   }
 }
 // endregion Hk
 
 // region MARK: Shell
 local Shell = new Group {
-  dir = "."
-  stage = List("**/*.sh", "**/*.bash", "**/*.bats")
+  // dir = "."
+  stage =
+    List(
+      "**/*.bash",
+      "**/*.bats",
+      "**/*.mksh",
+      "**/*.sh.tmpl",
+      "**/*.sh",
+      "**/*.zsh",
+      "executable_*",
+    )
   steps {
     ["shellcheck"] = (Builtins.shellcheck) {
       // profiles = List("linter")
       // description = "Shell script analyser"
       // mise_tools = List("shellcheck")
       // glob = List("**/*.sh", "**/*.bash")
-      stage = List("**/*.sh", "**/*.bash")
       // types = List("sh", "bash")
       // check = "shellcheck --rcfile=./.shellcheckrc {{files}}"
       fix = "shellcheck --rcfile=./.shellcheckrc {{files}}"
@@ -193,7 +217,6 @@ local Shell = new Group {
       // profiles = List("formatter")
       // description = "The corrective bash syntax highlighter"
       // mise_tools = List("shellharden")
-      stage = List("**/*.sh", "**/*.bash")
       // types = List("bash", "sh")
       depends = "shellcheck"
     }
@@ -202,7 +225,7 @@ local Shell = new Group {
       // description = "Shell formatter"
       // mise_tools = List("shfmt")
       // glob = List("**/*.sh", "**/*.bash", "**/*.mksh", "**/*.bats", "**/*.zsh")
-      stage = List("**/*.sh", "**/*.bash", "**/*.mksh", "**/*.bats", "**/*.zsh")
+
       // types = List("sh", "bash", "zsh")
       depends = "shellcheck"
       // TODO: shfmt dont run without --language-dialect bash, it used to but not now.
@@ -227,17 +250,51 @@ local Shell = new Group {
         effect = "write"
       }
     }
+
+    ["check_shebang_scripts_are_executable"] = (Builtins.check_shebang_scripts_are_executable) {
+      // category = "Special Purpose"
+      // description = "Verify files with shebang lines are executable"
+      // mise_tools = List("hk")
+      // types = List("text")
+      exclude =
+        List(
+          // They becomes executable, they are not now.
+          "**/executable_*",
+        )
+      fix = new CommandSpec {
+        command = new Command {
+          argv = List("hk", "util", "check-shebang-scripts-are-executable", "{{files}}")
+        }
+        effect = "read"
+      }
+    }
+
+    ["check-executables-have-shebangs"] = (Builtins.check_executables_have_shebangs) {
+      // description = "Verify executable files have shebang lines"
+      // types = List("text")
+      fix = new CommandSpec {
+        command = new Command {
+          argv = List("hk", "util", "check-executables-have-shebangs", "{{files}}")
+        }
+        effect = "read"
+      }
+    }
   }
 }
 // endregion Shell
 
 // region MARK: TOML
 local TOML = new Group {
+  stage = List("**/*.toml", "**/*.toml.tmpl")
   steps {
     ["tombi"] = (Builtins.tombi) {
-    // description = "TOML linter"
-    // mise_tools = List("tombi")
-    // glob = "**/*.toml"
+      // description = "TOML linter"
+      // mise_tools = List("tombi")
+      // glob = "**/*.toml"
+      fix = new CommandSpec {
+        command = new Command { argv = List("tombi", "lint", "--quiet", "{{files}}") }
+        effect = "read"
+      }
     }
     ["tombi_format"] = (Builtins.tombi_format) {
       // description = "TOML formatter"
@@ -251,6 +308,7 @@ local TOML = new Group {
 
 // region MARK: YAML
 local YAML = new Group {
+  stage = List("**/*.yaml", "**/*.yml")
   steps {
     ["ryl"] = (Builtins.ryl) {
     // description = "Re-implementation of yamllint in Rust"
@@ -285,10 +343,6 @@ local JS_TS = new Group {
       "**/*.json",
       "**/*.jsonc",
       "**/*.json5",
-      "**/*.yaml",
-      "**/*.yml",
-      "**/*.md",
-      "**/*.markdown",
       "**/*.html",
       "**/*.htm",
       "**/*.css",
@@ -297,56 +351,62 @@ local JS_TS = new Group {
       "**/*.graphql",
       "**/*.gql",
       "**/*.handlebars",
-      "**/*.hbs",
-      "**/*.toml",
+      "**/*.hbs"
+      // // YAML - formatting is handled by ryl.
+      // "**/*.yaml",
+      // "**/*.yml"
+      // // Markdown formatting is handled by markdownlint-cli2.
+      // "**/*.md",
+      // "**/*.markdown"
+      // // TOML - formatting is handled by Tombi.
+      // "**/*.toml",
     )
   steps {
     ["vp_check"] = (Builtins.vp_check) {
-    // description = "Formats, lints, and type checks code together"
-    // mise_tools = List("vp") TODO: Remove current vp and reinstall with Mise
-    // glob =
-    //   List(
-    //     // JS/TS
-    //     "**/*.js",
-    //     "**/*.mjs",
-    //     "**/*.cjs",
-    //     "**/*.ts",
-    //     "**/*.mts",
-    //     "**/*.cts",
-    //     // React
-    //     "**/*.jsx",
-    //     "**/*.tsx",
-    //     "**/*.mdx",
-    //     // Frontend Frameworks
-    //     "**/*.vue",
-    //     "**/*.svelte",
-    //     "**/*.astro",
-    //     // JSON
-    //     "**/*.json",
-    //     "**/*.jsonc",
-    //     "**/*.json5",
-    //     // YAML
-    //     "**/*.yaml",
-    //     "**/*.yml",
-    //     // Markdown
-    //     "**/*.md",
-    //     "**/*.markdown",
-    //     // HTML
-    //     "**/*.html",
-    //     "**/*.htm",
-    //     // CSS
-    //     "**/*.css",
-    //     "**/*.scss",
-    //     "**/*.less",
-    //     // GraphQL
-    //     "**/*.graphql",
-    //     "**/*.gql",
-    //     // Handlebars
-    //     "**/*.handlebars",
-    //     "**/*.hbs",
-    //     // TOML
-    //     "**/*.toml",
-    //   )
+      // description = "Formats, lints, and type checks code together"
+      glob =
+        List(
+          // JS/TS
+          "**/*.js",
+          "**/*.mjs",
+          "**/*.cjs",
+          "**/*.ts",
+          "**/*.mts",
+          "**/*.cts",
+          // React
+          "**/*.jsx",
+          "**/*.tsx",
+          "**/*.mdx",
+          // Frontend Frameworks
+          "**/*.vue",
+          "**/*.svelte",
+          "**/*.astro",
+          // JSON
+          "**/*.json",
+          "**/*.jsonc",
+          "**/*.json5",
+          // // YAML - formatting is handled by ryl.
+          // "**/*.yaml",
+          // "**/*.yml"
+          // // Markdown formatting is handled by markdownlint-cli2.
+          // "**/*.md",
+          // "**/*.markdown"
+          // HTML
+          "**/*.html",
+          "**/*.htm",
+          // CSS
+          "**/*.css",
+          "**/*.scss",
+          "**/*.less",
+          // GraphQL
+          "**/*.graphql",
+          "**/*.gql",
+          // Handlebars
+          "**/*.handlebars",
+          "**/*.hbs"
+          // // TOML - formatting is handled by Tombi.
+          // "**/*.toml",
+        )
     }
   }
 }
@@ -408,7 +468,6 @@ hooks {
     stage = true
     steps {
       ["EditorConfig"] = EditorConfig
-      // ["Go"] = Go
       ["Hk"] = Hk
       ["Infrastructure"] = Infrastructure
       ["JS_TS"] = JS_TS
@@ -419,6 +478,8 @@ hooks {
       ["Shell"] = Shell
       ["TOML"] = TOML
       ["YAML"] = YAML
+
+      // ["Go"] = Go
     }
   }
 
@@ -428,7 +489,6 @@ hooks {
     stage = true
     steps {
       ["EditorConfig"] = EditorConfig
-      // ["Go"] = Go
       ["Hk"] = Hk
       ["Infrastructure"] = Infrastructure
       ["JS_TS"] = JS_TS
@@ -437,9 +497,10 @@ hooks {
       ["Pkl"] = Pkl
       ["Secrets"] = Secrets
       ["Shell"] = Shell
-
       ["TOML"] = TOML
       ["YAML"] = YAML
+
+      // ["Go"] = Go
     }
   }
 
@@ -449,7 +510,6 @@ hooks {
     stage = true
     steps {
       ["EditorConfig"] = EditorConfig
-      // ["Go"] = Go
       ["Hk"] = Hk
       ["Infrastructure"] = Infrastructure
       ["JS_TS"] = JS_TS
@@ -460,6 +520,8 @@ hooks {
       ["Shell"] = Shell
       ["TOML"] = TOML
       ["YAML"] = YAML
+
+      // ["Go"] = Go
     }
   }
 
