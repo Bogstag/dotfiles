@@ -53,7 +53,7 @@ enable=check-set-e-suppressed
 # example: set -e; func() { cp *.txt ~/backup; rm *.txt; }; func && echo ok; x=$(func)
 # fix:     set -e; func() { cp *.txt ~/backup; rm *.txt; }; func; echo ok; x=$(set -e; func)
 
-disable=cSC2154
+disable=SC2154
 # My reason: It thinks env vars are unassigned
 # id:      SC2154
 # wiki:    https://www.shellcheck.net/wiki/SC2154

@@ -26,7 +26,6 @@ chezmoi.data.json
 #.config/ai-usagebar/config.toml
 ##################################################################
 
-
 # Folders
 .agents/
 .codegraph/
@@ -37,11 +36,13 @@ chezmoi.data.json
 .vitepress/**/*.timestamp-*.mjs
 .vitepress/cache/
 .vitepress/dist/
+.vitest/
 .vscode/
 bin/
 node_modules/
 output/
 tests/
+
 # These are symlinks into the active tool version's install directory
 .agents/skills/
 
