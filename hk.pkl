@@ -201,6 +201,8 @@ local Shell = new Group {
       "**/*.sh",
       "**/*.zsh",
       "**/executable_*",
+      "**/dot_profile",
+      "**/dot_bash_profile",
     )
   stage = shellfiles
   local shellfiles_match_any =
@@ -292,12 +294,14 @@ local Shell = new Group {
 
 // region MARK: TOML
 local TOML = new Group {
-  stage = List("**/*.toml", "**/*.toml.tmpl")
+  local tomlfiles = List("**/*.toml", "**/*.toml.tmpl")
+  stage = tomlfiles
   steps {
     ["tombi"] = (Builtins.tombi) {
       // description = "TOML linter"
       // mise_tools = List("tombi")
       // glob = "**/*.toml"
+      glob = tomlfiles
       fix = new CommandSpec {
         command = new Command { argv = List("tombi", "lint", "--quiet", "{{files}}") }
         effect = "read"
@@ -307,6 +311,7 @@ local TOML = new Group {
       // description = "TOML formatter"
       // mise_tools = List("tombi")
       // glob = "**/*.toml"
+      glob = tomlfiles
       depends = "tombi"
     }
   }
