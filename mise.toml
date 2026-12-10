@@ -2,62 +2,62 @@
 # tombi: format.rules.table-keys-order = "ascending"
 
 [deps.npm]
-  auto = true
+auto = true
 
 [env]
-  _.path        = ["./node_modules/.bin"]
-  HK_OUTPUT_DIR = "./output/hk/"
-  NODE_ENV      = { default = "development" }
+_.path        = ["./node_modules/.bin"]
+HK_OUTPUT_DIR = "./output/hk/"
+NODE_ENV      = { default = "development" }
 
 [settings]
-  idiomatic_version_file_enable_tools = ["npm"]
+idiomatic_version_file_enable_tools = ["npm"]
 
 [settings.packslip]
-  exec = true
+exec = true
 
 [settings.skills]
-  auto_sync = true
-  dir       = ".agents/skills"
-  fetch     = true
-  prune     = true
+auto_sync = true
+dir       = ".agents/skills"
+fetch     = true
+prune     = true
 
-  # dirs      = [".agents/skills", ".claude/skills", ".github/skills"]
-  # mise skills add --global --name, --dry-run
-  # kills.dirs and skills.global_dirs (MISE_SKILLS_DIRS, MISE_SKILLS_GLOBAL_DIRS
-  # [skills.release-notes]
-  # source = "path:skills/release-notes"
+# dirs      = [".agents/skills", ".claude/skills", ".github/skills"]
+# mise skills add --global --name, --dry-run
+# kills.dirs and skills.global_dirs (MISE_SKILLS_DIRS, MISE_SKILLS_GLOBAL_DIRS
+# [skills.release-notes]
+# source = "path:skills/release-notes"
 
 [task_config]
-  includes = ["tasks.toml"]
+includes = ["tasks.toml"]
 
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
-  actionlint                      = "latest"
-  "aqua:Kampfkarren/selene/light" = "latest"
-  "aqua:owenlamont/ryl"           = "latest"
-  betterleaks                     = "latest"
-  fnox                            = "latest"
-  "github:apple/pkl-lsp"          = {
-    version    = "latest",
-    bin_path   = "bin",
-    bin        = "pkl-lsp",
-    rename_exe = { "pkl-lsp-*" = "pkl-lsp" }
-  }
-  hk                              = "latest"
-  ls-lint                         = "latest"
-  node                            = "26"
-  npm                             = "11"
-  "npm:typescript"                = "latest"
-  pkl                             = "latest"
-  shellcheck                      = "latest"
-  shellharden                     = "latest"
-  shfmt                           = "latest"
-  stylua                          = "latest"
-  tombi                           = "latest"
-  typos                           = "latest"
-  vite-plus                       = "latest"
-  zizmor                          = "latest"
+actionlint                      = "latest"
+"aqua:Kampfkarren/selene/light" = "latest"
+"aqua:owenlamont/ryl"           = "latest"
+betterleaks                     = "latest"
+fnox                            = "latest"
+"github:apple/pkl-lsp"          = {
+  version    = "latest",
+  bin_path   = "bin",
+  bin        = "pkl-lsp",
+  rename_exe = { "pkl-lsp-*" = "pkl-lsp" }
+}
+hk                              = "latest"
+ls-lint                         = "latest"
+node                            = "26"
+npm                             = "11"
+"npm:typescript"                = "latest"
+pkl                             = "latest"
+shellcheck                      = "latest"
+shellharden                     = "latest"
+shfmt                           = "latest"
+stylua                          = "latest"
+tombi                           = "latest"
+typos                           = "latest"
+vite-plus                       = "latest"
+zizmor                          = "latest"
 
 [wrappers.python]
-  command = "uv"
-  args    = ["run", "python"]
+command = "uv"
+args    = ["run", "python"]

@@ -454,20 +454,6 @@ local Special = new Group {
 }
 // endregion Special
 
-// local mise = new Group {
-//   TODO: Test the test, its to hard on me, so one of us is wrong.
-//   steps {
-//     ["mise_config_dir"] = (Builtins.mise_config_dir) {
-//       // mise formatter for a global config repository checked out at ~/.config/mise (e.g. mise bootstrap --adopt)
-//       diagnostic_format = "sarif"
-//     }
-//     ["mise"] = (Builtins.mise) {
-//       // mise-en-place's built-in formatter and linter
-//       diagnostic_format = "sarif"
-//     }
-//   }
-// }
-
 // hk run pre-commit - Staged files
 // hk check / hk fix - Modified files: staged, unstaged, and untracked
 // hk check --all - Tracked files and eligible untracked files
@@ -511,7 +497,6 @@ hooks {
       ["Shell"] = Shell
       ["TOML"] = TOML
       ["YAML"] = YAML
-
       // ["Go"] = Go
     }
   }
@@ -532,7 +517,6 @@ hooks {
       ["Shell"] = Shell
       ["TOML"] = TOML
       ["YAML"] = YAML
-
       // ["Go"] = Go
     }
   }

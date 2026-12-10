@@ -3,282 +3,299 @@
 toml-version = "v1.1.0"
 
 [files]
-  exclude = [".cache/**/*.toml", "**/modify_*.toml"]
-  include = ["**/*.toml", "**/*.toml.tmpl"]
+include = ["**/*.toml", "**/*.toml.tmpl"]
+exclude = [".cache/**/*.toml", "**/modify_*.toml"]
 
 [format]
+rules = {
+  indent-table-key-value-pairs    = true,  # default: false
+  key-value-equals-sign-alignment = true,  # default: false
+  line-width                      = 120,   # default: 2
+  trailing-comment-alignment      = true   # default: false
+  # Defaults
+  #   array-bracket-space-width = 0,
+  #   array-comma-space-width = 1,
+  #   comment-style = "normalize",
+  #   date-time-delimiter = "T",
+  #   group-blank-lines-limit = 1,
+  #   indent-style = "space",
+  #   indent-sub-tables = false,
+  #   inline-table-brace-space-width = 1,
+  #   inline-table-comma-space-width = 1,
+  #   key-quote-style = "double",
+  #   key-value-equals-sign-space-width = 1,
+  #   line-ending = "lf",
+  #   string-quote-style = "double",
+  #   table-blank-lines = 1,
+  #   trailing-comment-space-width = 2,
+}
+
+# [schema]
+# enabled = true
+# strict = true
+# catalog = {
+#   paths = [
+#     "tombi://www.schemastore.org/api/json/catalog.json",
+#     "https://www.schemastore.org/api/json/catalog.json",
+#   ],
+# }
+# format.rules = {
+#   array-values-order.enabled = true,
+#   table-keys-order.enabled = true,
+# }
+# lint.rules = {
+#   deprecated = "warn",
+# }
+
+[[schemas]]
+path    = "https://learn.chatgpt.com/docs/config-schema.json"
+include = [
+  "$HOME/.codex/config.toml",
+  "$HOME/.codex/*.config.toml",
+  "$XDG_DATA_HOME/chezmoi/home/private_dot_codex/private_openai.config",
+  "$XDG_DATA_HOME/chezmoi/home/private_dot_codex/private_config.toml",
+]
+
+[[schemas]]
+path      = "https://www.schemastore.org/tombi.json"
+include   = [
+  "$HOME/.config/tombi/config.toml",
+  "**/tombi/config.toml",
+  "**/.tombi.toml",
+]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://www.schemastore.org/chezmoi.json"
+include   = [
+  "$HOME/.config/chezmoi.toml",
+  "**/.chezmoi.toml",
+  "**/chezmoi.toml",
+  "**/.chezmoi.toml.tmpl",
+]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://starship.rs/config-schema.json"
+include   = ["$HOME/.config/starship.toml", "**/starship.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://yazi-rs.github.io/schemas/keymap.json"
+include   = ["$HOME/.config/yazi/keymap.toml", "**/yazi/keymap.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://yazi-rs.github.io/schemas/yazi.json"
+include   = ["$HOME/.config/yazi/yazi.toml", "**/yazi/yazi.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://yazi-rs.github.io/schemas/vfs.json"
+include   = ["$HOME/.config/yazi/vfs.toml", "**/yazi/vfs.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://yazi-rs.github.io/schemas/theme.json"
+include   = ["**/yazi/theme.toml", "**/yazi/flavors/*/flavor.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+# [[schemas]]
+# TODO: schema gone?
+#   path      = "https://yazi-rs.github.io/schemas/package.json"
+#   include   = ["$HOME/.config/yazi/package.toml", "**/yazi/package.toml"]
+#   overrides = [
+#     {
+#       targets                         = ["*"],
+#       format.rules.array-values-order = "ascending",
+#       format.rules.table-keys-order   = "ascending",
+#       lint.rules.deprecated           = "warn",
+#     },
+#   ]
+
+[[schemas]]
+path      = "https://json.schemastore.org/ryl.json"
+include   = ["**/ryl/.ryl.toml", "$HOME/.config/ryl/.ryl.toml"]
+strict    = false
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path      = "https://mise.jdx.dev/schema/mise-task.json"
+include   = [
+  "**/tasks.toml",
+  "**/mise/config.toml",
+  "**/mise.toml",
+  "**/miserc.toml",
+  "**/tasks.toml.tmpl",
+]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
+
+[[schemas]]
+path       = "https://mise.jdx.dev/schema/mise.json"
+include    = [
+  "**/mise.toml",
+  "**/mise/config.toml",
+]
+format     = {
   rules = {
-    indent-table-key-value-pairs    = true,  # default: false
-    key-value-equals-sign-alignment = true,  # default: false
-    line-width                      = 120,   # default: 2
-    trailing-comment-alignment      = true   # default: false
-    # Defaults
-    #   array-bracket-space-width = 0,
-    #   array-comma-space-width = 1,
-    #   comment-style = "normalize",
-    #   date-time-delimiter = "T",
-    #   group-blank-lines-limit = 1,
-    #   indent-style = "space",
-    #   indent-sub-tables = false,
-    #   inline-table-brace-space-width = 1,
-    #   inline-table-comma-space-width = 1,
-    #   key-quote-style = "double",
-    #   key-value-equals-sign-space-width = 1,
-    #   line-ending = "lf",
-    #   string-quote-style = "double",
-    #   table-blank-lines = 1,
-    #   trailing-comment-space-width = 2,
-  }
-
-  # [schema]
-  # enabled = true
-  # strict = true
-  # catalog = {
-  #   paths = [
-  #     "tombi://www.schemastore.org/api/json/catalog.json",
-  #     "https://www.schemastore.org/api/json/catalog.json",
-  #   ],
-  # }
-  # format.rules = {
-  #   array-values-order.enabled = true,
-  #   table-keys-order.enabled = true,
-  # }
-  # lint.rules = {
-  #   deprecated = "warn",
-  # }
+    array-values-order.enabled = true,
+    table-keys-order.enabled   = true,
+  },
+}
+lint.rules = {
+  deprecated = "warn",
+}
+overrides  = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
 
 [[schemas]]
-  path    = "https://learn.chatgpt.com/docs/config-schema.json"
-  include = [
-    "$HOME/.codex/config.toml",
-    "$HOME/.codex/*.config.toml",
-    "$XDG_DATA_HOME/chezmoi/home/private_dot_codex/private_openai.config",
-    "$XDG_DATA_HOME/chezmoi/home/private_dot_codex/private_config.toml",
-  ]
+path      = "https://www.schemastore.org/cargo.json"
+include   = ["**/Cargo.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
 
 [[schemas]]
-  path      = "https://www.schemastore.org/tombi.json"
-  include   = [
-    "$HOME/.config/tombi/config.toml",
-    "**/tombi/config.toml",
-    "**/.tombi.toml",
-  ]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
+path      = "https://www.schemastore.org/pyproject.json"
+include   = ["**/pyproject.toml"]
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
 
 [[schemas]]
-  path      = "https://www.schemastore.org/chezmoi.json"
-  include   = [
-    "$HOME/.config/chezmoi.toml",
-    "**/.chezmoi.toml",
-    "**/chezmoi.toml",
-    "**/.chezmoi.toml.tmpl",
-  ]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://starship.rs/config-schema.json"
-  include   = ["$HOME/.config/starship.toml", "**/starship.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://yazi-rs.github.io/schemas/keymap.json"
-  include   = ["$HOME/.config/yazi/keymap.toml", "**/yazi/keymap.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://yazi-rs.github.io/schemas/yazi.json"
-  include   = ["$HOME/.config/yazi/yazi.toml", "**/yazi/yazi.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://yazi-rs.github.io/schemas/vfs.json"
-  include   = ["$HOME/.config/yazi/vfs.toml", "**/yazi/vfs.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://yazi-rs.github.io/schemas/theme.json"
-  include   = ["**/yazi/theme.toml", "**/yazi/flavors/*/flavor.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-  # [[schemas]]
-  # TODO: schema gone?
-  #   path      = "https://yazi-rs.github.io/schemas/package.json"
-  #   include   = ["$HOME/.config/yazi/package.toml", "**/yazi/package.toml"]
-  #   overrides = [
-  #     {
-  #       targets                         = ["*"],
-  #       format.rules.array-values-order = "ascending",
-  #       format.rules.table-keys-order   = "ascending",
-  #       lint.rules.deprecated           = "warn",
-  #     },
-  #   ]
-
-[[schemas]]
-  path      = "https://json.schemastore.org/ryl.json"
-  include   = ["**/ryl/.ryl.toml", "$HOME/.config/ryl/.ryl.toml"]
-  strict    = false
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://mise.jdx.dev/schema/mise-task.json"
-  include   = [
-    "**/tasks.toml",
-    "**/mise/config.toml",
-    "**/mise.toml",
-    "**/miserc.toml",
-    "**/tasks.toml.tmpl",
-  ]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://mise.jdx.dev/schema/mise.json"
-  include   = [
-    "**/mise.toml",
-    "$HOME/.config/mise/config.toml",
-    "**/mise/config.toml",
-  ]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://www.schemastore.org/cargo.json"
-  include   = ["**/Cargo.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://www.schemastore.org/pyproject.json"
-  include   = ["**/pyproject.toml"]
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
-
-[[schemas]]
-  path      = "https://raw.githubusercontent.com/distinction-dev/alacritty-schema/main/alacritty/reference.json"
-  include   = ["**/alacritty.toml"]
-  strict    = false
-  overrides = [
-    {
-      targets                         = [
-        "*",
-      ],
-      format.rules.array-values-order = "ascending",
-      format.rules.table-keys-order   = "ascending",
-      lint.rules.deprecated           = "warn"
-    },
-  ]
+path      = "https://raw.githubusercontent.com/distinction-dev/alacritty-schema/main/alacritty/reference.json"
+include   = ["**/alacritty.toml"]
+strict    = false
+overrides = [
+  {
+    targets                         = [
+      "*",
+    ],
+    format.rules.array-values-order = "ascending",
+    format.rules.table-keys-order   = "ascending",
+    lint.rules.deprecated           = "warn"
+  },
+]
 
 [[overrides]]
-  files.include = [
-    "**/yazi/yazi.toml",
-    "**/yazi/keymap.toml",
-    "**/yazi/theme.toml",
+files.include = [
+  "**/yazi/yazi.toml",
+  "**/yazi/keymap.toml",
+  "**/yazi/theme.toml",
+]
+format        = {
+  enabled = true,
+  rules   = { line-width = 255 },
+}
+
+[[overrides]]
+files  = {
+  include = [
+    "$HOME/local/share/chezmoi/mise.toml",
+    "$HOME/.local/share/chezmoi/home/dot_config/mise/config.toml",
   ]
-  format        = {
-    enabled = true,
-    rules   = { line-width = 255 },
-  }
+}
+format = { enabled = true, rules = { indent-table-key-value-pairs = false } }
