@@ -32,6 +32,6 @@ fi
 if [[ -d "${HOME}/.bashrc.d" ]]; then
 	for config in "${HOME}/.bashrc.d"/*.sh; do
 		# shellcheck source=.bashrc.d/1-envs.sh
-		[[ -r ${config} ]] && source "${config}"
+		[[ -r ${config} ]] && source "$config"
 	done
 fi

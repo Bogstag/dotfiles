@@ -30,18 +30,11 @@ chezmoi.data.json
 .agents/
 .codegraph/
 .codex/
-.devtools-oxc/
 .github/
-.ryl_cache/
-.vitepress/**/*.timestamp-*.mjs
-.vitepress/cache/
-.vitepress/dist/
-.vitest/
 .vscode/
 bin/
-node_modules/
 output/
-tests/
+.vitest/
 
 # These are symlinks into the active tool version's install directory
 .agents/skills/
@@ -55,3 +48,21 @@ ascii-fonts-figlets.md
 home/dot_config/omarchy/plugins/*/*.md
 home/dot_config/omarchy/plugins/*/*.png
 home/dot_config/yazi/plugins/*/*.md
+
+# Perma ban, never want this in my repo
+.devtools-oxc/
+.ryl_cache/
+.vitepress/**/*.timestamp-*.mjs
+.vitepress/cache/
+.vitepress/dist/
+**/.config/mise/locks/**
+**/.mise/locks/**
+
+# generic
+**/__fixtures__/**
+**/__tests__/**
+**/examples/**
+**/node_modules/**
+**/test/**
+**/tests/**
+**/vendor/**
