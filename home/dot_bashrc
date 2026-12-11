@@ -14,7 +14,7 @@ if [[ -f "${OMARCHY_PATH}/default/bash/rc" ]]; then
 	# shellcheck source=/usr/share/omarchy/default/bash/rc
 	source "${OMARCHY_PATH}/default/bash/rc"
 fi
-
+#
 # Omarchy defaults can be found here:
 # file:///usr/share/omarchy/default/bash
 

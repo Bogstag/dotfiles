@@ -1,8 +1,23 @@
+import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  devtools: true,
-  dts: { generator: "tsgo" },
+  base: "/dotfiles/",
+  build: {},
+  // vp check defaults
+  check: {},
+  // Project and template scaffolding defaults
+  create: {},
+  // defaultPackage for the default target of bare app commands at a workspace root
+  defaultPackage: ".vitepress",
+  devtools: {
+    apply: "serve",
+    builtinDevTools: true,
+    dockPreferences: {
+      defaultMode: "edge",
+      defaultPosition: "bottom",
+    },
+  },
   // Oxfmt configuration.
   fmt: {
     ignorePatterns: [
@@ -55,7 +70,15 @@ export default defineConfig({
       style: "warn",
       suspicious: "warn",
     },
-    env: { builtin: true, esnext: true },
+    //
+    env: {
+      browser: true,
+      builtin: true,
+      esnext: true,
+      node: true,
+      vitest: true,
+      vue: true,
+    },
     ignorePatterns: [
       "*.min.js",
       "coverage/**",
@@ -90,6 +113,7 @@ export default defineConfig({
       "eslint/func-style": ["error", "declaration"],
       "eslint/no-console": ["warn", { allow: ["info", "error"] }],
       "eslint/one-var": "allow",
+      "import/no-cycle": ["error", { maxDepth: 3 }],
       "import/no-default-export": "off",
       "import/no-named-export": "off",
       "import/no-nodejs-modules": [
@@ -140,19 +164,33 @@ export default defineConfig({
       "vite-plus/prefer-vite-plus-imports": "error",
     },
   },
+  // pack for tsdown
+  pack: {},
   // Standard Vite configuration for dev/build/preview.
-  plugins: [],
+  plugins: [vueDevTools()],
+  preview: {},
   resolve: { tsconfigPaths: true },
-  // Vite Task configuration.
+  // Vite Task configuration.appendTo: "/__devtools/"
   run: {
     tasks: {
+      build: {
+        cache: { env: ["NODE_ENV"] },
+        command: "vitepress build",
+        dependsOn: ["check", "fix"],
+      },
+      dev: {
+        cache: { env: ["NODE_ENV"] },
+        command: "vitepress --open",
+        dependsOn: ["build", "check", "fix"],
+      },
       "generate:icons": {
         cache: { env: ["ICON_THEME"] },
         command: "node scripts/generate-icons.js",
       },
     },
   },
-  // `vp staged` configuration.
+  server: {},
+  // "vp staged" configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.
   test: { include: ["src/**/*.test.ts"] },

@@ -1,22 +1,32 @@
 {
+  "providers": [
+    {
+      "name": "",
+      "type": "openai",
+      "baseUrl": "https://ai.goldeye-monster.ts.net/v1",
+      "modelProvider": "openai"
+    }
+  ],
+  "models": [
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "local",
+      "name": "Nemotron 3 Nano Omni (free)",
+      "maxPromptTokens": 12288,
+      "maxContextWindowTokens": 128000,
+      "maxOutputTokens": 32768,
+      "capabilities": {
+        "supports": { "vision": false, "toolCalls": true }
+      }
+    }
+  ],
+
   "hooks": {
     "SessionStart": [
       {
         "bash": "bash '/home/bogge/.copilot/hooks/herdr-agent-state.sh'",
         "timeoutSec": 10,
         "type": "command"
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": null,
-        "hooks": [
-          {
-            "type": "command",
-            "command": "hk agent stop-hook --target codex",
-            "timeout": 120
-          }
-        ]
       }
     ]
   }

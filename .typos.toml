@@ -61,7 +61,8 @@
   mke         = "mke"
   Armor       = "Armor"
   SCAP        = "SCAP"
-Styl = "Styl"
+  Styl        = "Styl"
+  visualize   = "visualize"
 
 [type.lua]
   extend-glob = ["**/*.lua"]

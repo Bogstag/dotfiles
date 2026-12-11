@@ -55,6 +55,7 @@
   dir       = ".agents/skills"
   fetch     = true
   prune     = true
+  # visualize = { source = "github:Aaryan1524/Visualize", version = "3.1.0" }
 
 [settings.status]
   show_env   = false
@@ -99,6 +100,7 @@
   bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
   "cargo:mq-tui"                          = "latest"
+  "cargo:sleepytoken"                     = "latest"
   codegraph                               = "latest"
   dagu                                    = "latest"
   dasel                                   = "latest"
