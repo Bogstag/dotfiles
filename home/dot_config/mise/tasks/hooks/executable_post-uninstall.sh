@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-#MISE description="Empty post-uninstall"
-#USAGE arg "<tools>" help="Mise Uninstalled tools" default="empty"
+#MISE description="mise post-uninstall hook"
 
-echo " 1. Removed: $usage_tools do something in post-uninstall"
-echo " 2. Removed: $MISE_UNINSTALLED_TOOLS, do something in post-uninstall"
-echo " Was line 1 and 2 different or same?"
-echo " If same, good work. Do something with post-uninstall!"
-echo " Not same, tweak file: .config/mise/tasks/hooks/post-uninstall.sh"
+# Example of data received with $MISE_UNINSTALLED_TOOLS:
+# [
+#   {
+#     "name": "dagu",
+#     "version": "2.28.1",
+#     "backend": "packslip:dagucloud/dagu",
+#     // Dont forget that install_path no longer exists when postuninstall runs.
+#     "install_path": "/home/bogge/.local/share/mise/installs/dagu/2.28.1"
+#   }
+# ]
+echo " Tweak file: .config/mise/tasks/hooks/post-uninstall.sh"

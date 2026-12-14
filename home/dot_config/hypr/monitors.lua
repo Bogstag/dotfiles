@@ -1,4 +1,4 @@
--- Source: file:///home/bogge/.config/hypr/monitors.lua
+-- Target: file:///home/bogge/.config/hypr/monitors.lua
 -- See: https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- List current monitors: hyprctl monitors all
 --

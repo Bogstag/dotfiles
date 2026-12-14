@@ -1,7 +1,8 @@
--- ═══- Source: file:///home/bogge/.config/hypr/bindings.lua ==========================═════════════
+-- ═══- Target: file:///home/bogge/.config/hypr/bindings.lua ═══════════════════════════════════════
 -- ═══- Help: file:///home/bogge/.local/share/chezmoi/home/dot_config/hypr/bindings.md ═════════════
 -- ═════════════════════════════════════════════════════════════════════════════════════════════════
--- ═══- This Extends: -═════════════════════================================════════════════════════
+-- ═══- This Extends: -═════════════════════════════════════════════════════════════════════════════
+-- ═══- file:///usr/share/omarchy/default/hypr/bindings.lua   ══════════════════════════════════════
 -- ═══- file:///usr/share/omarchy/default/hypr/bindings/applications.lua    ════════════════════════
 -- ═══- file:///usr/share/omarchy/default/hypr/bindings/clipboard.lua       ════════════════════════
 -- ═══- file:///usr/share/omarchy/default/hypr/bindings/dictation.lua       ════════════════════════
@@ -11,10 +12,10 @@
 -- ═══- file:///usr/share/omarchy/default/hypr/bindings/tiling.lua          ════════════════════════
 -- ═══- file:///usr/share/omarchy/default/hypr/bindings/utilities.lua       ════════════════════════
 --
--- >>> MARK:me:managed >>>
+-- #region MARK: >>>
 --
+-- ═══- "code:49 => §" -══════════════════════════════════════════════(button to the left of 1)═════
 --
--- ═══- "code:49 => §" -════════════════════════════════════════════==(button to the left of 1)=====
 o.rebind("SUPER + code:49", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
 o.rebind(
 	"SUPER + SHIFT + code:49",
@@ -22,22 +23,25 @@ o.rebind(
 	hl.dsp.window.move({ workspace = "special:qconsole", follow = false })
 )
 --
--- ═══- "SUPER + SHIFT + A" -═════════════════════==================================================
+-- ═══- Scratch pad -═══════════════════════════════════════════════════════════════(rebinding)═════
+hl.dsp.window.move({ workspace = "special:scratchpad", follow = false })
+--
+-- ═══- "SUPER + SHIFT + A" -═══════════════════════════════════════════════════════(rebinding)═════
 --
 -- Open the installed ChatGPT desktop app instead of the default web app.
 o.rebind("SUPER + SHIFT + A", "ChatGPT app", { launch = "chatgpt" })
 --
--- ═══- "SUPER + E" -══════════════════════════════════════=========================================
+-- ═══- "SUPER + E" -═══════════════════════════════════════════════════════════════(rebinding)═════
 --
 -- Open Omafile more windows like binding
 o.bind("SUPER + E", "Omafile", "omarchy-shell shell toggle xyzlab.omafile '{}'")
 --
--- ═══- "SUPER + SHIFT + F" -══════════════════════════════════════=================================
+-- ═══- "SUPER + SHIFT + F" -═══════════════════════════════════════════════════════(rebinding)═════
 --
 -- Rebind the new file to the default keybinding, so when im pressing wrong combo it still works.
 o.rebind("SUPER + SHIFT + F", "File manager Omafile", "omarchy-shell shell toggle xyzlab.omafile '{}'")
 --
--- ═══- Dictation keys -════════════════════════════════════════════================================
+-- ═══- Dictation keys -════════════════════════════════════════════════════════════(rebinding)═════
 --
 -- Remove the annoying push to talk that activates on envery {} \ @ $ character.
 hl.unbind("ALT + Alt_R")
@@ -59,7 +63,7 @@ o.bind_hold(
 -- file:///home/bogge/.config/hypr/omacast.lua
 hl.unbind("ALT + SPACE")
 --
--- ═══- omari plugin -═══════════════════════════════════════════===================================
+-- ═══- omari and switcher plugin -════════════════════════════════════════════════════(plugin)═════
 --
 -- Gesture collides with Omarchy gesture.
 -- Giving a Error: "Gesture will be overshadowed by previous gesture"
@@ -69,6 +73,5 @@ hl.gesture({
 	action = "unset",
 })
 --
+-- #endregion MARK: >>>
 --
---
--- <<< MARK:me:managed <<<

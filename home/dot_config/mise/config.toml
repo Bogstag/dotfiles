@@ -51,15 +51,40 @@
   exec = true
 
 [settings.skills]
-  auto_sync = true
-  dir       = ".agents/skills"
-  fetch     = true
-  prune     = true
-  # visualize = { source = "github:Aaryan1524/Visualize", version = "3.1.0" }
+  auto_sync   = true
+  dirs        = [".agents/skills"]
+  fetch       = true
+  global_dirs = [".agents/skills"]
+  prune       = true
 
 [settings.status]
   show_env   = false
   show_tools = false
+
+[skills]
+  visualize                  = { source = "github:Aaryan1524/Visualize", path = "." }
+  stack-diagram              = { source = "github:caru-ini/stack-diagram" }
+  hunk-release               = { source = "github:modem-dev/hunk", path = "skills/hunk-release" }
+  hunk-review                = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-review" }
+  hunk-extensions            = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-extensions" }
+  tailscale                  = { source = "github:tailscale/tailscale-skill" }
+  anatomy                    = { source = "github:wheresryan22/anatomy", path = "." }
+  archify                    = { source = "github:tt-a1i/archify", path = "archify" }
+  archify-pr                 = { source = "github:tt-a1i/archify", path = "archify-pr" }
+  grill-with-docs            = { source = "github:mattpocock/skills" }
+  grill-me                   = { source = "github:mattpocock/skills" }
+  writing-for-agents         = { source = "github:mattpocock/skills" }
+  handoff                    = { source = "github:mattpocock/skills" }
+  chezmoi-cli-commands       = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-configuration      = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-externals          = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-file-attributes    = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-init               = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-machine-config     = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-scripts            = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-secrets-management = { source = "github:mkobit/chezmoi-skills" }
+  chezmoi-templating         = { source = "github:mkobit/chezmoi-skills" }
+  # xx    = { source = "github:" }
 
 [tool_alias]
   go                   = "core:go"
@@ -102,7 +127,6 @@
   "cargo:mq-tui"                          = "latest"
   "cargo:sleepytoken"                     = "latest"
   codegraph                               = "latest"
-  dagu                                    = "latest"
   dasel                                   = "latest"
   edit                                    = "latest"
   editorconfig-checker                    = "latest"

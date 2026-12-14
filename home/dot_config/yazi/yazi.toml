@@ -1,6 +1,6 @@
 #:schema https://yazi-rs.github.io/schemas/yazi.json
 # Default file:///home/bogge/.config/yazi/yazi-default.toml
-# Source: file:///home/bogge/.config/yazi/yazi.toml
+# Target: file:///home/bogge/.config/yazi/yazi.toml
 
 [mgr]
   # linemode    = "size"

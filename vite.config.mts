@@ -110,13 +110,27 @@ export default defineConfig({
     ],
     rules: {
       "capitalized-comments": ["off"],
-      "eslint/func-style": ["error", "declaration"],
-      "eslint/no-console": ["warn", { allow: ["info", "error"] }],
-      "eslint/one-var": "allow",
-      "import/no-cycle": ["error", { maxDepth: 3 }],
-      "import/no-default-export": "off",
-      "import/no-named-export": "off",
-      "import/no-nodejs-modules": [
+      "func-style": ["error", "declaration"],
+      "no-async-await": "allow",
+      "no-console": ["warn", { allow: ["info", "error"] }],
+      "no-continue": "warn",
+      "no-cycle": ["error", { maxDepth: 3 }],
+      "no-default-export": "off",
+      "no-duplicate-imports": [
+        "error",
+        { allowSeparateTypeImports: true },
+      ],
+      "no-magic-numbers": [
+        "error",
+        {
+          ignoreArrayIndexes: true,
+          ignoreClassFieldInitialValues: true,
+          ignoreDefaultValues: true,
+          ignoreEnums: true,
+        },
+      ],
+      "no-named-export": "off",
+      "no-nodejs-modules": [
         "error",
         {
           allow: [
@@ -130,16 +144,16 @@ export default defineConfig({
           ],
         },
       ],
-      "import/prefer-default-export": "off",
-      "no-continue": "warn",
-      "no-duplicate-imports": [
-        "error",
-        { allowSeparateTypeImports: true },
+      "no-optional-chaining": "off",
+      "no-sync": "allow",
+      "no-top-level-await": "allow",
+      "no-warning-comments": [
+        "allow",
+        { decoration: ["// "], location: "start", terms: ["todo:"] },
       ],
-      "node/no-sync": "allow",
-      "node/no-top-level-await": "allow",
-      "oxc/no-async-await": "allow",
-      "oxc/no-optional-chaining": "off",
+      "one-var": "allow",
+      "prefer-default-export": "off",
+      "prefer-readonly-parameter-types": "allow",
       "sort-imports": [
         "warn",
         { allowSeparatedGroups: true, ignoreDeclarationSort: true },
@@ -150,17 +164,9 @@ export default defineConfig({
         { allowLineSeparatedGroups: true, natural: true },
       ],
       "sort-vars": "error",
+
+      // Imported rules
       "tsdoc-js/syntax": "error",
-      "typescript/no-magic-numbers": [
-        "error",
-        {
-          ignoreArrayIndexes: true,
-          ignoreClassFieldInitialValues: true,
-          ignoreDefaultValues: true,
-          ignoreEnums: true,
-        },
-      ],
-      "typescript/prefer-readonly-parameter-types": "allow",
       "vite-plus/prefer-vite-plus-imports": "error",
     },
   },
@@ -173,23 +179,33 @@ export default defineConfig({
   // Vite Task configuration.appendTo: "/__devtools/"
   run: {
     tasks: {
-      build: {
+      build_docs: {
         cache: { env: ["NODE_ENV"] },
-        command: "vitepress build",
-        dependsOn: ["check", "fix"],
+        command: "vpr dotfiles#build",
+        // dependsOn: ["check", "fix"],
       },
-      dev: {
+      dev_docs: {
         cache: { env: ["NODE_ENV"] },
         command: "vitepress --open",
-        dependsOn: ["build", "check", "fix"],
+        dependsOn: ["build"],
       },
       "generate:icons": {
         cache: { env: ["ICON_THEME"] },
         command: "node scripts/generate-icons.js",
       },
+      run_all_checks: {
+        cache: { env: ["NODE_ENV"] },
+        command: "--cache",
+        dependsOn: ["build"],
+      },
+      run_all_fixes: {
+        cache: { env: ["NODE_ENV"] },
+        command: "--cache",
+        dependsOn: ["build"],
+      },
     },
   },
-  server: {},
+  // server: {},
   // "vp staged" configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.

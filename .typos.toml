@@ -5,28 +5,20 @@
     ".codegraph",
     ".codex",
     ".github",
-    ".ryl_cache",
+    "**cache**",
     ".vitepress/cache",
     ".vitepress/dist",
     ".vscode",
     "node_modules",
     "project-words.txt"
   ]
-  ignore-hidden  = true
-  ignore-files   = true
-  ignore-dot     = true
-  ignore-vcs     = true
-  ignore-global  = true
-  ignore-parent  = true
 
+# Source code is mostly text in the form of identifiers.
+# Identifier: snake_case, Words: snake, case
+# Identifier: CamelCase, Words: Camel, Case
+# More examples of identifiers: typos --identifiers
+# More examples of words: typos --words
 [default]
-  binary                       = false
-  check-filename               = true
-  check-file                   = true
-  unicode                      = true
-  ignore-hex                   = true
-  identifier-leading-digits    = true
-  locale                       = "en-gb"
   extend-ignore-identifiers-re = []
   extend-ignore-words-re       = []
   extend-ignore-re             = [
@@ -35,110 +27,11 @@
   ]
 
 [default.extend-identifiers]
-  hass  = "hass"
-  brite = "brite"
+  # Map identifier typos to their corrections.
+  # When the correction is blank, the identifier is never valid.
+  # When the correction is the key, the identifier is always valid.
 
 [default.extend-words]
-  brite       = "brite"
-  hass        = "hass"
-  chiseled    = "chiseled"
-  ot          = "ot"
-  ue          = "ue"
-  sketchs     = "sketchs"
-  capitalize  = "capitalize"
-  Color       = "Color"
-  summarize   = "summarize"
-  favorites   = "favorites"
-  center      = "center"
-  normalize   = "normalize"
-  catalog     = "catalog"
-  capitalized = "capitalized"
-  processer   = "processer"
-  som         = "som"
-  Colors      = "Colors"
-  chage       = "chage"
-  exportfs    = "exportfs"
-  mke         = "mke"
-  Armor       = "Armor"
-  SCAP        = "SCAP"
-  Styl        = "Styl"
-  visualize   = "visualize"
-
-[type.lua]
-  extend-glob = ["**/*.lua"]
-
-[type.readme]
-  extend-glob = ["**/README.md"]
-
-[type.lock]
-  extend-glob = ["**/*-lock*"]
-
-[type.json]
-  extend-glob        = ["**/*.json"]
-  extend-identifiers = { hass = "hass" }
-
-[type.svg]
-  extend-glob = ["**/*.svg"]
-
-[type.toml]
-  extend-glob = ["**/*.toml"]
-
-[type.ts]
-  extend-glob = ["**/*.ts", "**/*.mts"]
-
-[type.txt]
-  extend-glob = ["**/*.txt"]
-
-[type.yaml]
-  extend-glob = ["**/*.yaml", "**/*.yml"]
-
-[type.sh]
-  extend-glob = ["**/*.sh", "**/*.bash"]
-
-[type.sh.extend-identifiers]
-  ot   = "ot"
-  stap = "stap"
-
-[type.sh.extend-words]
-
-[type.md]
-  extend-glob    = ["**/*.md"]
-  binary         = false
-  check-filename = true
-  check-file     = true
-  unicode        = true
-
-[type.md.extend-identifiers]
-  hass  = "hass"
-  brite = "brite"
-
-[type.md.extend-words]
-  brite = "brite"
-
-[type.py]
-  extend-glob = ["**/*.py"]
-
-[type.py.extend-identifiers]
-  certifi  = "certifi"
-  NDArray  = "NDArray"
-  EOFError = "EOFError"
-  asend    = "asend"
-
-[type.py.extend-words]
-
-[type.css]
-  extend-glob = ["**/*.css"]
-
-[type.css.extend-identifiers]
-  nd = "nd"
-
-[type.css.extend-words]
-
-[type.rust]
-  extend-glob = ["**/*.rs", "**/Cargo.toml"]
-
-[type.rust.extend-identifiers]
-  flate2 = "flate2"
-
-[type.rust.extend-words]
-  ser = "ser"
+  # Map word typos to their corrections.
+  # When the correction is blank, the word is never valid.
+  # When the correction is the key, the word is always valid.

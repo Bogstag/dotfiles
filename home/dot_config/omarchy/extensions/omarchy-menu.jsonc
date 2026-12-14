@@ -11,7 +11,7 @@
   // <<< omastoic:end
   // Extends the Quickshell Omarchy menu with JSONC.
   // Extends: file:///usr/share/omarchy/default/omarchy/omarchy-menu.jsonc
-  // Source: file:///home/bogge/.config/omarchy/extensions/omarchy-menu.jsonc
+  // Target: file:///home/bogge/.config/omarchy/extensions/omarchy-menu.jsonc
   // Fields:
   //   icon        Nerd Font glyph shown in the icon column.
   //   label       Visible row title.

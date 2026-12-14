@@ -2,13 +2,12 @@
 # notify_url = ""
 # out = "String"
 # retry_minutes = 0
-first_pick      = 3                             # tasks picked at the start; more are picked when those are done
-max_tasks       = 6                             # most tasks in one night
-picker          = "codex"                       # which agent picks the work
-run_minutes     = 90                            # longest single agent run
-save_at_percent = 1                             # save and refresh the report when an agent reports this much left
-wake            = "07:00"                       # default wake time
-notify_url      = "https://ntfy.sh/Skuggsidan"
+first_pick      = 3        # tasks picked at the start; more are picked when those are done
+max_tasks       = 6        # most tasks in one night
+picker          = "codex"  # which agent picks the work
+run_minutes     = 90       # longest single agent run
+save_at_percent = 1        # save and refresh the report when an agent reports this much left
+wake            = "07:00"  # default wake time
 
 [sources]
   # org      = ["~/.vault"]                                  # org folders or files (default: the markdown folders;
@@ -24,4 +23,4 @@ notify_url      = "https://ntfy.sh/Skuggsidan"
   enabled = true
 
 [agents.copilot]
-  enabled = true
+  enabled = false

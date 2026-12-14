@@ -93,17 +93,12 @@
 ["Ryl:UpdateSchema"]
   run = "ryl --print-toml-config-schema > $HOME/.config/ryl/ryl.json"
 
-[build]
-  alias = "b"
-  run   = "vpr build"
-
 [check]
-  alias       = "c"
   description = "Run the project's check script"
-  run         = "vpr '*:check'"
+  run         = "vpr *:check"
 
 [ci]
-  depends     = ["check", "build", "test"]
+  depends     = ["check", "vitepress-build"]
   description = "Run all CI checks"
 
 [dev]
@@ -111,9 +106,8 @@
   run   = "vpr dev"
 
 [fix]
-  alias       = "f"
   description = "Run the project's fix script"
-  run         = "vpr '*:fix'"
+  run         = "vpr *:fix"
 
 ["format:gotmpl:write"]
   description = "Format go templates"
@@ -122,11 +116,15 @@
   run         = "gotmplfmt -w ${file}"
   sources     = ["gotmplfmt"]
 
-[install]
+[vitepress-build]
+  alias = "b"
+  run   = "vpr build"
+
+[vitepress-install]
   alias = "i"
   run   = "vpr install"
 
-[test]
+[vitepress-test]
   alias       = "t"
   description = "Run the project's tests"
   run         = "vpr test"

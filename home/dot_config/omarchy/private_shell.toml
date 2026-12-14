@@ -1,4 +1,4 @@
-# Source: file:///home/bogge/.config/omarchy/shell.toml
+# Target: file:///home/bogge/.config/omarchy/shell.toml
 # [bar]
 # Cross-axis size at font base-size 12. size-horizontal is the height of top/bottom bars; size-vertical is the width of left/right bars.
 #   With scale-with-font enabled, these grow/shrink with [font] base-size.

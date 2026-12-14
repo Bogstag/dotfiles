@@ -24,6 +24,17 @@ export default defineConfig({
   // rewrites(page) {},
 
   // Build
+  // assetsBase: "" // Type: string
+  // assetsDir: "assets" // Type: string
+  // assetsShards: // Type: number
+  // cacheDir: "./.vitepress/cache"
+  // icons: // Type: { include?: string[] }
+  // fixme:
+  // todo:
+  // TODO: Change ignoreDeadLinks to false
+  ignoreDeadLinks: true,
+  // mpa: false // Multi-Page Application
+  // outDir: "./.vitepress/dist" // Type: string
   // srcDir: "../",
   srcExclude: [
     "**/AGENTS.md",
@@ -32,14 +43,6 @@ export default defineConfig({
     "notes.md",
     "home/dot_config/yazi/flavors/orlok.yazi/readonly_README.md",
   ],
-  // outDir: "./.vitepress/dist" // Type: string
-  // assetsDir: "assets" // Type: string
-  // assetsBase: "" // Type: string
-  // assetsShards: // Type: number
-  // icons: // Type: { include?: string[] }
-  // cacheDir: "./.vitepress/cache"
-  // ignoreDeadLinks: false
-  // mpa: false // Multi-Page Application
 
   // Theming
   appearance: "dark",

@@ -10,7 +10,7 @@
 # summary=Print OSC sequences for an Omarchy color theme
 
 case "$usage_cmd" in
-  print) echo "Deploying to $usage_theme" ;;
+print) echo "Deploying to $usage_theme" ;;
 esac
 
 theme="${1:-${HOME}/.local/state/omarchy/current/theme/colours.toml}"
@@ -20,15 +20,15 @@ theme="${1:-${HOME}/.local/state/omarchy/current/theme/colours.toml}"
 declare -A colours
 
 while IFS=$'\t' read -r key value; do
-    colours[${key}]="${value}"
+	colours[${key}]="${value}"
 done < <(omarchy-theme-color --file "${theme}" --all)
 
 my_emit_osc() {
-    local code="$1"
-    local key="$2"
+	local code="$1"
+	local key="$2"
 
-    [[ -n ${colours[${key}]:-} ]] || return 0
-    printf '\\033]%s;%s\\007' "${code}" "${colours[${key}]}"
+	[[ -n ${colours[${key}]:-} ]] || return 0
+	printf '\\033]%s;%s\\007' "${code}" "${colours[${key}]}"
 }
 
 my_emit_osc 10 foreground
@@ -38,6 +38,6 @@ my_emit_osc 17 selection_background
 my_emit_osc 19 selection_foreground
 
 for i in {0..15}; do
-    [[ -n ${colours[color${i}]:-} ]] || continue
-    printf '\\033]4;%d;%s\\007' "${i}" "${colours[color${i}]}"
+	[[ -n ${colours[color${i}]:-} ]] || continue
+	printf '\\033]4;%d;%s\\007' "${i}" "${colours[color${i}]}"
 done

@@ -16,7 +16,7 @@ approvals_reviewer     = "user"
   ambient-suggestions-enabled        = false
   appearanceDarkCodeThemeId          = "dracula"
   appearanceTheme                    = "dark"
-  codeFontSize                       = 13
+  codeFontSize                       = 12
   conversationDetailMode             = "STEPS_PROSE"
   external-agent-import-sync-enabled = false
   followUpQueueMode                  = "steer"
@@ -31,6 +31,7 @@ approvals_reviewer     = "user"
   preventSleepWhileRunning           = true
   show-context-window-usage          = true
   browser-show-full-url              = true
+  pagesFontSize                      = 13
 
 [desktop.appearanceDarkChromeTheme]
   accent        = "#ff79c6"
@@ -117,20 +118,20 @@ approvals_reviewer     = "user"
   startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
-  BROWSER_USE_AVAILABLE_BACKENDS           = "chrome,iab,mcpapps"
-  BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
-  BROWSER_USE_CODEX_APP_VERSION            = "26.1123.101703"
-  BROWSER_USE_TINYSKY_ENABLED              = "1"
-  CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
-  CODEX_HOME                               = "/home/bogge/.codex"
-  NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER  = "Control the in-app browser in conjunction with the Browser Plugin."
-  NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME   = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
-  NODE_REPL_LAZY_TRUSTED_WORKER            = "0"
   NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
   NODE_REPL_NODE_MODULE_DIRS               = "/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
   NODE_REPL_NODE_PATH                      = "/usr/lib/chatgpt/resources/cua_node/bin/node"
   NODE_REPL_TRUSTED_CODE_PATHS             = "/home/bogge/.codex:/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+  CODEX_HOME                               = "/home/bogge/.codex"
+  BROWSER_USE_AVAILABLE_BACKENDS           = "chrome,iab,mcpapps"
+  BROWSER_USE_TINYSKY_ENABLED              = "1"
+  NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER  = "Control the in-app browser in conjunction with the Browser Plugin."
+  NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME   = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+  BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
+  BROWSER_USE_CODEX_APP_VERSION            = "26.1123.101703"
   NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1123.101703/scripts/browser-service.mjs"}'
+  CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
+  NODE_REPL_LAZY_TRUSTED_WORKER            = "0"
 
 [memories]
   generate_memories = true
@@ -166,6 +167,9 @@ approvals_reviewer     = "user"
   "/home/bogge/.local/share/chezmoi"      = { trust_level = "trusted" }
   "/home/bogge/Projects/ObsidianRnDVault" = { trust_level = "trusted" }
   "/home/bogge/Projects/Orlok"            = { trust_level = "trusted" }
+
+[projects."/home/bogge/Projects/FikaTime"]
+  trust_level = "trusted"
 
 [[skills.config]]
   path    = "/home/bogge/.agents/skills/archify/SKILL.md"

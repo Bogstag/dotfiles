@@ -1,3 +1,5 @@
--- Source: file:///home/bogge/.config/hypr/autostart.lua
+-- Target: file:///home/bogge/.config/hypr/autostart.lua
+-- Extend: file:///usr/share/omarchy/default/hypr/autostart.lua
+--
 -- Extra autostart processes.
 -- o.launch_on_start("my-service")
