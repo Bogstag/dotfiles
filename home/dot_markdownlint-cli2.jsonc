@@ -92,21 +92,22 @@
     // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
     "MD013": {
       // Number of characters for code blocks (integer, default 80)
-      "code_block_line_length": 120,
+      // "code_block_line_length": 80,
       // Include code blocks (boolean, default true)
-      // "code_blocks": true,
+      // "code_blocks": false,
       // Number of characters for headings (integer, default 80)
       // "heading_line_length": 80,
       // Include headings (boolean, default true)
       // "headings": true,
       // Number of characters (integer, default 80)
-      "line_length": 666,
+      "line_length": 120,
       // Stern length checking (boolean, default false)
-      "stern": true
+      // "stern": false,
       // Strict length checking (boolean, default false)
       // "strict": false,
       // Include tables (boolean, default true)
-      // "tables": false
+      // "tables": true
+      "severity": "warning"
     },
     // endregion
 

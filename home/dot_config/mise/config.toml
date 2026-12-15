@@ -160,6 +160,7 @@
   hk                                      = { version = "latest", workflow = "release.yml" }
   hunk                                    = "latest"
   java                                    = "latest"
+  jnv                                     = "latest"
   lua                                     = "latest"
   lua-language-server                     = "latest"
   markdownlint-cli2                       = "latest"

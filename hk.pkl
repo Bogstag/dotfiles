@@ -538,6 +538,14 @@ hooks {
   // post-rewrite -	hook_args (command), hook_stdin (rewritten refs)
   // pre-rebase -	hook_args (upstream and optional branch)
   // post-commit - No event-specific arguments
+  ["test"] {
+    // commit_msg_file, source, sha
+    fix = true
+    stage = false
+    steps {
+      ["Markdown"] = Markdown
+    }
+  }
 }
 
 // check
