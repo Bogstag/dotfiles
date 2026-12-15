@@ -40,7 +40,6 @@ export default defineConfig({
     "**/AGENTS.md",
     "**/node_modules/**",
     "**/dist/**",
-    "notes.md",
     "home/dot_config/yazi/flavors/orlok.yazi/readonly_README.md",
   ],
 

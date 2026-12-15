@@ -62,19 +62,8 @@
   show_tools = false
 
 [skills]
-  visualize                  = { source = "github:Aaryan1524/Visualize", path = "." }
-  stack-diagram              = { source = "github:caru-ini/stack-diagram" }
-  hunk-release               = { source = "github:modem-dev/hunk", path = "skills/hunk-release" }
-  hunk-review                = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-review" }
-  hunk-extensions            = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-extensions" }
-  tailscale                  = { source = "github:tailscale/tailscale-skill" }
-  anatomy                    = { source = "github:wheresryan22/anatomy", path = "." }
-  archify                    = { source = "github:tt-a1i/archify", path = "archify" }
-  archify-pr                 = { source = "github:tt-a1i/archify", path = "archify-pr" }
-  grill-with-docs            = { source = "github:mattpocock/skills" }
-  grill-me                   = { source = "github:mattpocock/skills" }
-  writing-for-agents         = { source = "github:mattpocock/skills" }
-  handoff                    = { source = "github:mattpocock/skills" }
+  archify                    = { source = "github:tt-a1i/archify", path = "archify", version = "3.3.5" }
+  archify-pr                 = { source = "github:tt-a1i/archify", path = "archify-pr", version = "3.3.5" }
   chezmoi-cli-commands       = { source = "github:mkobit/chezmoi-skills" }
   chezmoi-configuration      = { source = "github:mkobit/chezmoi-skills" }
   chezmoi-externals          = { source = "github:mkobit/chezmoi-skills" }
@@ -84,6 +73,33 @@
   chezmoi-scripts            = { source = "github:mkobit/chezmoi-skills" }
   chezmoi-secrets-management = { source = "github:mkobit/chezmoi-skills" }
   chezmoi-templating         = { source = "github:mkobit/chezmoi-skills" }
+  grill-me                   = {
+    source  = "github:mattpocock/skills",
+    path    = "skills/productivity/grill-me",
+    version = "1.3.2"
+  }
+  grill-with-docs            = {
+    source  = "github:mattpocock/skills",
+    path    = "skills/engineering/grill-with-docs",
+    version = "1.3.2"
+  }
+  handoff                    = {
+    source  = "github:mattpocock/skills",
+    path    = "skills/productivity/handoff",
+    version = "1.3.2"
+  }
+  hunk-extensions            = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-extensions" }
+  hunk-release               = { source = "github:modem-dev/hunk", path = "skills/hunk-release" }
+  hunk-review                = { source = "github:modem-dev/hunk", path = "packages/hunk/skills/hunk-review" }
+  stack-diagram              = { source = "github:caru-ini/stack-diagram", version = "0.10.0" }
+  tailscale                  = { source = "github:tailscale/tailscale-skill", version = "1.0.0-alpha-1" }
+  # Manual: To big and slow and HTTP status client error (403 Forbidden)
+  # visualize                  = { source = "github:Aaryan1524/Visualize", path = "." }
+  writing-for-agents         = {
+    source  = "github:mattpocock/skills",
+    path    = "skills/productivity/writing-for-agents",
+    version = "1.3.2"
+  }
   # xx    = { source = "github:" }
 
 [tool_alias]

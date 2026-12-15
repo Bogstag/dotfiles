@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# This creates a file in .bin folder, why i dont know.
+
 mkdir -p .bin
 cat <<'EOF' >.bin/update-packages.sh
 #!/usr/bin/env bash
