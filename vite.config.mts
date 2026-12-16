@@ -4,6 +4,7 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   base: "/dotfiles/",
   build: {},
+
   // vp check defaults
   check: {},
   // Project and template scaffolding defaults
@@ -95,9 +96,7 @@ export default defineConfig({
       typeAware: true,
       typeCheck: true,
     },
-    overrides: [
-      { files: ["**/*.test.mjs", "cli/*.ts", "utils/*.ts"] },
-    ],
+    overrides: [],
     plugins: [
       "eslint",
       "import",
@@ -179,30 +178,18 @@ export default defineConfig({
   // Vite Task configuration.appendTo: "/__devtools/"
   run: {
     tasks: {
-      build_docs: {
-        cache: { env: ["NODE_ENV"] },
-        command: "vpr dotfiles#build",
+      build: {
+        command: "vpr dotfiles#docs:build",
         // dependsOn: ["check", "fix"],
       },
-      dev_docs: {
-        cache: { env: ["NODE_ENV"] },
-        command: "vitepress --open",
-        dependsOn: ["build"],
-      },
+      check: { command: ["vp check"], dependsOn: ["build"] },
+      dev: { command: "vpr dotfiles#docs:dev", dependsOn: ["build"] },
+      fix: { command: "--cache", dependsOn: ["build"] },
       "generate:icons": {
         cache: { env: ["ICON_THEME"] },
         command: "node scripts/generate-icons.js",
       },
-      run_all_checks: {
-        cache: { env: ["NODE_ENV"] },
-        command: "--cache",
-        dependsOn: ["build"],
-      },
-      run_all_fixes: {
-        cache: { env: ["NODE_ENV"] },
-        command: "--cache",
-        dependsOn: ["build"],
-      },
+      lint: "vp lint",
     },
   },
   // server: {},

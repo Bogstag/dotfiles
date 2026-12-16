@@ -177,7 +177,7 @@ toml-version = "v1.1.0"
   #   ]
 
 [[schemas]]
-  path      = "https://json.schemastore.org/ryl.json"
+  path      = "https://www.schemastore.org/ryl.json"
   include   = ["**/ryl/.ryl.toml", "$HOME/.config/ryl/.ryl.toml"]
   strict    = false
   overrides = [

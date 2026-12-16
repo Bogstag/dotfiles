@@ -1,6 +1,6 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
-  "$schema": "https://json.schemastore.org/tsconfig",
+  "$schema": "https://www.schemastore.org/tsconfig",
   "compilerOptions": {
     // File Layout
     // No baseUrl: Vite+'s native type-aware linter (vp check / Oxlint) and TypeScript 6+ deprecate baseUrl.

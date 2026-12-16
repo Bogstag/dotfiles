@@ -493,7 +493,7 @@
               "**/home/private_dot_codex/hooks.json",
               "**/.codex/hooks.json"
             ],
-            "url": "https://json.schemastore.org/codex-hooks.json"
+            "url": "https://www.schemastore.org/codex-hooks.json"
           },
           {
             "fileMatch": ["**/*.jsonc"],

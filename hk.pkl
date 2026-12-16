@@ -1,6 +1,7 @@
 amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
 
 import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/builtins/test/helpers.pkl"
 
 // Reminder: Groups can provide workspace_indicator,
 //           dir, prefix, shell, stage, and exclude.
@@ -95,6 +96,21 @@ local Markdown = new Group {
             )
         }
         effect = "write"
+      }
+    }
+    ["sembr"] = new Step {
+      glob = List("**/*.md", "**/*.markdown")
+      check = "sembr-report {{files}}"
+      fix = "sembr-format {{files}}"
+      depends = "markdown_lint"
+      tests {
+        local const testMaker = new helpers.TestMaker { filename = "test.md" }
+        local const before = "# Title\ncontent."
+        local const after = "# Title\n\ncontent.\n"
+        ["check bad file"] = testMaker.checkFail(before, 1)
+        ["check good file"] = testMaker.checkPass(after)
+        ["fix bad file"] = testMaker.fixPass(before, after)
+        ["fix good file"] = testMaker.fixPass(after, after)
       }
     }
     ["ryl_markdown"] = (Builtins.ryl_markdown) {
@@ -453,6 +469,8 @@ local Special = new Group {
   }
 }
 // endregion Special
+
+warnings = List("missing-profiles")
 
 // hk run pre-commit - Staged files
 // hk check / hk fix - Modified files: staged, unstaged, and untracked

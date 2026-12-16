@@ -7,12 +7,16 @@
 
     // Path to configuration file to extend
     // The extended file has all documenting of the settings.
-    "extends": "/home/bogge/.markdownlint-cli2.jsonc",
+    "extends": "./../../../.markdownlint-cli2.jsonc",
 
     // region MD013
     // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
     // A ceiling for semantic line breaks, not a place to cut: a long line warns and fails nothing.
-    "MD013": { "line_length": 120, "severity": "warning" },
+    "MD013": {
+      "line_length": 120,
+      "tables": false,
+      "severity": "warning"
+    },
     // endregion
 
     // region table-format
@@ -45,7 +49,7 @@
     //   - abbreviations:  full stops that do not end a sentence (string[], default [])
     //   - short_sentence: the longest sentence that may share a line, in columns (number, no default). Only semantic-breaks-only reads it.
     "SEMBR003": {
-      "style": "semantic-breaks-only",
+      "style": "one-sentence-per-line",
       "short_sentence": 40
     },
 
@@ -95,7 +99,6 @@
 
   // Use a specific formatter (only valid at root)
   "outputFormatters": [
-    ["markdownlint-cli2-formatter-default"],
     [
       "markdownlint-cli2-formatter-template",
       {

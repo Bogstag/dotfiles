@@ -10,6 +10,12 @@ spelling_language = en
 trim_trailing_whitespace = true
 insert_final_newline = true
 
+[[markdown],*.md]
+max_line_length = 120
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
 [*.{html}]
 # 4 space indent
 indent_style = space
@@ -27,13 +33,7 @@ indent_style = space
 insert_final_newline = true
 max_line_length = 100
 
-[[json]]
-[*.json]
-indent_size = 2
-indent_style = space
-
-[[jsonc]]
-[*.jsonc]
+[[json],[jsonc],*.{json,jsonc}]
 indent_size = 2
 indent_style = space
 
@@ -186,12 +186,16 @@ shellcheck.source-path = SCRIPTDIR
 [Makefile]
 indent_style = tab
 
-[package.json]
+[renovate.json*]
+indent_style = tab
+
+[[toml],*.toml]
 indent_size = 2
 indent_style = space
 
-[renovate.json*]
+[*.ini,config]
 indent_style = tab
+indent_size = 4
 
 [third_party/**]
 # Ignore the entire "third_party" directory when calling shfmt on directories,
@@ -199,12 +203,3 @@ indent_style = tab
 # like "shfmt -w third_party/foo.sh" or "shfmt --filename=third_party/foo.sh",
 # the ignore logic is applied only when the --apply-ignore flag is given.
 ignore = true
-
-[[toml]]
-[*.toml]
-indent_size = 2
-indent_style = space
-
-[*.ini,config]
-indent_style = tab
-indent_size = 4

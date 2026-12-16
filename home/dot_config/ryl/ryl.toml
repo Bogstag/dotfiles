@@ -1,9 +1,9 @@
-#:schema https://json.schemastore.org/ryl.json
+#:schema https://www.schemastore.org/ryl.json
 
 # exclude = ["**/modify_*.yml", "**/modify_*.toml"]
 
 [files]
-  markdown = ["**/*.md", "*.mdx"]
+  markdown = ["*.md"]
   yaml     = ["*.yaml", "*.yml", ".yamllint"]
 
 [lint]
@@ -55,10 +55,27 @@
   allow-double-quotes-for-escaping = true                # ryl-only
   check-keys                       = false
 
+[lint.rules.schema]
+  level      = "error"
+  directives = true
+
+[[lint.rules.schema.schemas]]
+  url   = "https://www.schemastore.org/github-workflow.json"
+  files = [
+    "**/.github/workflows/*.yaml",
+  ]
+
+[[lint.rules.schema.schemas]]
+  url   = "https://www.schemastore.org/github-cli-hosts.json"
+  files = ["**/gh/{,private_}hosts.yml"]
+
 [lint.rules.truthy]
   allowed-values = ["true", "false", "on"]
   check-keys     = true
   level          = "error"
+
+[lint.per-file-ignores]
+  "**/.github/workflows/*.yaml" = ["empty-values"]
 
 [format]
   # brace-spacing          = false
@@ -80,4 +97,6 @@
   # sequence-expand        = "preserve"
   # sequence-style         = "preserve"
 
-  # [markdown]
+[markdown]
+  front-matter  = true  # lint front matter --- ... --- block
+  fenced-blocks = true  # lint yaml / yml fenced blocks

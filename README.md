@@ -1,81 +1,87 @@
 # Dotfiles
 
-Personliga dotfiles för Omarchy, hanterade med [chezmoi](https://www.chezmoi.io/). Repot är publikt och ska aldrig innehålla hemligheter eller lokal kontodata. Bitwarden Secrets Manager är avsedd lagringsplats om framtida mallar behöver hemligheter och SSH-nycklar. Den GitHub-e-postadress som används av mallarna finns i `.chezmoidata.toml` under `github.noreply_email`.
+Personal dotfiles for Omarchy, managed using [chezmoi](https://www.chezmoi.io/).
+The repository is public and must never contain secrets or local account data.
+Bitwarden Secrets Manager is the intended storage location should future templates require secrets or SSH keys.
+The GitHub email address used by the templates is defined in `.chezmoidata.toml` under `github.noreply_email`.
 
-## Installera på Omarchy
+## Installation on Omarchy
 
 ```sh
-# Installera chezmoi
+# Install chezmoi
 omarchy pkg add chezmoi
 
-#Hämta repot, applicera konfigurationen och installera hanterade applikationer
+# Fetch the repository, apply the configuration, and install managed applications
 chezmoi init --apply Bogstag
 ```
 
-## Hantering av hemligheter
+## Managing Secrets
 
-Jag använder dessa sätten att hantera hemligheter.
+I use the following methods to manage secrets:
 
 - [Bitwarden CLI](https://www.chezmoi.io/user-guide/password-managers/bitwarden/)
 - [Bitwarden SSH Agent](https://bitwarden.com/help/ssh-agent/)
 - [Bitwarden Secrets CLI](https://www.chezmoi.io/user-guide/password-managers/bitwarden/#bitwarden-cli)
 - [GitHub CLI](https://cli.github.com/manual/gh)
 
-### Bitwarden Secret Manager (BWS)
+### Bitwarden Secrets Manager (BWS)
 
-Lagra Bitwarden Secrets Manager BWS_TOKEN med hjälp av secret-tool
+Store the Bitwarden Secrets Manager `BWS_TOKEN` using `secret-tool`:
 
 ```sh
 secret-tool store --label="Bitwarden Secrets Token" "BWS_ACCESS" "TOKEN"
-# Klistra in TOKEN när du får frågan. Exportera sedan ut variabeln på lämpligt sätt.
-export BWS_ACCESS_TOKEN="$(secret-tool lookup "BWS_ACCESS" "TOKEN")"
+# Paste the TOKEN when prompted. Then, export the variable as appropriate.
+``` BWS_ACCESS_TOKEN="$(secret-tool lookup "BWS_ACCESS" "TOKEN")"
+export BWS_ACCESS_TOKEN=
 ```
 
-Hämta hemligheterna så här:
+Retrieve the secrets as follows:
 
 ```toml
-# Id finns i BWS eller använd bws
+# ID can be found in BWS, or use the `bws` CLI
 {{ (bitwardenSecrets "0c12859e-ac06-43fd-bec3-b4ce0126fb07" .bws_access_token).value }}
 ```
 
 ### GitHub CLI (gh)
 
-Konfigurera GitHub CLI om maskinen även ska kunna pusha ändringar:
+Configure the GitHub CLI if the machine also needs to be able to push changes:
 
 ```sh
 gh auth login
 gh auth status
 ```
 
-### Bitwarden SSH-agent och GitHub-signering
+### Bitwarden SSH Agent and GitHub Signing
 
-Bitwarden Desktop ska ha SSH-agenten aktiverad. Mallen för `~/.ssh/config` ansluter GitHub till den lokala socketen `~/.bitwarden-ssh-agent.sock` Bitwarden ber om auth för att godkänna signeringen.
+The SSH agent must be enabled in the Bitwarden Desktop app.
+The `~/.ssh/config` template connects GitHub to the local socket `~/.bitwarden-ssh-agent.sock`.
+Bitwarden will request authorization to approve the signing.
 
-## Daglig användning av chezmoi
+## Daily use of chezmoi
 
-Visa hanterade ändringar:
+View managed changes:
 
 ```sh
-# Kontrollera skillnader
+# Check for differences
 chezmoi diff
-# Allt ok, apploicera förändringarna
+# Everything looks good; apply the changes
 chezmoi apply
 ```
 
-Lägg till en ny fil:
+Add a new file:
 
 ```sh
 chezmoi add ~/.config/program/config.yoml
-chezmoi add ~/.config/program/config.yoml --excact
+chezmoi add ~/.config/program/config.yoml --exact
 ```
 
-Synka en fil som redigerats direkt i hemkatalogen tillbaka till chezmoi:
+Sync a file—edited directly in the home directory—back to chezmoi:
 
 ```sh
 chezmoi re-add ~/.config/program/config
 ```
 
-Redigera en hanterad fil genom chezmoi:
+Edit a managed file via chezmoi:
 
 ```sh
 chezmoi edit ~/.config/program/config
@@ -83,157 +89,89 @@ chezmoi diff
 chezmoi apply
 ```
 
-Hämta senaste versionen från GitHub och applicera den:
+Fetch the latest version from GitHub and apply it:
 
 ```sh
 chezmoi update
 ```
 
-Öppna ett shell i repots lokala arbetskopia:
+Open a shell in the repository's local working copy:
 
 ```sh
 chezmoi cd
 ```
 
-Kontrollera alltid `chezmoi diff` och `git diff --cached` före commit.
+Always check `chezmoi diff` and `git diff --cached` before committing.
 
-## Dokumentation
+## Documentation
 
-Installera projektets beroenden med Vite+ och starta VitePress:
+Install project dependencies using Vite+ and start VitePress:
 
 ```sh
 vp install
 vp run dev
 ```
 
-Bygg och förhandsgranska den statiska webbplatsen:
+Build and preview the static website:
 
 ```sh
 vp run build
 vp run preview
 ```
 
-`vp check` kör formatteringskontroll, lint och typkontroll. När du kör via mise, till exempel `mise exec -- vp run dev`, synkar mise beroendena med `npm ci` när manifestet eller låsfilen ändras.
+`vp check` runs formatting checks, linting, and type checking.
+When running via `mise`—for example, `mise exec -- vp run dev`—
+`mise` will sync dependencies using `npm ci` whenever the manifest or lock file changes.
 
-Build-workflowen uppdaterar `gh-pages` när `main` ändras. Granska den genererade branchen och starta sedan **Publish docs** manuellt med den granskade branchens fullständiga commit-SHA. GitHub Pages ska ha **GitHub Actions** valt som källa.
+The build workflow updates the `gh-pages` branch whenever `main` changes.
+Review the generated branch, then manually trigger **Publish docs** using the full commit SHA of the reviewed branch.
+GitHub Pages should be configured to use **GitHub Actions** as its source.
 
-## Installera applikationerna igen
+## Reinstalling the applications
 
-Bootstrap-scriptet är ett `run_once`-script och körs därför automatiskt en gång per dator. Ändringar i scriptet gör inte att det körs igen. Det kan köras manuellt från terminalen och är säkert att upprepa:
+The bootstrap script is a `run_once` script, meaning it runs automatically only once per computer.
+Modifying the script will not cause it to run again.
+It can be executed manually from the terminal, and it is safe to run multiple times:
 
 ```sh
 bash "$(chezmoi source-path)/run_once_after_10-install-applications.sh"
 ```
 
-Tailscale behöver därefter aktiveras och godkännas en gång per dator:
+Afterward, Tailscale must be activated and authorized—once per computer:
 
 ```sh
 omarchy install service tailscale
 ```
 
-Kommandot startar tjänsten, aktiverar Taildropoch lägger till Tailscale i panelen. Tailscales maskinidentitet och autentisering är lokala och sparas inte i dotfiles.
-
-## Konfiguration
-
-<details>
-<summary>Sätta korrekt locale</summary>
-
-Ange vilka språk som ska genereras.
-
-```bash
-sudo nvim /etc/locale.gen
-# Okommentera dessa språk
-en_GB.UTF-8 UTF-8
-en_US.UTF-8 UTF-8
-sv_SE.UTF-8 UTF-8
-```
-
-Alternativt så går det att generera dessa direkt utan .gen filen. **Jag har aldrig testat.**
-
-```bash
-sudo locale-gen en_GB.UTF-8 en_US.UTF-8 sv_SE.UTF-8
-```
-
-Kör `sudo locale-gen`för att generera språken.
-
-```bash
-sudo locale-gen
-Generating locales...
-en_GB.UTF-8... done
-en_US.UTF-8... done
-sv_SE.UTF-8... done
-Generation complete.
-```
-
-Konfigurera de språk som ska användas.
-
-```bash
->_ sudo nvim /etc/locale.conf
-# Do not set overrides everything below!
-# LC_ALL
-
-# Primary language is British English.
-# First fallback to Swedish, second fallback to generic English.
-LANGUAGE=en_GB:sv:en
-
-# Global default fallback for everything else
-LANG=en_GB.UTF-8
-# LC_MESSAGES inherits from LANG
-# LC_CTYPE inherits from LANG
-
-# Sorting (Swedish: Z, Å, Ä, Ö)
-LC_COLLATE=sv_SE.UTF-8
-
-# Swedish regional formats
-LC_ADDRESS=sv_SE.UTF-8
-LC_IDENTIFICATION=sv_SE.UTF-8
-LC_MEASUREMENT=sv_SE.UTF-8
-LC_MONETARY=sv_SE.UTF-8
-LC_NAME=sv_SE.UTF-8
-LC_NUMERIC=sv_SE.UTF-8
-LC_PAPER=sv_SE.UTF-8
-LC_TELEPHONE=sv_SE.UTF-8
-LC_TIME=sv_SE.UTF-8
-```
-
-</details>
-
-## Testning
-
-<details>
-<summary>hk-täckning</summary>
-`hk check --all --plan` visar vilka steg hk väljer. Kör
-`python3 .utils/check-hk-coverage.py --report` för att se spårade filer
-som bara får allmänna kontroller, inte väljs alls eller är symboliska länkar.
-`hk-coverage` körs även av pre-commit-hooken. Baslinjen i
-`tests/hk-coverage-baseline.json` listar befintliga luckor; nya luckor gör
-att steget misslyckas tills en kontroll lagts till eller baslinjen granskats.
-Planen visar filval, inte om kontrollerna har körts tidigare.
-</details>
+This command starts the service, enables Taildrop, and adds Tailscale to the panel.
+Tailscale’s machine identity and authentication are local and are not stored in the dotfiles.
+Kommandot startar tjänsten, aktiverar Taildropoch lägger till Tailscale i panelen.
+Tailscales maskinidentitet och autentisering är lokala och sparas inte i dotfiles.
 
 ## chezmoi
 
 <details>
 <summary>Symlinks</summary>
-Att skapa dessa har egentligen inte varit så svårt, men det har alltid varit något trots den fina beskriningen.
-Här kommer minnes anteckning på hur jag ska tänka för att få till dessa.
+Creating these hasn't actually been that difficult,
+but—despite the good documentation—there’s always been some little detail to keep in mind.
+Here are some notes for myself on how to approach setting them up.
 
-I detta exempel så ska jag symlinka vscode keybindings:
+In this example, I’ll create a symlink for VS Code keybindings:
 
 ```sh
-# Copy file you want symlinked to dotfiles
+# Copy the file you want to symlink into your dotfiles directory
 cp $(chezmoi target-path)/.config/Code/User/keybindings.json  $(chezmoi source-path)/dot_config/private_Code/User/keybindings.json
 
-# Add the file to chezmoi ignore, path from your home not from dotfiles.
+# Add the file to .chezmoiignore (use the path relative to your home directory, not the dotfiles directory)
 echo .config/Code/User/keybindings.json >> $(chezmoi source-path)/.chezmoiignore
 
-# create the symlink template
+# Create the symlink template
 echo -n "{{ .chezmoi.sourceDir }}/dot_config/private_Code/User/keybindings.json" > $(chezmoi source-path)/dot_config/private_Code/User/symlink_keybindings.json.tmpl
 ```
 
 </details>
 
-### mise-en-place
+### mise-en-place Tasks
 
 <details>
 <summary>Tasks docs</summary>

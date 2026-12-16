@@ -44,7 +44,8 @@ mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"
 run = "ouch"
 ```
 
-Now go to an archive on Yazi, you should see the archive's content in the preview pane. You can use `J` and `K` to roll up and down the preview.
+Now go to an archive on Yazi, you should see the archive's content in the preview pane.
+You can use `J` and `K` to roll up and down the preview.
 
 #### Customisation
 
@@ -80,18 +81,20 @@ run = "plugin ouch"
 desc = "Compress with ouch"
 ```
 
-The plugin uses `zip` format by default. You can change the format when you name the output file, `ouch` will detect format based on file extension.
+The plugin uses `zip` format by default.
+You can change the format when you name the output file, `ouch` will detect format based on file extension.
 
 And, for example, if you would like to set `7z` as default format, you can use `plugin ouch 7z`.
 
 ### Decompression
 
-This plugin does not provide a decompression feature because it already is supported by Yazi. To decompress with `ouch`, configure the opener in `yazi.toml`.
+This plugin does not provide a decompression feature because it already is supported by Yazi.
+To decompress with `ouch`, configure the opener in `yazi.toml`.
 
 ```toml
 [opener]
 extract = [
-	{ run = 'ouch d -y %*', desc = "Extract here with ouch", for = "windows" },
-	{ run = 'ouch d -y "$@"', desc = "Extract here with ouch", for = "unix" },
+  { run = 'ouch d -y %*', desc = "Extract here with ouch", for = "windows" },
+  { run = 'ouch d -y "$@"', desc = "Extract here with ouch", for = "unix" },
 ]
 ```

@@ -57,7 +57,8 @@ This works in GFM:
 ### Plugins
 
 I used to have a lot of plugins for managing colours in vscode, but now days it have some built ins functions.
-It have its own color picker, but the preview is to small for me so i still use the Color highlight (`naumovs.color-highlight`) plugin.
+It have its own color picker, but the preview is to small for me so i still use the Color highlight
+(`naumovs.color-highlight`) plugin.
 
 Color detection at the same time with Color Highlight (CH) and VSCode (VC).
 
