@@ -1,6 +1,6 @@
 # $schema: https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 # chezmoi:template:left-delimiter="# {{" right-delimiter="}}"
-# source: file:///home/bogge/.config/lazygit/config.yml
+# Target: file:///home/bogge/.config/lazygit/config.yml
 
 git:
   diffRenderers:

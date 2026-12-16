@@ -14,7 +14,7 @@ disable=SC1054
 
 # All below is Optional checks
 # Keep in sync with master:
-# file://$HOME/.shellcheckrc
+# file:///home/bogge/.shellcheckrc
 
 enable=add-default-case
 enable=avoid-negated-conditions

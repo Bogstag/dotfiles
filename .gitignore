@@ -41,7 +41,6 @@ output/
 
 # Files
 chezmoi.code-workspace
-notes.md
 ascii-fonts-figlets.md
 
 # Do not add external docs to my repo
