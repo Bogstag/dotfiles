@@ -465,7 +465,7 @@
           "https://docs.renovatebot.com/renovate-schema.json": true,
           "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2026-07-28/schema.json": true,
           "https://json-schema.org/": true,
-          "https://json.schemastore.org/": true,
+          "https://www.schemastore.org/": true,
           "https://models.dev": true,
           "https://opencode.ai/config.json": true,
           "https://raw.githubusercontent.com": true,
