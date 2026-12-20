@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="mise post-uninstall hook"
+# file:///home/bogge/.config/mise/tasks/hooks/post-uninstall.sh"
+#MISE description="mise global post-uninstall hook"
+
+echo "[hooks:post-uninstall] $ Post Uninstall: $MISE_UNINSTALLED_TOOLS"
 
 # Example of data received with $MISE_UNINSTALLED_TOOLS:
 # [
@@ -11,4 +14,3 @@
 #     "install_path": "/home/bogge/.local/share/mise/installs/dagu/2.28.1"
 #   }
 # ]
-echo " Tweak file: .config/mise/tasks/hooks/post-uninstall.sh"
