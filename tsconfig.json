@@ -1,20 +1,15 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "$schema": "https://www.schemastore.org/tsconfig",
   "compilerOptions": {
-    // File Layout
     // No baseUrl: Vite+'s native type-aware linter (vp check / Oxlint) and TypeScript 6+ deprecate baseUrl.
     // Omitting baseUrl and using ./ in "paths" ensures vp check and resolve: { tsconfigPaths: true } work without warnings.
-    // "rootDir": "./src",
+    // "rootDir": ".",
     "outDir": "./.vitepress/dist",
-
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
     "target": "ESNext",
     "module": "ESNext",
     // "moduleResolution": "Bundler" & "noEmit": true: Matches how Vite, Vite+, and VitePress resolve ESM imports and guarantees TypeScript is only used for type checking (vp check / vue-tsc) while Vite handles bundling.
     "moduleResolution": "Bundler",
-    // "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "lib": ["ESNext", "DOM"],
 
     /* Vite, Node (for configs/data loaders), & Vitest types */
     // "types": [
@@ -55,7 +50,18 @@
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true
+    "exactOptionalPropertyTypes": true,
+
+    // from nole docs
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "removeComments": false,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+
+    // From nole
+    "types": ["vite/client"],
+    "allowJs": true
   },
 
   "extends": [
@@ -64,13 +70,19 @@
     "@tsconfig/node-ts/tsconfig.json"
   ],
 
-  // "include" covers .vitepress and vite.config.ts.
-  // Ensures your custom theme components, data loaders, and Vite config all receive full type checking and path alias resolution.
   "include": [
-    "**/*.mts",
-    "**/*.vue",
-    "**/*.md",
+    ".vitepress/**/*.md",
+    ".vitepress/**/*.mts",
+    ".vitepress/**/*.ts",
+    ".vitepress/**/*.tsx",
+    ".vitepress/**/*.vue",
     "*.md",
+    "**/*.d.ts",
+    "**/*.md",
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.vue",
     "tests/**/*.ts",
     "vite-env.d.mts",
     "vite.config.mts"

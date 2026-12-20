@@ -9,35 +9,43 @@ insert_final_newline = true
 max_line_length = 120
 trim_trailing_whitespace = true
 
+# Command för shfmt that is the same as Editorconfig
+# Keep them in sync, but should use editorconfig and not flags.
+#  --indent 4 --simplify --case-indent --space-redirects
+# Current panic: LangAuto is not supported by the parser at this time add -ln bash
+# Check: shfmt --list --language-dialect bash --apply-ignore
+# Fix:   shfmt --write --language-dialect bash --apply-ignore
+
 [[shell],[bash],[ignore],[properties],[hosts],[bats],*.{bash,sh,ignore,bats}]
-binary_next_line = false
-block_next_line = false
-case_indent = true
-charset = utf-8
-function_next_line = false
-indent_size = 4
-indent_style = space
-keep_padding       = true
-language_dialect   = bash
-minify = false
-simplify           = true
-space_redirects    = true
+binary_next_line        = false
+block_next_line         = false
+case_indent             = true
+charset                 = utf-8
+function_next_line      = false
+indent_size             = 4
+indent_style            = space
+insert_final_newline    = true
+keep_padding            = true
+language_dialect        = bash
+minify                  = false
+simplify                = true
+space_redirects         = true
 
 [[posix],[sh],[mksh],*.{mksh,posix}]
-binary_next_line = false
-block_next_line = false
-case_indent = true
-charset = utf-8
-function_next_line = false
-indent_size = 4
-indent_style = space
-keep_padding       = true
-language_dialect   = posix
-minify = false
-simplify           = true
-space_redirects    = true
+binary_next_line        = false
+block_next_line         = false
+case_indent             = true
+charset                 = utf-8
+function_next_line      = false
+indent_size             = 4
+indent_style            = space
+insert_final_newline    = true
+keep_padding            = true
+language_dialect        = posix
+minify                  = false
+simplify                = true
+space_redirects         = true
 
-# zsh
 [[zsh],*.{zsh}]
 binary_next_line = false
 block_next_line = false
@@ -56,6 +64,6 @@ space_redirects    = true
 # such as "shfmt -l -w .". When formatting files directly,
 # like "shfmt -w third_party/foo.sh" or "shfmt --filename=third_party/foo.sh",
 # the ignore logic is applied only when the --apply-ignore flag is given.
-[third_party/**]
-ignore = true
-charset = utf-8
+# [third_party/**]
+# ignore = true
+# charset = utf-8

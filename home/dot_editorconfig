@@ -10,22 +10,40 @@ spelling_language = en
 trim_trailing_whitespace = true
 insert_final_newline = true
 
-[[markdown],*.md]
-max_line_length = 120
-indent_style = space
-insert_final_newline = true
-trim_trailing_whitespace = true
+[Makefile]
+indent_style = tab
 
-[*.{html}]
-# 4 space indent
-indent_style = space
-indent_size = 4,
+[renovate.json*]
+indent_style = tab
 
 [*.{cs,csx,vb,vbx,h,cpp,idl}]
 indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+[*.{ruleset,config,nuspec,resx,vsixmanifest,vsct,runsettings,editorconfig}]
+indent_size = 2
+indent_style = space
+
+[Dockerfile]
+indent_size = 4
+indent_style = space
+binary_next_line = true
+
+# MARK: md
+[[markdown],*.md]
+max_line_length = 120
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# MARK: html
+[*.{html}]
+# 4 space indent
+indent_style = space
+indent_size = 4,
+
+# MARK: js ts
 [*.{js,ts,cjs,cts,mjs,mts}]
 # oxfmtrc reads all this
 indent_size = 4,
@@ -33,18 +51,17 @@ indent_style = space
 insert_final_newline = true
 max_line_length = 100
 
+# MARK: json
 [[json],[jsonc],*.{json,jsonc}]
 indent_size = 2
 indent_style = space
 
-[*.{ruleset,config,nuspec,resx,vsixmanifest,vsct,runsettings,editorconfig}]
-indent_size = 2
-indent_style = space
-
+# MARK: yaml
 [*.{yaml,yml}]
 indent_size = 2
 indent_style = space
 
+# MARK: lua
 [*.lua]
 indent_style = tab
 tab_width = 4
@@ -52,7 +69,7 @@ max_line_length = 120
 end_of_line = lf
 insert_final_newline = true
 quote_style = double
-# StylLua
+# MARK: StylLua
 syntax = "All"
 column_width = 120
 line_endings = "Unix"
@@ -64,19 +81,16 @@ collapse_simple_statement = "Never"
 space_after_function_names = "Never"
 block_newline_gaps = "Never"
 sort_requires.enabled = false
+# end StylLua
+#
+# MARK: LuaRocks
 # sumneko.lua (vscode plugin)
 # LuaLS
-# LuaRocks
-# [basic]
 continuation_indent = 4
-#  none/ comma / semicolon / only_kv_colon
 table_separator_style = none
-#optional keep/never/always/smart
 trailing_table_separator = keep
-# keep/remove/remove_table_only/remove_string_only
 call_arg_parentheses = keep
 detect_end_of_line = false
-# [space]
 space_around_table_field_list = true
 space_before_attribute = true
 space_before_function_open_parenthesis = false
@@ -86,43 +100,30 @@ space_before_open_square_bracket = false
 space_inside_function_call_parentheses = false
 space_inside_function_param_list_parentheses = false
 space_inside_square_brackets = false
-# like t[#t+1] = 1
 space_around_table_append_operator = false
 ignore_spaces_inside_function_call = false
-# detail number or 'keep'
 space_before_inline_comment = 1
-# convert '---' to '--- ' or '--' to '-- '
 space_after_comment_dash = false
-# [operator space]
 space_around_math_operator = true
-# space_around_math_operator.exponent = false
 space_after_comma = true
 space_after_comma_in_for_statement = true
-# true/false or none/always/no_space_asym
 space_around_concat_operator = true
 space_around_logical_operator = true
-# true/false or none/always/no_space_asym
 space_around_assign_operator = true
-# [align]
 align_call_args = false
 align_function_params = true
-# true/false or always
 align_continuous_assign_statement = true
 align_continuous_rect_table_field = true
 align_continuous_line_space = 2
 align_if_branch = false
-# option none / always / contain_curly/
 align_array_table = true
 align_continuous_similar_call_args = false
 align_continuous_inline_comment = true
-# option none / always / only_call_stmt
 align_chain_expr = none
-# [indent]
 never_indent_before_if_condition = false
 never_indent_comment_on_if_branch = false
 keep_indents_on_empty_lines = false
 allow_non_indented_comments = false
-# [line space]
 line_space_after_if_statement = keep
 line_space_after_do_statement = keep
 line_space_after_while_statement = keep
@@ -133,73 +134,73 @@ line_space_after_function_statement = fixed(2)
 line_space_after_expression_statement = keep
 line_space_after_comment = keep
 line_space_around_block = fixed(1)
-# [line break]
 break_all_list_when_line_exceed = false
 auto_collapse_lines = false
 break_before_braces = false
-# [preference]
 ignore_space_after_colon = false
 remove_call_expression_list_finish_comma = false
-# keep / always / same_line / replace_with_newline / never
 end_statement_with_semicolon = keep
+# end LuaRocks
 
+# MARK: pwsh
 [*.ps1]
 indent_size = 4
 indent_style = space
 
+# MARK: py
 [*.py]
 charset = utf-8
 indent_size = 4
 indent_style = space
 
-[Dockerfile]
-indent_size = 4
-indent_style = space
-binary_next_line = true
+# MARK: posix
+[[posix],[sh],[mksh],*.{mksh,posix}]
+binary_next_line        = false
+block_next_line         = false
+case_indent             = true
+charset                 = utf-8
+function_next_line      = false
+indent_size             = 4
+indent_style            = space
+insert_final_newline    = true
+keep_padding            = true
+language_dialect        = posix
+minify                  = false
+simplify                = true
+space_redirects         = true
 
-[[shell],[bash],[posix],[mksh],[bats],[zsh],*.{sh,inc,bash,command,mksh,posix,bats,zsh}]
-charset = utf-8
-insert_final_newline = true
-# Command för shfmt that is the same as Editorconfig
-# Keep them in sync, but should use editorconfig and not flags.
-#  --indent 4 --simplify --case-indent --space-redirects
-# Current panic: LangAuto is not supported by the parser at this time add -ln bash
-# Check: shfmt --list --language-dialect bash --apply-ignore
-# Fix:   shfmt --write --language-dialect bash --apply-ignore
-indent_style = space
-indent_size = 4
-language_dialect = bash
-simplify = true
-binary_next_line = false
-case_indent = true
-space_redirects = true
-block_next_line = false
-minify = false
-function_next_line = false
-# shellcheck
+# MARK: shell
+[[shell],[bash],[ignore],[properties],[hosts],[bats],[ini],*.{bash,sh,ignore,bats, ini}]
+binary_next_line        = false
+block_next_line         = false
+case_indent             = true
+charset                 = utf-8
+function_next_line      = false
+indent_size             = 4
+indent_style            = space
+insert_final_newline    = true
+keep_padding            = true
+language_dialect        = bash
+minify                  = false
+simplify                = true
+space_redirects         = true
+# MARK: shellcheck
 shellcheck.external-sources = true
-shellcheck.rcfile = /home/bogge/.shellcheckrc
-shellcheck.shell = bash
-shellcheck.source-path = /home/bogge
-shellcheck.source-path = SCRIPTDIR
+shellcheck.rcfile           = /home/bogge/.shellcheckrc
+shellcheck.shell            = bash
+shellcheck.source-path      = /home/bogge
+shellcheck.source-path      = SCRIPTDIR
+# end shellcheck
 
-[Makefile]
-indent_style = tab
-
-[renovate.json*]
-indent_style = tab
-
+# MARK: toml
 [[toml],*.toml]
 indent_size = 2
 indent_style = space
 
-[*.ini,config]
-indent_style = tab
-indent_size = 4
-
-[third_party/**]
+# MARK: third_party
+# [third_party/**]
 # Ignore the entire "third_party" directory when calling shfmt on directories,
 # such as "shfmt -l -w .". When formatting files directly,
 # like "shfmt -w third_party/foo.sh" or "shfmt --filename=third_party/foo.sh",
 # the ignore logic is applied only when the --apply-ignore flag is given.
-ignore = true
+# ignore = true

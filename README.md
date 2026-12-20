@@ -105,25 +105,23 @@ Always check `chezmoi diff` and `git diff --cached` before committing.
 
 ## Documentation
 
-Install project dependencies using Vite+ and start VitePress:
+Use Node.js 26 and npm.
+Install the locked dependencies and build the site from the repository root:
 
 ```sh
-vp install
-vp run dev
+npm ci
+npm run build
 ```
 
-Build and preview the static website:
+The build writes to `.vitepress/dist`.
+Use `npm run dev` for development or `npm run preview` to preview a build.
+Run `npm run check` for formatting, lint and type checks, or `npm run ci` to also lint Markdown and build the site.
 
-```sh
-vp run build
-vp run preview
-```
+Vite+ is a local development dependency.
+Use `npm run vp -- <command>` for its CLI.
+Neither a global Vite+ installation nor mise is required.
 
-`vp check` runs formatting checks, linting, and type checking.
-When running via `mise`—for example, `mise exec -- vp run dev`—
-`mise` will sync dependencies using `npm ci` whenever the manifest or lock file changes.
-
-The build workflow updates the `gh-pages` branch whenever `main` changes.
+The build workflow updates the `gh-pages` branch after a successful CI build from `main`.
 Review the generated branch, then manually trigger **Publish docs** using the full commit SHA of the reviewed branch.
 GitHub Pages should be configured to use **GitHub Actions** as its source.
 

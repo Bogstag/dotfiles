@@ -106,10 +106,9 @@ AppData
 !.cargo/binstall.toml
 .cargo/*
 
-.agents/skills/
+.agents/
 .bash_history
 .bashdb_hist
-.chezmoiscripts/20-install-skills.sh # TODO: rewrite and remove this
 .claude
 .codegraph/
 .dotnet
@@ -152,7 +151,6 @@ Microsoft/
 Music/
 Pictures/
 Projects/
-skills-lock.json
 steam.desktop
 Sync/
 SyncB/

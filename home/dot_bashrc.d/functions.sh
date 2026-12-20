@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 shopt -s nullglob
 
 # shellcheck source=./fns/cls2

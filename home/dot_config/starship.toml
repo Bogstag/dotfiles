@@ -2,7 +2,7 @@
 # tombi: format.rules.table-keys-order = "ascending"
 
 command_timeout     = 200
-continuation_prompt = " "
+continuation_prompt = " "
 
 format = """
 [╭─](fg:section1 bg:bgterm)\
@@ -72,65 +72,72 @@ scan_timeout = 10
   repo_root_format  = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
   style             = "fg:txt bg:section3"
   substitutions     = [
-    { from = "(/).?[Bb]at(/?)", to = "$1󰭟 $2", regex = true },
-    { from = "(/).git(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Dd]elta(/?)", to = "$1󰇂 $2", regex = true },
-    { from = "(/).config(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Aa]pi(/?)", to = "$1󱂛 $2", regex = true },
     { from = "(/).?[Aa]nsible(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Aa]pi(/?)", to = "$1󱂛 $2", regex = true },
     { from = "(/).?[Aa]stro(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Bb]ash(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Bb]at(/?)", to = "$1󰭟 $2", regex = true },
+    { from = "(/).?[Cc]ezmoi(/?)", to = "$1󰻺 $2", regex = true },
+    { from = "(/).?[Cc]loudflare(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Cc]onfig(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Dd][Bb](/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Dd]beaver(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Dd]elta(/?)", to = "$1󰇂 $2", regex = true },
     { from = "(/).?[Dd]esktop(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Dd]ev(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Dd]iskatation(/?)", to = "$1󰣳 $2", regex = true },
     { from = "(/).?[Dd]ocker(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Dd]ocuments(/?)", to = "$1󰈙 $2", regex = true },
+    { from = "(/).?[Dd]otnet(/?)", to = "$1󰪮 $2", regex = true },
     { from = "(/).?[Dd]ownloads(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Ll]inks(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Mm]usic(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Pp]erl(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Pp]ictures(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Pp]owershell(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Pp]rojects(/?)", to = "$1󰲋 $2", regex = true },
-    { from = "(/).?[Pp]ython(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Ss]coop(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Ss]ync(/?)", to = "$1󱈖 $2", regex = true },
-    { from = "(/).?[Ss]yncb(/?)", to = "$1󱦕 $2", regex = true },
-    { from = "(/).?[Uu]buntu(/?)", to = "$1󰕈 $2", regex = true },
-    { from = "(/).?[Bb]ash(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Cc]loudflare(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Dd]beaver(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Dd]ev(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Ee]leventy(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Ee]slint(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Gg]it(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Gg]it[Hh]ub(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Gg]o(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Hh]ome(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Jj]ava(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Jj]avascript(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Jj]son(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Ll]ess(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Ll]inks(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Ll]inux(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Mm]arkdown(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Mm]d(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Mm]ise(/?)", to = "$1󰭼 $2", regex = true },
+    { from = "(/).?[Mm]usic(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Nn]ginx(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Nn]ode(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Nn]pm(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Nn]uxt(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Rr]epos(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Ss]sh(/?)", to = "$1󰣀 $2", regex = true },
-    { from = "(/).?[Uu]nicode(/?)", to = "$1󰻐 $2", regex = true },
-    { from = "(/).?[Vv]ite(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]itejs(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]itess(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]itest(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]scode(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]scode-insider(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]ue(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]uejs(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Vv]uetify(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Ww]indows(/?)", to = "$1 $2", regex = true },
-    { from = "(/).?[Cc]ezmoi(/?)", to = "$1󰭼 $2", regex = true },
-    { from = "(/).?[Dd]otnet(/?)", to = "$1󰪮 $2", regex = true },
+    { from = "(/).?[Nn]pm(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Nn]uget(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Nn]uxt(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Pp]erl(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Pp]ictures(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Pp]owershell(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Pp]rojects(/?)", to = "$1󰊢 $2", regex = true },
+    { from = "(/).?[Pp]ython(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Qq]t(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Rr]ss(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Rr]ust(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Ss]coop(/?)", to = "$1 $2", regex = true },
     { from = "(/).?[Ss]sh(/?)", to = "$1󰣀 $2", regex = true },
-    # { from = "(/)(/?)", to = "$1$2", regex = true },
+    { from = "(/).?[Ss]ync(/?)", to = "$1󱈖 $2", regex = true },
+    { from = "(/).?[Ss]yncb(/?)", to = "$1󱦕 $2", regex = true },
+    { from = "(/).?[Tt]ag(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Uu]buntu(/?)", to = "$1󰕈 $2", regex = true },
+    { from = "(/).?[Uu]nicode(/?)", to = "$1󰻐 $2", regex = true },
+    { from = "(/).?[Uu]sb(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Vv]ite(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Vv]itest(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Vv]s[Cc]ode-insider(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Vv]s[Cc]ode(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Vv]ue(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Ww]indows(/?)", to = "$1 $2", regex = true },
+    { from = "(/).?[Ww]ork(/?)", to = "$1󱏓 $2", regex = true },
+    { from = "(/).?[Xx]ml(/?)", to = "$1󰗀 $2", regex = true },
+    # { from = "[](/|\\)", to = " $1", regex = true },
   ]
-  truncation_length = 20
+  truncation_length = 12
   truncation_symbol = "…/"
 
 [docker_context]
@@ -187,7 +194,7 @@ scan_timeout = 10
   healthy_symbol   = ""
   style            = "fg:txt bg:section6"
   symbol           = "󰭼"
-  unhealthy_symbol = ""
+  unhealthy_symbol = ""
 
 [nodejs]
   format = "[ $symbol( $version) ]($style)"

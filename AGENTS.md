@@ -21,28 +21,6 @@ Setup examples do not grant approval.
 - This repository is public.
   Review staged changes for sensitive information before every commit.
 
-## CLI Tools
-
-Prefer this tools over other methods
-
-## Skills
-
-Project skills is installed in .agents/skills (~/.local/share/chezmoi/.agents).
-This are the skills installed: .agents/skills/hk-configure/SKILL.md .agents/skills/hk-debug/SKILL.md
-
-## hk
-
-- Before changing files, inspect the project with `hk mcp` or `hk run check --safe --format json`.
-- Scope checks to the files you changed.
-  For exact filenames, write a NUL-delimited list and use `--files0-from`;
-  use `--cd` instead of changing hk's process-wide directory.
-- Inspect each planned command's effect.
-  Prefer `--safe`; never run an unknown or destructive command without explicit user approval.
-- Consume normalised diagnostics from JSON/JSONL, preserve raw tool output for debugging,
-  and review the resulting diff after fixes.
-- Use `hk run check --safe --format jsonl` for streaming lifecycle events.
-  A final summary is emitted even when a step fails.
-
 ## Repository conventions
 
 - The chezmoi source directory is this Git repository.
@@ -92,44 +70,11 @@ This are the skills installed: .agents/skills/hk-configure/SKILL.md .agents/skil
 Use the Omarchy-specific Codex skill whenever changing Omarchy, Hyprland, terminal, display, bar, theme,
 or related desktop configuration.
 
-## Using Vite+, the Unified Toolchain for the Web
+## Project tooling
 
-This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest,
-tsdown, Oxlint, Oxfmt, and Vite Task.
-Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`.
-Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`.
-Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
-
-Docs are local at `node_modules/vite-plus/docs` or online at <https://viteplus.dev/guide/>.
-
-### Built-in Commands vs Scripts
-
-`vp <name>` runs a built-in command.
-`vp run <name>` runs a `package.json` script or a `vite.config.ts` task.
-Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things.
-Check `package.json` and `vite.config.ts` first,
-and run `vp run <name>` when the project defines a script or task with that name.
-
-## Running Scripts
-
-Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`.
-It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts.
-`vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`.
-`vp node <file>` runs plain Node.js.
-
-### Tool Versions
-
-Run `vp toolchain` to show versions and relationships in the active Vite+ release.
-Add a tool name to select part of the graph.
-For example, run `vp toolchain vite`.
-Use `--global` to ignore the local `vite-plus` package.
-Use `vp why <package>` to show the package-manager dependency graph.
-
-### Review Checklist
-
-- [ ] Run `vp install` after pulling remote changes and before getting started.
-- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
-- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for
-  validation, run via `vp run <script>`.
-- [ ] If setup, runtime, or package-manager behaviour looks wrong,
-  run `vp env doctor` and include its output when asking for help.
+Use Node.js 26 and npm.
+Install locked dependencies with `npm ci`.
+Keep project tools in `devDependencies`, not in mise or global installs.
+Run the local Vite+ CLI with `npm run vp -- <command>`.
+Use `npm run dev` and `npm run build` for VitePress rather than the bare Vite commands.
+Run `npm run check` for formatting, lint and types, or `npm run ci` for the full documentation workflow.

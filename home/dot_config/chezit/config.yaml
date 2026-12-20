@@ -1,4 +1,4 @@
-# https://github.com/daptify14/chezit#configuration
+# See https://github.com/daptify14/chezit#configuration
 
 # Do not use built-in diff rendering
 diff_builtin: false

@@ -11,30 +11,41 @@
     "omarchy",
     "vitepress"
   ],
-  "author": "Bogstag",
+  "author": "@Bogstag",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Bogstag/dotfiles.git"
   },
   "type": "module",
   "scripts": {
+    "build": "vp run docs:build",
+    "check": "vp check",
+    "ci": "vp run check && vp run md:check && vp run build",
+    "dev": "vp run docs:dev",
     "docs:build": "vitepress build",
     "docs:dev": "vitepress --open",
     "docs:preview": "vitepress preview",
     "docs:serve": "vitepress serve",
+    "docs:update:plugins": "bash scripts/update-plugins-docs.sh",
+    "docs:update:yazi": "bash scripts/update-yazi-docs.sh",
+    "files:extensions": "git ls-files | sed -rn 's|.*/[^/]+\\.([^/.]+)$|\\1|p' | sort -u",
+    "fix": "vp check --fix",
     "fmt": "vp fmt",
-    "md:fix": "markdownlint-cli2 --config ./.markdownlint-cli2.jsonc --fix **/*.md",
-    "sembr:check": "sembr-report **/*.md",
-    "sembr:fix": "sembr-format {**/,}*.md",
-    "shfmt:check": "shfmt --list --language-dialect bash --apply-ignore .",
-    "shfmt:fix": "shfmt --write --language-dialect bash --apply-ignore .",
+    "lint": "vp lint",
+    "md:check": "markdownlint-cli2 \"**/*.md\"",
+    "md:fix": "markdownlint-cli2 --fix \"**/*.md\"",
+    "preview": "vp run docs:preview",
+    "sembr:check": "sembr-report \"**/*.md\"",
+    "sembr:fix": "sembr-format \"**/*.md\"",
     "test": "vp test",
     "test:unit": "vp test",
     "tsgo": "tsc -b tsconfig.json",
+    "vp": "vp",
     "vp:danger": "vp check --fix-dangerously",
     "vp:fix": "vp check --fix",
     "vp:lint": "vp lint --type-aware --type-check --threads 4",
-    "vp:staged": "vp staged"
+    "vp:staged": "vp staged",
+    "vue-devtools": "vue-devtools-agent connect"
   },
   "devDependencies": {
     "@nolebase/vitepress-plugin-sidebar": "2.21.1",
@@ -50,6 +61,7 @@
     "@vitejs/devtools-vite": "0.9.1",
     "@vitejs/devtools-vite-task": "0.9.1",
     "@vitejs/devtools-vitest": "0.9.1",
+    "@vue/devtools-agent": "9.0.0-rc.1",
     "eslint-plugin-tsdoc": "0.5.4",
     "markdownlint-cli2": "0.24.2",
     "markdownlint-cli2-formatter-template": "0.0.4",
@@ -64,24 +76,11 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-    "vitest": "5.1.2"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "npm",
-      "version": "11",
-      "onFail": "warn"
-    },
-    "runtime": {
-      "name": "node",
-      "version": "26",
-      "onFail": "warn"
-    }
+    "vite": "$vite",
+    "vitest": "$vitest"
   },
   "engines": {
-    "node": "26",
-    "npm": "11"
+    "node": "26"
   },
   "packageManager": "npm@11.21.3"
 }

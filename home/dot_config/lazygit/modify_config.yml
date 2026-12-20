@@ -1,14 +1,12 @@
 # $schema: https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
-# chezmoi:template:left-delimiter="# {{" right-delimiter="}}"
 # Target: file:///home/bogge/.config/lazygit/config.yml
+# chezmoi:template:left-delimiter="# {{" right-delimiter="}}"
 
 git:
   diffRenderers:
     - command: delta --dark --paging=never
 
 # {{/* chezmoi:modify-template */ -}}
-# {{/* chezmoi:template:format-indent=" " */}}
-# {{/* chezmoi:template:format-indent-width=2 */}}
 # {{/* Load existing configuration */ -}}
 # {{ $config := toYaml dict -}}
 # {{ if not (.chezmoi.stdin | empty) -}}

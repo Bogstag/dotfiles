@@ -18,7 +18,7 @@ model                  = "gpt-6.2-astra"
   appearanceDarkCodeThemeId          = "dracula"
   appearanceTheme                    = "dark"
   codeFontSize                       = 12
-  conversationDetailMode             = "STEPS_COMMANDS"
+  conversationDetailMode             = "STEPS_PROSE"
   external-agent-import-sync-enabled = false
   followUpQueueMode                  = "steer"
   sansFontSize                       = 14
@@ -129,8 +129,8 @@ model                  = "gpt-6.2-astra"
   NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER  = "Control the in-app browser in conjunction with the Browser Plugin."
   NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME   = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
   BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
-  BROWSER_USE_CODEX_APP_VERSION            = "26.1209.32027"
-  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1209.32027/scripts/browser-service.mjs"}'
+  BROWSER_USE_CODEX_APP_VERSION            = "26.1212.32238"
+  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1212.32238/scripts/browser-service.mjs"}'
   CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
   NODE_REPL_LAZY_TRUSTED_WORKER            = "0"
 
@@ -147,7 +147,6 @@ model                  = "gpt-6.2-astra"
 [plugins]
   "browser@openai-bundled"                  = { enabled = true }
   "code-review@openai-bundled"              = { enabled = true }
-  "codex-app-tools@openai-bundled"          = { enabled = true }
   "documents@openai-primary-runtime"        = { enabled = true }
   "hk@plugins"                              = { enabled = true }
   "homelab@plugins"                         = { enabled = true }
@@ -156,7 +155,12 @@ model                  = "gpt-6.2-astra"
   "spreadsheets@openai-primary-runtime"     = { enabled = false }
   "template-creator@openai-primary-runtime" = { enabled = false }
   "unified-computer-use@openai-bundled"     = { enabled = false }
-  "visualize@openai-bundled"                = { enabled = true }
+
+[plugins."visualize@openai-bundled"]
+  enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+  enabled = true
 
 [plugins."worktrunk@worktrunk"]
   enabled = true

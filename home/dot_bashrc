@@ -1,5 +1,4 @@
 # shellcheck shell=bash
-# chezmoi:template:left-delimiter="# {{" right-delimiter=}}
 
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
 [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
@@ -13,9 +12,7 @@ if [[ -f "${OMARCHY_PATH}/default/bash/rc" ]]; then
 	# shellcheck source=/usr/share/omarchy/default/bash/rc
 	source "${OMARCHY_PATH}/default/bash/rc"
 fi
-#
-# Omarchy defaults can be found here:
-# file:///usr/share/omarchy/default/bash
+
 
 # Source this AFTER bash-completion.
 # shellcheck source=/home/bogge/.bashrc
@@ -34,5 +31,3 @@ if [[ -d "${HOME}/.bashrc.d" ]]; then
 		[[ -r ${config} ]] && source "$config"
 	done
 fi
-
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi

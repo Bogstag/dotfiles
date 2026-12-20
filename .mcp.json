@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "aperture": {
+      "tools": ["*"],
+      "type": "http",
+      "url": "https://ai.goldeye-monster.ts.net/v1/mcp"
+    },
+    "codegraph": {
+      "args": ["serve", "--mcp"],
+      "command": "codegraph",
+      "tools": ["*"],
+      "type": "stdio"
+    },
+    "fnox": {
+      "args": ["mcp"],
+      "command": "fnox",
+      "tools": ["fnox"],
+      "type": "stdio"
+    },
+    "mq": {
+      "args": ["mcp"],
+      "command": "mq",
+      "tools": ["*"],
+      "type": "stdio"
+    },
+    "vue-devtools": {
+      "args": ["run", "--silent", "vue-devtools"],
+      "command": "npm",
+      "tools": ["*"],
+      "type": "stdio"
+    }
+  }
+}

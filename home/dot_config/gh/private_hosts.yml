@@ -1,28 +1,28 @@
-# $schema=https://www.schemastore.org/github-cli-hosts.json
+# $schema: https://www.schemastore.org/github-cli-hosts.json
 
 api.github.com:
-  color_labels: true
+  color_labels: enabled
   git_protocol: https
   pager: delta
   telemetry: false
   user: Bogstag
 
 gist.github.com:
-  color_labels: true
+  color_labels: enabled
   git_protocol: https
   pager: delta
   telemetry: false
   user: Bogstag
 
 github.com:
-  color_labels: true
+  color_labels: enabled
   git_protocol: ssh
   pager: delta
   telemetry: false
   user: Bogstag
 
 www.github.com:
-  color_labels: true
+  color_labels: enabled
   git_protocol: https
   pager: delta
   telemetry: false

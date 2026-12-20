@@ -10,34 +10,30 @@ schema_version = 1
 
 [patterns]
   # Most tools share a handful of conventions, so those live in `[patterns]`, where `{}` stands in for the tool name.
-  standard             = { bash = "{} completion bash", powershell = "{} completion powershell" }
-  completions          = {
+  standard          = { bash = "{} completion bash", powershell = "{} completion powershell" }
+  completions       = {
     bash       = "{} completions bash",
     powershell = "{} completion powershell",
   }
-  completions_flag     = { bash = "{} --completions bash", powershell = "{} --completions powershell" }
-  gh_style             = {
+  completions_flag  = { bash = "{} --completions bash", powershell = "{} --completions powershell" }
+  gh_style          = {
     bash       = "{} completion -s bash",
     powershell = "{} completion -s powershell",
   }
-  generate_shell       = {
+  generate_shell    = {
     bash       = "{} generate-shell-completion bash",
     powershell = "{} generate-shell-completion powershell",
   }
-  generate_completions = {
-    bash       = "{} --generate-completions bash",
-    powershell = "{} --generate-completions powershell",
-  }
-  gen_completions      = {
+  gen_completions   = {
     bash       = "{} gen-completions --shell bash",
     powershell = "{} gen-completions --shell powershell",
   }
-  argcomplete          = {
+  argcomplete       = {
     requires   = "pipx:argcomplete",
     bash       = "register-python-argcomplete -s bash {}",
     powershell = "register-python-argcomplete -s powershell {}"
   }
-  generate_complete    = { bash = "{} --generate=complete-bash", powershell = "{} --generate=complete-pwsh" }
+  generate_complete = { bash = "{} --generate=complete-bash", powershell = "{} --generate=complete-pwsh" }
 
 [tools]
   # My registry – should problems arise, seek help from the all-powerful oracle who guards the all-important, superior registry.
@@ -49,7 +45,6 @@ schema_version = 1
   herdr                     = "standard"
   hunk                      = "standard"
   mq                        = "standard"
-  ryl                       = "generate_completions"
   tombi                     = "standard"
   zizmor                    = "completions_flag"
   #

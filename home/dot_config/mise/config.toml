@@ -1,5 +1,4 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-#:tombi schema.strict = false
 # tombi: format.rules.table-keys-order = "ascending"
 
 [bootstrap.mise_shell_activate]
@@ -17,8 +16,9 @@
   HK_MISE                        = 1
   MISE_COMPLETIONS_SYNC_BASH_DIR = "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
   UV_PYTHON                      = { value = "{{ tools.python.path }}", tools = true }
-  VP_PM_MANAGER                  = "yes"
-  VP_SETUP_NODE_VERSION          = "26"
+  VP_PM_MANAGER                  = "no"
+  MISE_EXPERIMENTAL              = 1
+  MISE_VERIFY_INSTALLS           = 1
 
 [hooks]
   preinstall    = "mise run hooks:pre-install"
@@ -29,7 +29,6 @@
 [plugins]
   eza       = "https://github.com/jdx/vfox-eza.git"
   shdoc     = "https://github.com/shunk031/mise-shdoc.git"
-  vite-plus = "https://github.com/markmals/mise-vite-plus"
 
 [settings]
   color_theme           = "dracula"
@@ -63,77 +62,22 @@
   show_tools = false
 
 [skills]
-  archify                    = { source = "github:tt-a1i/archify", path = "archify", version = "3.3.5" }
-  archify-pr                 = { source = "github:tt-a1i/archify", path = "archify-pr", version = "3.3.5" }
-  # chezmoi-cli-commands       = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-configuration      = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-externals          = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-file-attributes    = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-init               = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-machine-config     = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-scripts            = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-secrets-management = { source = "github:mkobit/chezmoi-skills" }
-  # chezmoi-templating         = { source = "github:mkobit/chezmoi-skills" }
-  grill-me                   = {
-    source  = "github:mattpocock/skills",
-    path    = "skills/productivity/grill-me",
-    version = "1.3.2"
-  }
-  grill-with-docs            = {
-    source  = "github:mattpocock/skills",
-    path    = "skills/engineering/grill-with-docs",
-    version = "1.3.2"
-  }
-  handoff                    = {
-    source  = "github:mattpocock/skills",
-    path    = "skills/productivity/handoff",
-    version = "1.3.2"
-  }
-  hunk-review                = {
+  archify            = { source = "github:tt-a1i/archify", path = "archify", version = "3.3.5" }
+  archify-pr         = { source = "github:tt-a1i/archify", path = "archify-pr", version = "3.3.5" }
+  hunk-review        = {
     source  = "github:modem-dev/hunk",
     path    = "packages/hunk/skills/hunk-review",
     version = "0.26.0"
   }
-  stack-diagram              = { source = "github:caru-ini/stack-diagram", version = "0.10.0" }
-  tailscale                  = { source = "github:tailscale/tailscale-skill", version = "1.0.0-alpha-1" }
-  # Manual: To big and slow and HTTP status client error (403 Forbidden)
-  # visualize                  = { source = "github:Aaryan1524/Visualize", path = "." }
-  writing-for-agents         = {
+  stack-diagram      = { source = "github:caru-ini/stack-diagram", version = "0.10.0" }
+  tailscale          = { source = "github:tailscale/tailscale-skill", version = "1.0.0-alpha-1" }
+  writing-for-agents = {
     source  = "github:mattpocock/skills",
     path    = "skills/productivity/writing-for-agents",
     version = "1.3.2"
   }
 
-[skills.chezmoi-cli-commands]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-configuration]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-externals]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-file-attributes]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-init]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-machine-config]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-scripts]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-secrets-management]
-source = "github:mkobit/chezmoi-skills"
-
-[skills.chezmoi-templating]
-source = "github:mkobit/chezmoi-skills"
-  # xx    = { source = "github:" }
-
 [tool_alias]
-  go                   = "core:go"
   java                 = "core:java"
   node                 = "core:node"
   python               = "core:python"
@@ -141,12 +85,12 @@ source = "github:mkobit/chezmoi-skills"
   #
   editorconfig-checker = "github:editorconfig-checker/editorconfig-checker"
   dagu                 = "packslip:dagucloud/dagu"
-  fnox                 = "packslip:jdx/fnox"
-  hk                   = "packslip:jdx/hk"
-  jactionlint          = "packslip:jdx/jactionlint"
-  jouet                = "packslip:jdx/jouet"
-  pitchfork            = "packslip:jdx/pitchfork"
-  # usage                = "packslip:jdx/usage" # Omarchy Core
+  fnox                 = "packslip:github.com/jdx/fnox"
+  hk                   = "packslip:github.com/jdx/hk"
+  jactionlint          = "packslip:github.com/jdx/jactionlint"
+  jouet                = "packslip:github.com/jdx/jouet"
+  pitchfork            = "packslip:github.com/jdx/pitchfork"
+  usage                = "packslip:github.com/jdx/usage"                     # Omarchy Core
   worktrunk            = "packslip:max-sixty/worktrunk"
   mq                   = "github:harehare/mq"
   mq-check             = "github:harehare/mq"
@@ -157,45 +101,39 @@ source = "github:mkobit/chezmoi-skills"
   mq-lsp               = "github:harehare/mq"
   mq-test              = "github:harehare/mq"
 
-# tombi: format.rules.table-keys-order = "ascending"
 [tools]
-  # codex                        = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
+  # codex = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
   7zip                                    = "latest"
-  actionlint                              = "latest"
   age                                     = "latest"
-  "aqua:Kampfkarren/selene/light"         = "latest"
   "aqua:charmbracelet/freeze"             = "latest"
   "aqua:lasantosr/intelli-shell"          = "latest"
-  "aqua:owenlamont/ryl"                   = "latest"
-  betterleaks                             = "latest"
+  "aqua:tombi-toml/tombi"                 = "latest"
   bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
   "cargo:mq-tui"                          = "latest"
   "cargo:sleepytoken"                     = "latest"
-  "cargo:typos-lsp"                       = "latest"
   cf                                      = "latest"
   codegraph                               = "latest"
   dasel                                   = "latest"
   edit                                    = "latest"
   editorconfig-checker                    = "latest"
-  fnox                                    = "latest"
   gh                                      = "latest"
   "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
   "github:alltuner/mise-completions-sync" = "latest"
+  "github:apple/pkl-lsp"                  = "latest"
   "github:daptify14/chezit"               = "latest"
   "github:ddddddO/gtree"                  = "latest"
   "github:github/gh-actions-lock"         = "latest"
   "github:ivankovic/omnidiff"             = "latest"
   # "github:mgit-at/cert-viewer"            = { version = "latest", attestations_since = "1.0.1" }
-  go                                      = { version = "latest", bin = ["go", "gofmt"] }
+  go                                      = "latest"
   grex                                    = "latest"
-  hk                                      = { version = "latest", workflow = "release.yml" }
+  hk                                      = "latest"
   hunk                                    = "latest"
   java                                    = "latest"
   jnv                                     = "latest"
   lua                                     = "latest"
   lua-language-server                     = "latest"
-  markdownlint-cli2                       = "latest"
   mq                                      = { version = "latest", matching = "mq", rename_exe = "mq" }
   mq-check                                = { version = "latest", matching = "mq-check", rename_exe = "mq-check" }
   mq-crawl                                = { version = "latest", matching = "mq-crawl", rename_exe = "mq-crawl" }
@@ -223,13 +161,16 @@ source = "github:mkobit/chezmoi-skills"
   ripgrep                                 = { version = "latest", bin = "rg" }
   rust                                    = "latest"
   shellcheck                              = "latest"
+  uv                                      = "latest"
+  worktrunk                               = "latest"
+  yazi                                    = "latest"
+  "aqua:Kampfkarren/selene/light"         = "latest"
+  arbitre                                 = "latest"
+  betterleaks                             = "latest"
+  fnox                                    = "latest"
+  markdownlint-cli2                       = "latest"
   shellharden                             = "latest"
   shfmt                                   = "latest"
   stylua                                  = "latest"
   tombi                                   = "latest"
   typos                                   = "latest"
-  uv                                      = "latest"
-  vite-plus                               = "latest"
-  worktrunk                               = "latest"
-  yazi                                    = "latest"
-  zizmor                                  = "latest"

@@ -5,9 +5,22 @@
     // "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema-strict.json",
     "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-config-schema.json",
 
-    // Path to configuration file to extend
-    // The extended file has all documenting of the settings.
-    "extends": "./../../../.markdownlint-cli2.jsonc",
+    "MD010": { "spaces_per_tab": 2 },
+    "MD033": {
+      "allowed_elements": [
+        "details",
+        "script",
+        "summary",
+        "VPTeamMembers",
+        "VPTeamPage",
+        "VPTeamPageTitle"
+      ]
+    },
+    "MD035": { "style": "---" },
+    "MD041": { "allow_preamble": true },
+    "MD043": false,
+    "MD046": { "style": "fenced" },
+    "MD060": { "aligned_delimiter": true, "style": "aligned" },
 
     // region MD013
     // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
@@ -82,7 +95,6 @@
     ".codegraph/",
     ".codex/",
     ".devtools-oxc/",
-    ".ryl_cache/",
     ".vite-hooks/",
     "**/.git",
     "**/*.code-search",
@@ -93,9 +105,6 @@
     "node_modules/",
     "output/"
   ],
-
-  // Additional paths to resolve module locations from
-  "modulePaths": ["/home/bogge/.local/share/chezmoi/node_modules"],
 
   // Use a specific formatter (only valid at root)
   "outputFormatters": [

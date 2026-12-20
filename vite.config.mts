@@ -9,8 +9,6 @@ export default defineConfig({
   check: {},
   // Project and template scaffolding defaults
   create: {},
-  // defaultPackage for the default target of bare app commands at a workspace root
-  defaultPackage: ".vitepress",
   devtools: {
     apply: "serve",
     builtinDevTools: true,
@@ -22,9 +20,6 @@ export default defineConfig({
   // Oxfmt configuration.
   fmt: {
     ignorePatterns: [
-      // YAML - formatting is handled by ryl.
-      "*.yaml",
-      "*.yml",
       // Markdown formatting is handled by markdownlint-cli2.
       "*.md",
       "*.markdown",
@@ -41,6 +36,7 @@ export default defineConfig({
         files: ["[jsonc]", "**/*.jsonc"],
         options: { trailingComma: "none" },
       },
+      { files: ["renovate.jsonc"], options: { useTabs: true } },
     ],
     printWidth: 70,
     proseWrap: "never",
@@ -129,26 +125,17 @@ export default defineConfig({
         },
       ],
       "no-named-export": "off",
-      "no-nodejs-modules": [
-        "error",
-        {
-          allow: [
-            "node:assert/strict",
-            "node:child_process",
-            "node:fs",
-            "node:fs/promises",
-            "node:os",
-            "node:path",
-            "node:test",
-          ],
-        },
-      ],
+      "no-nodejs-modules": ["error", { allow: [] }],
       "no-optional-chaining": "off",
       "no-sync": "allow",
       "no-top-level-await": "allow",
       "no-warning-comments": [
         "allow",
-        { decoration: ["// "], location: "start", terms: ["todo:"] },
+        {
+          decoration: ["//", "#", "<!--"],
+          location: "start",
+          terms: ["todo:", "TODO:", "fixme:"],
+        },
       ],
       "one-var": "allow",
       "prefer-default-export": "off",
@@ -175,24 +162,6 @@ export default defineConfig({
   plugins: [vueDevTools()],
   preview: {},
   resolve: { tsconfigPaths: true },
-  // Vite Task configuration.appendTo: "/__devtools/"
-  run: {
-    tasks: {
-      build: {
-        command: "vpr dotfiles#docs:build",
-        // dependsOn: ["check", "fix"],
-      },
-      check: { command: ["vp check"], dependsOn: ["build"] },
-      dev: { command: "vpr dotfiles#docs:dev", dependsOn: ["build"] },
-      fix: { command: "--cache", dependsOn: ["build"] },
-      "generate:icons": {
-        cache: { env: ["ICON_THEME"] },
-        command: "node scripts/generate-icons.js",
-      },
-      lint: "vp lint",
-    },
-  },
-  // server: {},
   // "vp staged" configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.

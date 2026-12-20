@@ -1,4 +1,4 @@
-# Docs: https://github.com/crate-ci/typos/blob/master/docs/reference.md
+# See file:///home/bogge/.local/share/chezmoi/.typos.md
 [files]
   extend-exclude = [
     ".agents",
@@ -13,25 +13,30 @@
     "project-words.txt"
   ]
 
-# Source code is mostly text in the form of identifiers.
-# Identifier: snake_case, Words: snake, case
-# Identifier: CamelCase, Words: Camel, Case
-# More examples of identifiers: typos --identifiers
-# More examples of words: typos --words
 [default]
   extend-ignore-identifiers-re = []
-  extend-ignore-words-re       = []
-  extend-ignore-re             = [
-    "(?Rm)^.*#\\s*typos:\\s*ignore-line$",
+
+  extend-ignore-words-re = []
+
+  extend-ignore-re = [
+    # # typos:ignore-line
+    "(?m)^.*(#|//)\\s*typos:ignore-line$",
+    # # typos:ignore-next-line
+    "(#|//)\\s*typos:ignore-next-line\n.*",
+    # # typos:off # typos:on
+    "(?s)(#|//)\\s*typos:off.*?\\n\\s*(#|//)\\s*typos:on",
+    # <!-- typos:off --> <!-- typos:on -->
     "(?s)<!--\\s*typos:off\\s*-->.*?<!--\\s*typos:on\\s*-->",
   ]
 
 [default.extend-identifiers]
+  # More examples of identifiers: typos --identifiers
   # Map identifier typos to their corrections.
-  # When the correction is blank, the identifier is never valid.
-  # When the correction is the key, the identifier is always valid.
+  # <identifier> = "<correction>"
+  StylLua = "StylLua"
+  arbitre = "arbitre"
 
 [default.extend-words]
+  # More examples of words: typos --words
   # Map word typos to their corrections.
-  # When the correction is blank, the word is never valid.
-  # When the correction is the key, the word is always valid.
+  # <typo> = "<correction>"
