@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-#:schema https://mise.jdx.dev/schema/mise-task.json
+
+set -e
 
 #MISE description="Automatically sync shell completions for tools managed by mise."
 #USAGE arg "<shell>" help="Bash or Powershell" default="bash" {

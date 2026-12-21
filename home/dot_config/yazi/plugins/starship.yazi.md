@@ -60,7 +60,9 @@ require("starship"):setup({
 
 ## Extra
 
-If you use a `starship` theme with a background colour, it might look a bit to cramped on just the one line `Yazi` gives the header by default. To fix this, you can add this to your `init.lua`:
+If you use a `starship` theme with a background colour,
+it might look a bit to cramped on just the one line `Yazi` gives the header by default.
+To fix this, you can add this to your `init.lua`:
 
 <details>
 <summary>Click to expand</summary>
@@ -105,9 +107,15 @@ end
 </details>
 
 > [!NOTE]
-> This works by overriding your `Tab.build` function so make sure this is the only place you're doing that in your config. For example, this would be incompatible with the [full-border plugin](https://github.com/yazi-rs/plugins/tree/main/full-border.yazi)
+> This works by overriding your `Tab.build` function so make sure this is the only place
+> you're doing that in your config.
+> For example, this would be incompatible with the
+> [full-border plugin](https://github.com/yazi-rs/plugins/tree/main/full-border.yazi)
 
 ## Thanks
 
-- [sxyazi](https://github.com/sxyazi) for creating and maintaining Yazi, and also for providing the initial code and the demo video for this plugin in [this comment](https://github.com/sxyazi/yazi/issues/767#issuecomment-1977082834)
-- The authors and maintainers of [starship](https://github.com/starship/starship), which has been my prompt of choice for many years
+- [sxyazi](https://github.com/sxyazi) for creating and maintaining Yazi,
+  and also for providing the initial code and the demo video for this plugin in
+  [this comment](https://github.com/sxyazi/yazi/issues/767#issuecomment-1977082834)
+- The authors and maintainers of [starship](https://github.com/starship/starship),
+  which has been my prompt of choice for many years

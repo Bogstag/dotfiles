@@ -26,7 +26,3 @@ require("full-border"):setup {
  set = "rounded",
 }
 ```
-
-## License
-
-This plugin is MIT-licensed. For more information check the [LICENSE](LICENSE) file.

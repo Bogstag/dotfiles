@@ -2,7 +2,8 @@
 
 Source: [fidian/ansi](https://github.com/fidian/ansi)
 
-This bash script will generate the proper ANSI escape sequences to move the cursor around the screen, make text bold, add colors and do much more.
+This bash script will generate the proper ANSI escape sequences to move the cursor around the screen,
+make text bold, add colors and do much more.
 
 ## Scripting
 
@@ -10,10 +11,13 @@ Leverage `ansi` as a Bash library, you gain access to the following functions.
 
 ### Display Manipulation
 
-- `ansi::insertChars` - Inserts blanks at the cursor, shifting the line right. Optional argument for the number of characters.
+- `ansi::insertChars` - Inserts blanks at the cursor, shifting the line right.
+  Optional argument for the number of characters.
 - `ansi::eraseDisplay` - Optional argument where `0` is below, `1` is above, `2` is all, and `3` is saved.
-- `ansi::eraseLine` - Erase within a line. Optional argument where `0` is right, `1` is left, and `2` is all.
-- `ansi::insertLines` - Inserts lines at the cursor. Optional argument for the number of lines.
+- `ansi::eraseLine` - Erase within a line.
+  Optional argument where `0` is right, `1` is left, and `2` is all.
+- `ansi::insertLines` - Inserts lines at the cursor.
+  Optional argument for the number of lines.
 - `ansi::deleteLines` - Optional argument for the number of lines.
 - `ansi::deleteChars` - Optional argument for the number of characters.
 - `ansi::scrollUp` - Optional argument for the number of lines.
@@ -28,19 +32,20 @@ Leverage `ansi` as a Bash library, you gain access to the following functions.
 - `ansi::hideCursor` - Makes the cursor invisible.
 - `ansi::showCursor` - Restores the normal cursor to the screen.
 - Moves the cursor
-    - `ansi::up` - Optional argument for the number of lines.
-    - `ansi::down` - Optional argument for the number of lines.
-    - `ansi::forward` - Optional argument for the number of characters.
-    - `ansi::backward` - Optional argument for the number of characters.
-    - `ansi::nextLine` - Optional argument for the number of lines.
-    - `ansi::previousLine` - Optional argument for the number of lines.
-    - `ansi::column` - Optional argument for which column.
-    - `ansi::position` - Optional argument for the rows and columns in the format `R,C`. Both the row and the column are also optional.
-    - `ansi::tabForward` - Optional argument for the number of tab stops.
-    - `ansi::tabBackward` - Optional argument for the number of tab stops.
-    - `ansi::columnRelative` - Optional argument for the number of columns.
-    - `ansi::line` - Optional argument for the line number.
-    - `ansi::lineRelative` - Optional argument for the number of lines.
+  - `ansi::up` - Optional argument for the number of lines.
+  - `ansi::down` - Optional argument for the number of lines.
+  - `ansi::forward` - Optional argument for the number of characters.
+  - `ansi::backward` - Optional argument for the number of characters.
+  - `ansi::nextLine` - Optional argument for the number of lines.
+  - `ansi::previousLine` - Optional argument for the number of lines.
+  - `ansi::column` - Optional argument for which column.
+  - `ansi::position` - Optional argument for the rows and columns in the format `R,C`.
+    Both the row and the column are also optional.
+  - `ansi::tabForward` - Optional argument for the number of tab stops.
+  - `ansi::tabBackward` - Optional argument for the number of tab stops.
+  - `ansi::columnRelative` - Optional argument for the number of columns.
+  - `ansi::line` - Optional argument for the line number.
+  - `ansi::lineRelative` - Optional argument for the number of lines.
 
 ### Text Attributes
 
@@ -57,9 +62,9 @@ All will automatically reset, unless `--no-reset`
 - `ansi::overline` is removed with `ansi::noOverline`
 - `ansi::font` Optional argument is 0-9, 0 = default font
 - `ansi::resetIdeogram` removes all below
-    - `ansi::ideogramRight`, `ansi::ideogramLeft`
-    - `ansi::ideogramRightDouble`, `ansi::ideogramLeftDouble`
-    - `ansi::ideogramStress`
+  - `ansi::ideogramRight`, `ansi::ideogramLeft`
+  - `ansi::ideogramRightDouble`, `ansi::ideogramLeftDouble`
+  - `ansi::ideogramStress`
 
 ### Foreground Text
 
@@ -104,9 +109,9 @@ Stop `--no-reset`.
 ### Reporting
 
 - `ansi::report`
-    - Writes a query to stderr (file descriptor 2)
-    - Listens for information from stdin (file descriptor 0)
-    - Returns the result through the environment variable `ANSI_REPORT`.
+  - Writes a query to stderr (file descriptor 2)
+  - Listens for information from stdin (file descriptor 0)
+  - Returns the result through the environment variable `ANSI_REPORT`.
 - `ansi::reportPosition` - ROW,COL
 - `ansi::reportWindowState` - "open" or "iconified"
 - `ansi::reportWindowPosition` - X,Y
@@ -120,15 +125,20 @@ Stop `--no-reset`.
 
 - `ansi::colorTable` - Display a color table.
 - `ansi::colorCodes` - Show all of the 256 color codes.
-- `ansi::icon` - Set the icon. Optional argument of the icon to set.
-- `ansi::title` - Set the title of the terminal. Optional argument of the title to set as a single argument, use "".
-- `ansi::bell` - Send the bell character to the terminal. The terminal may beep, ding, or produce no sound.
+- `ansi::icon` - Set the icon.
+  Optional argument of the icon to set.
+- `ansi::title` - Set the title of the terminal.
+  Optional argument of the title to set as a single argument, use "".
+- `ansi::bell` - Send the bell character to the terminal.
+  The terminal may beep, ding, or produce no sound.
 - `ansi::reset` - Reset all colors, clear the screen, show the cursor and move to 1,1.
 - `ansi::colorCodes` - Show a table of the available color codes.
-- `ansi::colorCodePatch` - Helper function to show a patch of color. Internal use only.
+- `ansi::colorCodePatch` - Helper function to show a patch of color.
+  Internal use only.
 - `ansi::colorTable` - Show a table of the different standard colors, text attributes, and similar things.
 - `ansi::colorTableLine` - Helper function to show a line of colors.
-- `ansi::isAnsiSupported` - Returns true (0) when ANSI is supported. Tries checking using tools, falls back to querying the terminal.
+- `ansi::isAnsiSupported` - Returns true (0) when ANSI is supported.
+  Tries checking using tools, falls back to querying the terminal.
 - `ansi::showHelp` - Shows the help for the `ansi` command.
 - `ansi` - The mother
 
@@ -147,8 +157,10 @@ Most of these options will automatically reset to normal text unless `--no-reset
 Only the long and short version of options.
 
 - `--insert-chars[=N]`, `--ich[=N]` - Insert blanks at cursor, shifting the line right.
-- `--erase-display[=N]`, `--ed[=N]` - Erase in display. 0=below, 1=above, 2=all, 3=saved.
-- `--erase-lines[=N]`, `--el[=N]` - Erase in line. 0=right, 1=left, 2=all.
+- `--erase-display[=N]`, `--ed[=N]` - Erase in display.
+  0=below, 1=above, 2=all, 3=saved.
+- `--erase-lines[=N]`, `--el[=N]` - Erase in line.
+  0=right, 1=left, 2=all.
 - `--insert-lines[=N]`,`--il[=N]`
 - `--delete-lines[=N]`, `--dl[=N]`
 - `--delete-chars[=N]`, `--dch[=N]`
@@ -169,8 +181,10 @@ Only the long and short version of options.
 - `--column-relative[=N]`, `--hpr[=N]`
 - `--line[=N]`, `--vpa[=N]`
 - `--line-relative[=N]`, `--vpr[=N]`
-- `--save-cursor` - Saves the cursor position. By default, this will restore the cursor after writing text to the terminal unless you use `--no-restore`.
-- `--restore-cursor` - This just restores the cursor position. Normally this executes at the end when you use `--save-cursor`.
+- `--save-cursor` - Saves the cursor position.
+  By default, this will restore the cursor after writing text to the terminal unless you use `--no-restore`.
+- `--restore-cursor` - This just restores the cursor position.
+  Normally this executes at the end when you use `--save-cursor`.
 - `--hide-cursor` - This also will show the cursor at the end unless you use `--no-restore`.
 - `--show-cursor`
 - `--bold` and `--faint` can be reset with `--normal`
@@ -182,8 +196,11 @@ Only the long and short version of options.
 - `--strike` is reset with `--no-strike`
 - `--frame` and `--encircle` are reset with `--no-border`
 - `--overline` is removed with `--no-overline`
-- `--ideogram-right`, `--ideogram-right-double`, `--ideogram-left`, `--ideogram-left-double`, and `--ideogram-stress` are all removed with `--reset-ideogram`
-- `--font=NUM` sets the font. `NUM` must be a single digit from 0 through 9. Font 0 is the default font.
+- `--ideogram-right`, `--ideogram-right-double`, `--ideogram-left`, `--ideogram-left-double`,
+  and `--ideogram-stress` are all removed with `--reset-ideogram`
+- `--font=NUM` sets the font.
+  `NUM` must be a single digit from 0 through 9.
+  Font 0 is the default font.
 - `--black` and `--black-intense`
 - `--red` and `--red-intense`
 - `--green` and `--green-intense`

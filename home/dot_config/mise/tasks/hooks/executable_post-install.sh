@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+
+set -e
+
 #MISE description="Sync shell compleations and remember to add to registry"
 
 # Check if new compleations

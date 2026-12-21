@@ -18,7 +18,6 @@
   UV_PYTHON                      = { value = "{{ tools.python.path }}", tools = true }
   VP_PM_MANAGER                  = "no"
   MISE_EXPERIMENTAL              = 1
-  MISE_VERIFY_INSTALLS           = 1
 
 [hooks]
   preinstall    = "mise run hooks:pre-install"
@@ -27,17 +26,17 @@
   postuninstall = "mise run hooks:post-uninstall"
 
 [plugins]
-  eza       = "https://github.com/jdx/vfox-eza.git"
-  shdoc     = "https://github.com/shunk031/mise-shdoc.git"
+  eza   = "https://github.com/jdx/vfox-eza.git"
+  shdoc = "https://github.com/shunk031/mise-shdoc.git"
 
 [settings]
+  cargo.binstall_native = true
   color_theme           = "dracula"
   experimental          = true
   lockfile              = false
   minimum_release_age   = "1d"
   self_update.auto      = false
   upgrade.auto_prune    = true
-  cargo.binstall_native = true
 
 [settings.github]
   credential_command  = "gh auth token"
@@ -77,21 +76,15 @@
     version = "1.3.2"
   }
 
+# tombi: format.rules.table-keys-order = "ascending"
 [tool_alias]
-  java                 = "core:java"
-  node                 = "core:node"
-  python               = "core:python"
-  rust                 = "core:rust"
-  #
-  editorconfig-checker = "github:editorconfig-checker/editorconfig-checker"
   dagu                 = "packslip:dagucloud/dagu"
+  editorconfig-checker = "github:editorconfig-checker/editorconfig-checker"
   fnox                 = "packslip:github.com/jdx/fnox"
   hk                   = "packslip:github.com/jdx/hk"
   jactionlint          = "packslip:github.com/jdx/jactionlint"
+  java                 = "core:java"
   jouet                = "packslip:github.com/jdx/jouet"
-  pitchfork            = "packslip:github.com/jdx/pitchfork"
-  usage                = "packslip:github.com/jdx/usage"                     # Omarchy Core
-  worktrunk            = "packslip:max-sixty/worktrunk"
   mq                   = "github:harehare/mq"
   mq-check             = "github:harehare/mq"
   mq-crawl             = "github:harehare/mq"
@@ -100,9 +93,14 @@
   mq-lint              = "github:harehare/mq"
   mq-lsp               = "github:harehare/mq"
   mq-test              = "github:harehare/mq"
+  node                 = "core:node"
+  pitchfork            = "packslip:github.com/jdx/pitchfork"
+  python               = "core:python"
+  rust                 = "core:rust"
+  usage                = "packslip:github.com/jdx/usage"                     # Omarchy Core
+  worktrunk            = "packslip:max-sixty/worktrunk"
 
 [tools]
-  # codex = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
   7zip                                    = "latest"
   age                                     = "latest"
   "aqua:charmbracelet/freeze"             = "latest"
@@ -125,7 +123,6 @@
   "github:ddddddO/gtree"                  = "latest"
   "github:github/gh-actions-lock"         = "latest"
   "github:ivankovic/omnidiff"             = "latest"
-  # "github:mgit-at/cert-viewer"            = { version = "latest", attestations_since = "1.0.1" }
   go                                      = "latest"
   grex                                    = "latest"
   hk                                      = "latest"
@@ -142,10 +139,7 @@
   mq-lint                                 = { version = "latest", matching = "mq-lint", rename_exe = "mq-lint" }
   mq-lsp                                  = { version = "latest", matching = "mq-lsp", rename_exe = "mq-lsp" }
   mq-test                                 = { version = "latest", matching = "mq-test", rename_exe = "mq-test" }
-  node                                    = {
-    version = "lts",
-    bin     = ["node", "npm", "npx"],
-  }
+  node                                    = "26"
   "npm:@343dev/optimizt"                  = "latest"
   "npm:@shikijs/cli"                      = "latest"
   "npm:bash-explainer"                    = "latest"
@@ -168,7 +162,6 @@
   arbitre                                 = "latest"
   betterleaks                             = "latest"
   fnox                                    = "latest"
-  markdownlint-cli2                       = "latest"
   shellharden                             = "latest"
   shfmt                                   = "latest"
   stylua                                  = "latest"

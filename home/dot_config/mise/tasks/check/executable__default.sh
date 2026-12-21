@@ -1,20 +1,20 @@
-#!/usr/bin/env -S usage bash
+#!/usr/bin/env bash
 
 set -e
 
-# M ISE description="Check"
-# M ISE alias="c"
-# M ISE sources=["Cargo.toml", "src/**/*.rs"]
-# M ISE outputs=["target/debug/mycli"]
-# M ISE env={RUST_BACKTRACE = "1"}
-# M ISE depends=["lint", "test"]
-# M ISE tools={rust="1.90"}
-# U SAGE flag "-c --clean" help="Clean the build directory before building"
-# U SAGE flag "-p --profile <profile>" help="Build with the specified profile" default="dev" {
-# U SAGE   choices "dev" "release"
-# U SAGE }
-# U SAGE flag "-u --user <user>" help="The user to build for"
-# U SAGE complete "user" run="mycli users"
-# U SAGE arg "<target>" help="The target to build"
+#MISE description="Check"
+#MISE alias="c"
+#MISE sources=["Cargo.toml", "src/**/*.rs"]
+#MISE outputs=["target/debug/mycli"]
+#MISE env={RUST_BACKTRACE = "1"}
+#MISE depends=[]
+#MISE tools={}
+#USAGE flag "-c --clean" help="Clean the build directory before building"
+#USAGE flag "-p --profile <profile>" help="Build with the specified profile" default="dev" {
+#USAGE   choices "dev" "release"
+#USAGE }
+#USAGE flag "-u --user <user>" help="The user to build for"
+#USAGE complete "user" run="mycli users"
+#USAGE arg "<target>" help="The target to build"
 
 echo "Under construction"

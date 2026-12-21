@@ -1,6 +1,7 @@
 # mise-completions-sync
 
-Automatically sync shell completions for tools managed by mise. aka misecompsync
+Automatically sync shell completions for tools managed by mise.
+aka misecompsync
 
 Source: <https://mise-completions.alltuner.com/>
 
@@ -8,9 +9,11 @@ Source: <https://mise-completions.alltuner.com/>
 
 The supported tool list is built into the binary, but you can extend it.
 
-The registry (`${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions-sync/registry.toml`) maps each tool to the command that prints its completion script.
+The registry (`${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions-sync/registry.toml`)
+maps each tool to the command that prints its completion script.
 
-It is laid on top of the built-in registry. Entries are merged with the built-in ones rather than replacing them.
+It is laid on top of the built-in registry.
+Entries are merged with the built-in ones rather than replacing them.
 
 ## Usage
 
@@ -33,12 +36,13 @@ misecompsync clean
 
 ### Additional Flags
 
-By default, completions are synced for every installed tool. You can narrow the set with the following scope flags that `mise ls` accepts — they're passed straight through:
+By default, completions are synced for every installed tool.
+You can narrow the set with the following scope flags that `mise ls` accepts — they're passed straight through:
 
 - Scope flags
-    - `--global` or `-g`, cant run with local
-    - `--local` or `-l`, cant run with global
-    - `--current` or `-c`
+  - `--global` or `-g`, cant run with local
+  - `--local` or `-l`, cant run with global
+  - `--current` or `-c`
 - ⚠️ Dont run `--global clean` will remove completions for tools _not_ in the global config.
 - `--new-only` Sync new tools.
 

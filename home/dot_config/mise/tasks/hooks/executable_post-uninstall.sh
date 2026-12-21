@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # file:///home/bogge/.config/mise/tasks/hooks/post-uninstall.sh"
+
+set -e
+
 #MISE description="mise global post-uninstall hook"
 
 echo "[hooks:post-uninstall] $ Post Uninstall: $MISE_UNINSTALLED_TOOLS"

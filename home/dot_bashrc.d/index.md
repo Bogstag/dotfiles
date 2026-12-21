@@ -24,13 +24,18 @@ It is good because it declutters the `.bashrc` file.
 
 ## Load order
 
-From this folder it loads things from top down. If you dont care about load order then just add files to this folder. If you care then it usually solved by adding a number as a prefix (`10-a.sh`, `20-b.sh`). This way you have full control of the load order.
+From this folder it loads things from top down.
+If you dont care about load order then just add files to this folder.
+If you care then it usually solved by adding a number as a prefix (`10-a.sh`, `20-b.sh`).
+This way you have full control of the load order.
 
-But you are not guaranteed that every application reads every file. Some only reads only the `*.conf` or `*.list`.
+But you are not guaranteed that every application reads every file.
+Some only reads only the `*.conf` or `*.list`.
 
 Perfect for scripts and configs or applications lika Ansible.
 
-But you need to be aware of problems with syntax and permissions. It can easily break the whole thing.
+But you need to be aware of problems with syntax and permissions.
+It can easily break the whole thing.
 
 Also they are not perfect so just changing a file in a .d directory dont mean it gets reloaded or something like that.
 

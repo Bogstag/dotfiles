@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # file:///home/bogge/.config/mise/tasks/hooks/pre-uninstall.sh"
+
+set -e
+
 #MISE description="mise global pre-uninstall hook"
 
 echo "[hooks:pre-uninstall] $ Pre Uninstall: $MISE_UNINSTALLED_TOOLS"

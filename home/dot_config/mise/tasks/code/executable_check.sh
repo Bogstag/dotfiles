@@ -1,6 +1,7 @@
-#!/usr/bin/env -S usage bash
-# shellcheck shell=bash
-# !/usr/bin/env bash
+#!/usr/bin/env bash
+
+set -e
+
 #MISE description="Check files with HK"
 #USAGE arg "[files]" var=#true help="Files to check"
 #USAGE flag "--fix" help="Run fix commands instead of check commands for this invocation"
