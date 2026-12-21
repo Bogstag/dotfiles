@@ -13,9 +13,9 @@ Commands:
 
 Options:
   -c, --config <key=value>
-          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`. Use a dotted path (`foo.bar.baz`)
-          to override nested values. The `value` portion is parsed as TOML. If it fails to parse as TOML, the raw string is used as a
-          literal.
+          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.
+          Use a dotted path (`foo.bar.baz`) to override nested values.
+          The `value` portion is parsed as TOML. If it fails to parse as TOML, the raw string is used as a literal.
 
           Examples: - `-c model="o3"` - `-c 'sandbox_permissions=["disk-full-read-access"]'` - `-c
           shell_environment_policy.inherit=all`
@@ -24,8 +24,8 @@ Options:
           Error out when config.toml contains fields that are not recognized by this version of Codex
 
       --linux-sandbox-pid-namespace <MODE>
-          Linux PID namespace: isolate (default) or inherit. Inherit allows signals to other same-UID processes; enable only when
-          provisioning a dedicated environment
+          Linux PID namespace: isolate (default) or inherit.
+          Inherit allows signals to other same-UID processes; enable only when provisioning a dedicated environment
 
           [default: isolate]
 
@@ -36,8 +36,9 @@ Options:
           Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener
 
       --proxy-private-ips-via-upstream
-          Allow permitted private IP destinations to use the configured upstream proxy. If no valid upstream proxy applies to the
-          request protocol, connect directly. Loopback stays local. This flag does not require upstream routing
+          Allow permitted private IP destinations to use the configured upstream proxy.
+          If no valid upstream proxy applies to the request protocol, connect directly. Loopback stays local.
+          This flag does not require upstream routing
 
           [env: CODEX_EXEC_SERVER_PROXY_PRIVATE_IPS_VIA_UPSTREAM=]
 

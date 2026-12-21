@@ -25,7 +25,7 @@ Commands:
   doctor            Diagnose local Codex installation, config, auth, and runtime health
   sandbox           Run commands within a Codex-provided sandbox
   debug             Debugging tools
-  apply             Apply the latest diff produced by Codex agent as a `git apply` to your local working tree [aliases: a]
+  apply             Apply the latest diff produced by Codex agent as a `git apply` to your local working tree.
   resume            Resume a previous interactive session (picker by default; use --last to continue the most recent)
   queue             Queue a message for an existing session
   archive           Archive a saved session by id or session name
@@ -45,9 +45,9 @@ Arguments:
 
 Options:
   -c, --config <key=value>
-          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`. Use a dotted path (`foo.bar.baz`)
-          to override nested values. The `value` portion is parsed as TOML. If it fails to parse as TOML, the raw string is used as a
-          literal.
+          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.
+          Use a dotted path (`foo.bar.baz`) to override nested values. The `value` portion is parsed as TOML.
+          If it fails to parse as TOML, the raw string is used as a literal.
 
           Examples: - `-c model="o3"` - `-c 'sandbox_permissions=["disk-full-read-access"]'` - `-c
           shell_environment_policy.inherit=all`
@@ -79,8 +79,8 @@ Options:
           Use open-source provider
 
       --local-provider <OSS_PROVIDER>
-          Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show
-          selection
+          Specify which local provider to use (lmstudio or ollama).
+          If not specified with --oss, will use config default or show selection
 
   -p, --profile <CONFIG_PROFILE_V2>
           Layer $CODEX_HOME/<name>.config.toml on top of the base user config
@@ -94,12 +94,12 @@ Options:
           Route approval requests through automatic review using the workspace-write sandbox
 
       --dangerously-bypass-approvals-and-sandbox
-          Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in
-          environments that are externally sandboxed
+          Skip all confirmation prompts and execute commands without sandboxing.
+          EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed
 
       --dangerously-bypass-hook-trust
-          Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that
-          already vets hook sources
+          Run enabled hooks without requiring persisted hook trust for this invocation.
+          DANGEROUS. Intended only for automation that already vets hook sources
 
   -C, --cd <DIR>
           Tell the agent to use the specified directory as its working root
@@ -118,8 +118,8 @@ Options:
           - never:      Never ask for user approval Execution failures are immediately returned to the model
 
       --search
-          Enable live web search. When enabled, the native Responses `web_search` tool is available to the model (no per‑call
-          approval)
+          Enable live web search. When enabled, the native Responses `web_search` tool is available
+          to the model (no per‑call approval)
 
       --no-alt-screen
           Disable alternate screen mode

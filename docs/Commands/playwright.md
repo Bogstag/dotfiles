@@ -13,7 +13,8 @@ Commands:
   open [options] [url]                   open page in browser specified via -b, --browser
   codegen [options] [url]                open page and generate code for user actions
   install [options] [browser...]         ensure browsers necessary for this version of Playwright are installed
-  uninstall [options]                    Removes browsers used by this installation of Playwright from the system (chromium, firefox, webkit, ffmpeg). This does not include branded channels.
+  uninstall [options]                    Removes browsers used by this installation of Playwright from the system
+                                          (chromium, firefox, webkit, ffmpeg). This does not include branded channels.
   install-deps [options] [browser...]    install dependencies necessary to run browsers (will ask for sudo permissions)
   cr [options] [url]                     open page in Chromium
   ff [options] [url]                     open page in Firefox

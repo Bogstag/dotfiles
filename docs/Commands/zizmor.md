@@ -11,7 +11,9 @@ Input Options:
   <INPUT>...
           The inputs to audit.
 
-          These can be individual workflow filenames, action definitions (typically `action.yml`), entire directories, or a `user/repo` slug for a GitHub repository. In the latter case, a `@ref` can be appended to audit the repository at a particular git reference state.
+          These can be individual workflow filenames, action definitions (typically `action.yml`),
+          entire directories, or a `user/repo` slug for a GitHub repository.
+          In the latter case, a `@ref` can be appended to audit the repository at a particular git reference state.
 
           Use `-` to read a single input from stdin.
 
@@ -151,7 +153,8 @@ Network Options:
       --no-online-audits
           Perform only offline audits.
 
-          This is a weaker version of `--offline`: instead of completely forbidding all online operations, it only disables audits that require connectivity.
+          This is a weaker version of `--offline`: instead of completely forbidding all online operations,
+          it only disables audits that require connectivity.
 
           [env: ZIZMOR_NO_ONLINE_AUDITS=]
 
@@ -165,7 +168,8 @@ Options:
           This flag cannot be used with any other flags.
 
   -c, --config <FILE>
-          The configuration file to load. This loads a single configuration file across all input groups, which may not be what you intend
+          The configuration file to load. This loads a single configuration file across all input groups,
+          which may not be what you intend
 
           [env: ZIZMOR_CONFIG=]
 

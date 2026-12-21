@@ -1,8 +1,12 @@
 # Bash Style Guide
 
-Father to this guide is [Dave Eddy](https://daveeddy.com) as part of the YSAP (You Suck at Programming) series [ysap.sh](https://ysap.sh) and is doing great work on documenting how i approach bash scripting when it comes to style, design, and best practices.
+Father to this guide is [Dave Eddy](https://daveeddy.com) as part of the YSAP (You Suck at Programming)
+series [ysap.sh](https://ysap.sh)
+and is doing great work on documenting how i approach bash scripting when it comes to style, design, and best practices.
 
-This guide outlines how to write bash scripts with a style that makes them safe and predictable, for me. Dont blame Dave for my opinions. Also this will be a summary and not a saga like Dave wrote.
+This guide outlines how to write bash scripts with a style that makes them safe and predictable, for me.
+Dont blame Dave for my opinions.
+Also this will be a summary and not a saga like Dave wrote.
 
 This guide attempts to explicitly state my style choices instead or vibe and not safety.
 
@@ -30,11 +34,13 @@ name='dave'
 echo "hello $name"
 ```
 
-The exception to this rule is outlined in the `Block Statements` section below. Namely, semicolons should be used for control statements like `if` or `while`.
+The exception to this rule is outlined in the `Block Statements` section below.
+Namely, semicolons should be used for control statements like `if` or `while`.
 
 ### Functions
 
-Don't use the `function` keyword. All variables created in a function should be made local.
+Don't use the `function` keyword.
+All variables created in a function should be made local.
 
 ```bash
 # wrong
@@ -76,11 +82,15 @@ No more than 2 consecutive newline characters (i.e., no more than 1 blank line i
 
 ### Comments
 
-No explicit style guide for comments. Don't change someone's comments for aesthetic reasons unless you are rewriting or updating them.
+No explicit style guide for comments.
+Don't change someone's comments for aesthetic reasons unless you are rewriting or updating them.
 
 ### Pipelines
 
-Pipelines should remain on one line when they fit within 80 columns. When wrapping a long pipeline, each command must be on its own line, each continuation line must be indented 4 spaces and begin with `|` (or `|&`), and the preceding line must end with a backslash.
+Pipelines should remain on one line when they fit within 80 columns.
+When wrapping a long pipeline, each command must be on its own line,
+each continuation line must be indented 4 spaces and begin with `|` (or `|&`),
+and the preceding line must end with a backslash.
 
 ```bash
 # this is ok
@@ -101,7 +111,8 @@ foo |
 
 ### Tools
 
-Also available in the references section, this tool can check for _basic_ style (in fact, it is used to check this document itself).
+Also available in the references section, this tool can check for _basic_ style (in fact,
+it is used to check this document itself).
 
 - [YSAP Style Checker](https://github.com/bahamas10/style-check)
 
@@ -109,7 +120,9 @@ Also available in the references section, this tool can check for _basic_ style 
 
 ### Bashisms
 
-This style guide is for bash. This means that, when given the choice, always prefer bash builtins or keywords instead of external commands or `sh(1)` syntax.
+This style guide is for bash.
+This means that, when given the choice,
+always prefer bash builtins or keywords instead of external commands or `sh(1)` syntax.
 
 ### `test(1)`
 
@@ -126,7 +139,8 @@ test -d /etc
 [[ -d /etc ]]
 ```
 
-- [YSAP066](https://ysap.sh/v/66) See [BashFAQ031](http://mywiki.wooledge.org/BashFAQ/031) for more information about these.
+- [YSAP066](https://ysap.sh/v/66) See [BashFAQ031](http://mywiki.wooledge.org/BashFAQ/031)
+  for more information about these.
 
 ### Sequences
 
@@ -215,12 +229,16 @@ nonumbers=${name//[0-9]/}
 Do not [parse ls(1)](http://mywiki.wooledge.org/ParsingLs); instead, use bash builtin functions to loop through files
 
 ```bash
+# Added comments, i get so many errors.
 # very wrong, potentially unsafe
-for f in $(ls); do
-    ...
-done
+# for f in $(ls); do
+#    ...
+# done
+```
 
+```bash
 # right
+shopt -s nullglob
 for f in *; do
     ...
 done
@@ -230,7 +248,8 @@ done
 
 ### Determining path of the executable (`__dirname`)
 
-Simply stated, you can't know this for sure. If you are trying to find out the full path of the executing program, you should rethink your software design.
+Simply stated, you can't know this for sure.
+If you are trying to find out the full path of the executing program, you should rethink your software design.
 
 See [BashFAQ028](http://mywiki.wooledge.org/BashFAQ/028) for more information
 
@@ -262,7 +281,8 @@ Of course, in this example, it may be better expressed as:
 npm install -g "${modules[@]}"
 ```
 
-... only if the command supports multiple arguments and you are not interested in catching individual failures.
+...
+only if the command supports multiple arguments and you are not interested in catching individual failures.
 
 - [YSAP020](https://ysap.sh/v/20)
 - [Arrays explained in 7 minutes](https://www.youtube.com/watch?v=asHJ-xfuyno)
@@ -287,15 +307,19 @@ echo "$hostname is in $domain.$tld"
 
 ### GNU userland tools
 
-The whole world doesn't run on GNU or on Linux; avoid GNU-specific options when forking external commands like `awk`, `sed`, `grep`, etc., to be as portable as possible.
+The whole world doesn't run on GNU or on Linux;
+avoid GNU-specific options when forking external commands like `awk`, `sed`, `grep`, etc.,
+to be as portable as possible.
 
-When writing bash and using all the powerful tools and builtins bash gives you, you'll find it rare that you need to fork external commands to do simple string manipulation.
+When writing bash and using all the powerful tools and builtins bash gives you,
+you'll find it rare that you need to fork external commands to do simple string manipulation.
 
 - [YSAP029](https://ysap.sh/v/29/)
 
 ### Useless Use of Cat Award
 
-Don't use `cat(1)` when you don't need it. If programs support reading from stdin, pass the data in using bash redirection.
+Don't use `cat(1)` when you don't need it.
+If programs support reading from stdin, pass the data in using bash redirection.
 
 ```bash
 # wrong
@@ -308,7 +332,9 @@ grep foo < file
 grep foo file
 ```
 
-Prefer using a command line tool's builtin method of reading a file instead of passing in stdin. This is where we make the inference that, if a program says it can read a file passed by name, it's probably more performant to do that.
+Prefer using a command line tool's builtin method of reading a file instead of passing in stdin.
+This is where we make the inference that, if a program says it can read a file passed by name,
+it's probably more performant to do that.
 
 - [You're Using `cat` Wrong](https://www.youtube.com/watch?v=vAK55aiRLeY)
 - [UUOC](http://www.smallo.ruhr.de/award.html)
@@ -319,7 +345,8 @@ Prefer using a command line tool's builtin method of reading a file instead of p
 
 ### Quoting
 
-Use double quotes for strings that require variable expansion or command substitution interpolation, and single quotes for all others.
+Use double quotes for strings that require variable expansion or command substitution interpolation,
+and single quotes for all others.
 
 ```bash
 # right
@@ -333,7 +360,8 @@ foo="hello world"
 bar='You are $USER'
 ```
 
-All variables that will undergo word-splitting _must_ be quoted (1). If no splitting will happen, the variable may remain unquoted.
+All variables that will undergo word-splitting _must_ be quoted (1).
+If no splitting will happen, the variable may remain unquoted.
 
 ```bash
 foo='hello world'
@@ -347,7 +375,8 @@ fi
 bar=$foo  # no quotes needed - variable assignment doesn't word-split
 ```
 
-1. The only exception to this rule is if the code or bash controls the variable for the duration of its lifetime. For example, code like this:
+1. The only exception to this rule is if the code or bash controls the variable for the duration of its lifetime.
+   For example, code like this:
 
 ```bash
 printf_date_supported=false
@@ -360,9 +389,12 @@ if $printf_date_supported; then
 fi
 ```
 
-Even though `$printf_date_supported` undergoes word-splitting in the `if` statement in that example, quotes are not used because the contents of that variable are controlled explicitly by the programmer and not taken from a user or command.
+Even though `$printf_date_supported` undergoes word-splitting in the `if` statement in that example,
+quotes are not used because the contents of that variable are controlled explicitly by the programmer
+and not taken from a user or command.
 
-Also, variables like `$$`, `$?`, `$#`, etc. don't required quotes because they will never contain spaces, tabs, or newlines.
+Also, variables like `$$`, `$?`, `$#`, etc.
+don't required quotes because they will never contain spaces, tabs, or newlines.
 
 When in doubt, [quote all expansions](http://mywiki.wooledge.org/Quotes).
 
@@ -370,18 +402,23 @@ When in doubt, [quote all expansions](http://mywiki.wooledge.org/Quotes).
 
 ### Variable Declaration
 
-Avoid uppercase variable names unless they are constants or are exported to the environment using `export`. Don't use `let` or `readonly` to create variables. `declare` should _only_ be used for associative arrays. `local` should _always_ be used in functions.
+Avoid uppercase variable names unless they are constants or are exported to the environment using `export`.
+Don't use `let` or `readonly` to create variables.
+`declare` should _only_ be used for associative arrays.
+`local` should _always_ be used in functions.
 
 ```bash
 # wrong
 declare -i foo=5
 let foo++
-readonly bar='something'
+readonly baz='something'
 FOOBAR=baz
+```
 
+```bash
 # right
 i=5
-((i++))
+((++i))
 bar='something'
 export FOOBAR=baz
 ```
@@ -400,7 +437,8 @@ Unless you're intentionally targeting a specific environment (e.g., `/bin/bash` 
 
 ### Error Checking
 
-`cd`, for example, doesn't always work. Make sure to check for any possible errors for `cd` (or commands like it) and exit or break if they are present.
+`cd`, for example, doesn't always work.
+Make sure to check for any possible errors for `cd` (or commands like it) and exit or break if they are present.
 
 ```bash
 # wrong
@@ -414,9 +452,12 @@ rm file
 
 ### Using `set -e`
 
-Don't set `errexit`. Like in C, sometimes you want an error, or you expect something to fail, and that doesn't necessarily mean you want the program to exit.
+Don't set `errexit`.
+Like in C, sometimes you want an error, or you expect something to fail,
+and that doesn't necessarily mean you want the program to exit.
 
-This is a controversial opinion that I have on the surface, but the link below will show situations where `set -e` can do more harm than good because of its implications.
+This is a controversial opinion that I have on the surface,
+but the link below will show situations where `set -e` can do more harm than good because of its implications.
 
 - [The Problem with Bash "strict - mode"](https://www.youtube.com/watch?v=4Jo3Ml53kvc)
 - [BashFAQ105](http://mywiki.wooledge.org/BashFAQ/105)
@@ -425,7 +466,8 @@ This is a controversial opinion that I have on the surface, but the link below w
 
 Never.
 
-It opens your code to code injection and makes static analysis impossible. Almost every use case can be solved more safely with arrays, indirect expansion, or proper quoting.
+It opens your code to code injection and makes static analysis impossible.
+Almost every use case can be solved more safely with arrays, indirect expansion, or proper quoting.
 
 ---
 
@@ -433,7 +475,8 @@ It opens your code to code injection and makes static analysis impossible. Almos
 
 ### Using {} instead of quotes
 
-Using `${f}` is potentially different than `"$f"` because of how word-splitting is performed. For example.
+Using `${f}` is potentially different than `"$f"` because of how word-splitting is performed.
+For example.
 
 ```bash
 for f in '1 space' '2  spaces' '3   spaces'; do
@@ -449,7 +492,9 @@ yields:
 3 spaces
 ```
 
-Notice that it loses the amount of spaces. This is due to the fact that the variable is expanded and undergoes word-splitting because it is unquoted. This loop results in the 3 following commands being executed:
+Notice that it loses the amount of spaces.
+This is due to the fact that the variable is expanded and undergoes word-splitting because it is unquoted.
+This loop results in the 3 following commands being executed:
 
 ```bash
 echo 1 space
@@ -457,7 +502,8 @@ echo 2  spaces
 echo 3   spaces
 ```
 
-The extra spaces are effectively ignored here, and only 2 arguments are passed to the `echo` command in all 3 invocations.
+The extra spaces are effectively ignored here,
+and only 2 arguments are passed to the `echo` command in all 3 invocations.
 
 If the variable was quoted instead:
 
@@ -475,9 +521,12 @@ yields:
 3   spaces
 ```
 
-The variable `$f` is expanded but doesn't get split at all by bash, so it is passed as a single string (with spaces) to the `echo` command in all 3 invocations.
+The variable `$f` is expanded but doesn't get split at all by bash, so it is passed as a single string (with spaces)
+to the `echo` command in all 3 invocations.
 
-Note that, for the most part, `$f` is the same as `${f}` and `"$f"` is the same as `"${f}"`. The curly braces should only be used to ensure the variable name is expanded properly. For example:
+Note that, for the most part, `$f` is the same as `${f}` and `"$f"` is the same as `"${f}"`.
+The curly braces should only be used to ensure the variable name is expanded properly.
+For example:
 
 ```bash
 $ echo "$HOME is $USERs home directory"
@@ -490,7 +539,8 @@ The braces in this example were the difference of `$USER` vs `$USERs` being expa
 
 ### Abusing for-loops when while would work better
 
-`for` loops are great for iteration over arguments or arrays. Newline separated data is best left to a `while read -r ...` loop.
+`for` loops are great for iteration over arguments or arrays.
+Newline separated data is best left to a `while read -r ...` loop.
 
 ```bash
 users=$(awk -F: '{print $1}' /etc/passwd)
@@ -499,13 +549,16 @@ for user in $users; do
 done
 ```
 
-This example reads the entire `/etc/passwd` file to extract the usernames into a variable separated by newlines. The `for` loop is then used to iterate over each entry.
+This example reads the entire `/etc/passwd` file to extract the usernames into a variable separated by newlines.
+The `for` loop is then used to iterate over each entry.
 
 This approach has a lot of issues if used on other files with data that may contain spaces or tabs.
 
 1. This reads _all_ usernames into memory, instead of processing them in a streaming fashion.
 2. If the first field of that file contained spaces or tabs, the for loop would break on that as well as newlines.
-3. This only works _because_ `$users` is unquoted in the `for` loop; if variable expansion only works for your purposes while unquoted, this is a good sign that something isn't implemented correctly.
+3. This only works _because_ `$users` is unquoted in the `for` loop;
+   if variable expansion only works for your purposes while unquoted,
+   this is a good sign that something isn't implemented correctly.
 
 To rewrite this:
 
@@ -515,7 +568,9 @@ while IFS=: read -r user _; do
 done < /etc/passwd
 ```
 
-This will read the file in a streaming fashion, not pulling it all into memory, and will break on colons, extracting the first field and discarding (storing as the variable `_`) the rest - using nothing but bash builtin commands.
+This will read the file in a streaming fashion, not pulling it all into memory, and will break on colons,
+extracting the first field and discarding (storing as the variable `_`)
+the rest - using nothing but bash builtin commands.
 
 - [YSAP038](https://ysap.sh/v/38/)
 

@@ -9,14 +9,16 @@ Usage: mq-test [OPTIONS] [FILES]...
 
 Arguments:
   [FILES]...
-          Path(s) to mq test files or directories (searched for **/*.mq). Defaults to **/*.mq in the current directory when omitted
+          Path(s) to mq test files or directories (searched for **/*.mq).
+          Defaults to **/*.mq in the current directory when omitted
 
 Options:
   -L, --directory <MODULE_DIRECTORIES>
           Search modules from the directory. Repeatable
 
       --coverage
-          Collect and report line coverage of the `include`d/imported modules exercised while running the tests. Coverage of the test files' own lines is not tracked
+          Collect and report line coverage of the `include`d/imported modules exercised while running the tests.
+          Coverage of the test files' own lines is not tracked
 
       --coverage-format <COVERAGE_FORMAT>
           Report format used when `--coverage` is enabled
@@ -41,13 +43,15 @@ Options:
           Only run tests whose name contains this substring (case-insensitive)
 
       --tag <TAGS>
-          Only run tests tagged (via `# @tags(...)`) with this tag. Repeatable; a test runs if it has at least one of the given tags
+          Only run tests tagged (via `# @tags(...)`) with this tag.
+          Repeatable; a test runs if it has at least one of the given tags
 
   -P, --parallel-threshold <PARALLEL_THRESHOLD>
           Number of test files to process before switching to parallel processing. Omit to always run files sequentially
 
       --update-snapshots
-          Write the current output of every `assert_snapshot(name, actual)` call as its new golden snapshot, instead of comparing against the existing one
+          Write the current output of every `assert_snapshot(name, actual)` call as its new golden snapshot,
+          instead of comparing against the existing one
 
       --list
           Discover and report tests (honoring --filter/--tag) without running them
@@ -62,7 +66,9 @@ Options:
           [default: text]
 
       --doc
-          Run the `# => expected` examples in the given `.md` (```mq blocks) and `.mq` (fenced blocks in comments) files instead of test functions. Local modules resolve only with -L
+          Run the `# => expected` examples in the given `.md`
+          (```mq blocks) and `.mq` (fenced blocks in comments) files instead of test functions.
+          Local modules resolve only with -L
 
   -h, --help
           Print help (see a summary with '-h')

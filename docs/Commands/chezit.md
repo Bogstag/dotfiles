@@ -3,7 +3,8 @@
 ## Help
 
 ```sh
-chezit is an interactive TUI for managing dotfiles with chezmoi. Browse changes, stage files, commit, and run chezmoi commands — all from a single interface.
+chezit is an interactive TUI for managing dotfiles with chezmoi.
+Browse changes, stage files, commit, and run chezmoi commands — all from a single interface.
 
 Usage:
   chezit [flags]

@@ -10,7 +10,8 @@ Usage: misecompsync [OPTIONS] [TOOL]... [COMMAND]
 Commands:
   list        List all tools in the registry
   dir         Show completions output directory
-  clean       Remove completions for tools no longer installed or switched off in your registry. Use caution with --global/--local/--current — may remove for tools not in scope
+  clean       Remove completions for tools no longer installed or switched off in your registry.
+              Use caution with --global/--local/--current — may remove for tools not in scope
   completion  Print shell completions for misecompsync itself to stdout
   help        Print this message or the help of the given subcommand(s)
 

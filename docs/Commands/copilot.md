@@ -225,7 +225,8 @@ Options:
           Execute a prompt in non-interactive mode (exits after
           completion)
       --reasoning-effort <level>
-          Set the reasoning effort level; supported levels depend on the model [possible values: none, minimal, low, medium, high, xhigh, max]
+          Set the reasoning effort level; supported levels depend on the model
+          [possible values: none, minimal, low, medium, high, xhigh, max]
   -r, --resume [<value>]
           Resume from a previous session (optionally specify existing
           session ID, task ID, ID prefix, or name; name matching is
@@ -313,10 +314,12 @@ Examples:
   $ copilot -p "Fix the bug in main.js" --allow-all-tools
 
   # Ask a decision model a yes/no question (POSIX shell; API opt-in required)
-  $ COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API copilot -p "Is this a bug report?" --decision boolean --output-format json
+  $ COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API copilot -p "Is this a bug report?"
+  --decision boolean --output-format json
 
   # Classify input from stdin using a decision model (POSIX shell; API opt-in required)
-  $ COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API copilot -p "Classify this issue" --decision choice --choice bug --choice feature < issue.txt
+  $ COPILOT_CLI_ENABLED_FEATURE_FLAGS=DECISIONS_API copilot -p "Classify this issue"
+  --decision choice --choice bug --choice feature < issue.txt
 
   # Trust this checkout's configuration for one prompt-mode session only
   $ copilot --trust-folder -p "Summarize this project"

@@ -8,7 +8,8 @@ Format mq files based on specified formatting options.
 Usage: mq-fmt [OPTIONS] [FILES]...
 
 Arguments:
-  [FILES]...  Path to the mq file(s) to format. Pass `-` to read from stdin and write the formatted result to stdout instead of modifying files on disk
+  [FILES]...  Path to the mq file(s) to format.
+              Pass `-` to read from stdin and write the formatted result to stdout instead of modifying files on disk
 
 Options:
   -i, --indent-width <INDENT_WIDTH>  Number of spaces for indentation [default: 2]

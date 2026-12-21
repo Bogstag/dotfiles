@@ -33,8 +33,8 @@ Commands:
   help       Display documentation for a command
 
 Cache options:
-  -n, --no-cache               Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the
-                               operation [env: UV_NO_CACHE=]
+  -n, --no-cache               Avoid reading from or writing to the cache, instead using a temporary directory
+                                for the duration of the operation [env: UV_NO_CACHE=]
       --cache-dir <CACHE_DIR>  Path to the cache directory [env: UV_CACHE_DIR=]
 
 Python options:
@@ -46,8 +46,7 @@ Global options:
   -q, --quiet...                                   Use quiet output
   -v, --verbose...                                 Use verbose output
       --color <COLOR_CHOICE>                       Control the use of color in output [possible values: auto, always, never]
-      --system-certs                               Whether to load TLS certificates from the platform's native certificate store [env:
-                                                   UV_SYSTEM_CERTS=]
+      --system-certs                               Whether to load TLS certificates from cert store [env:UV_SYSTEM_CERTS=]
       --offline                                    Disable network access [env: UV_OFFLINE=]
       --allow-insecure-host <ALLOW_INSECURE_HOST>  Allow insecure connections to a host [env: UV_INSECURE_HOST=]
       --no-progress                                Hide all progress outputs [env: UV_NO_PROGRESS=]

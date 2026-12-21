@@ -36,7 +36,8 @@ OPTIONS:
   -dry-run
       show which files would be checked
   -exclude string
-      a regex which files should be excluded from checking - needs to be a valid regular expression. Combine patterns with | (pipe): -exclude "vendor|testdata"
+      a regex which files should be excluded from checking - needs to be a valid regular expression.
+      Combine patterns with | (pipe): -exclude "vendor|testdata"
   -f value
       specify the output format: default, codeclimate, gcc, github-actions (default default)
   -fix

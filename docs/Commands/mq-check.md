@@ -31,7 +31,9 @@ Options:
           Type of the input document `.`, e.g. `h1 | h2`, `code` or `markdown - code` (default: unknown)
 
       --format <FORMAT>
-          Diagnostic output format: `text` (human-readable), `json` (a single JSON array of diagnostics), `markdown` (a Markdown table, for PR descriptions or comments), or `sarif` (SARIF 2.1.0 JSON, for GitHub code scanning and other SARIF consumers)
+          Diagnostic output format: `text` (human-readable), `json` (a single JSON array of diagnostics),
+          `markdown` (a Markdown table, for PR descriptions or comments), or
+          `sarif` (SARIF 2.1.0 JSON, for GitHub code scanning and other SARIF consumers)
 
           Possible values:
           - text:     Human-readable colored report (default)

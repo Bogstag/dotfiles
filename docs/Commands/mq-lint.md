@@ -24,10 +24,14 @@ Options:
           Print all available rule IDs and their default severity, then exit
 
       --fix
-          Rewrite files in place, applying every diagnostic with a machine-applicable fix (reads stdin if no files are given, writing the fixed code to stdout)
+          Rewrite files in place, applying every diagnostic with a machine-applicable fix
+          (reads stdin if no files are given, writing the fixed code to stdout)
 
       --format <FORMAT>
-          Diagnostic output format: `text` (human-readable), `json` (a single JSON array of diagnostics), `markdown` (a Markdown table, for PR descriptions or comments), `sarif` (SARIF 2.1.0 JSON, for GitHub code scanning and other SARIF consumers), or `github` (GitHub Actions `::error`/`::warning`/`::notice` workflow-command annotations)
+          Diagnostic output format: `text` (human-readable), `json` (a single JSON array of diagnostics),
+          `markdown` (a Markdown table, for PR descriptions or comments),
+          `sarif` (SARIF 2.1.0 JSON, for GitHub code scanning and other SARIF consumers), or
+          `github` (GitHub Actions `::error`/`::warning`/`::notice` workflow-command annotations)
 
           Possible values:
           - text:     Credo-style human-readable report (default)
