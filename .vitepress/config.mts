@@ -7,7 +7,7 @@ import head from "./head.mts";
 
 export default defineConfig({
   appearance: "dark",
-  base: "/dotfiles/",
+  base: "/",
   cleanUrls: true,
   description: "Small, practical notes about this repository.",
   head,
