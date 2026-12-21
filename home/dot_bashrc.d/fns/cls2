@@ -1,5 +1,0 @@
-# shellcheck shell=bash
-# TODO: USAGE
-cls2() {
-	clear
-}

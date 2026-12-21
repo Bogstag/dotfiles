@@ -1,6 +1,0 @@
-#:schema https://yazi-rs.github.io/schemas/theme.json
-# default file:///home/bogge/.config/yazi/theme-dark.toml
-# used file:///home/bogge/.config/yazi/theme.toml
-
-[flavor]
-  dark = "orlok"

@@ -1,9 +1,0 @@
-# TODO: USAGE
-nothing() {
-	A="1"
-	if [[ ${A} == "2" ]]; then
-		echo
-	else
-		echo
-	fi
-}

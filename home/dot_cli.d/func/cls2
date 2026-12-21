@@ -1,5 +1,0 @@
-# shellcheck shell=bash
-# This needs to be executable for shcellchecker in ../load_functions
-cls2() {
-	clear
-}

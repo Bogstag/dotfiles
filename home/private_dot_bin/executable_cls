@@ -1,3 +1,0 @@
-#!/usr/bin/env -S usage bash
-#USAGE about "Clears screen, im used to cls not clear"
-clear
