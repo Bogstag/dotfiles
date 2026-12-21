@@ -1,1 +1,0 @@
-import{U as e,W as t,nt as n,t as r}from"./chunks/framework.BBWajRYV.js";var i=JSON.parse(`{"title":"Bitwarden","description":"","frontmatter":{},"headers":[],"relativePath":"docs/bitwarden.md","filePath":"docs/bitwarden.md"}`),a=r({name:`docs/bitwarden.md`},[[`render`,function(r,i,a,o,s,c){return n(),e(`div`,null,[...i[0]||=[t("",4)]])}]]);export{i as __pageData,a as default};
