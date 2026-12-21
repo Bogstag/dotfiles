@@ -24,8 +24,8 @@ Input:
   -f, --file <FILE>
           Reads test cases on separate lines from a file.
 
-          Lines may be ended with either a newline `\n` or a carriage return with a line feed `\r\n`. The final line ending is
-          optional.
+          Lines may be ended with either a newline `\n` or a carriage return with a line feed `\r\n`.
+          The final line ending is optional.
 
           Use a hyphen `-` to read the filename from standard input.
 
@@ -35,25 +35,31 @@ Digit Options:
   -d, --digits
           Converts any Unicode decimal digit to \d.
 
-          Takes precedence over --words if both are set. Decimal digits are converted to \d, remaining word characters to \w.
+          Takes precedence over --words if both are set.
+          Decimal digits are converted to \d, remaining word characters to \w.
 
-          Takes precedence over --non-spaces if both are set. Decimal digits are converted to \d, remaining non-space characters to
+          Takes precedence over --non-spaces if both are set.
+          Decimal digits are converted to \d, remaining non-space characters to
           \S.
 
   -D, --non-digits
           Converts any character which is not a Unicode decimal digit to \D.
 
-          Takes precedence over --non-words if both are set. Non-digits which are also non-word characters are converted to \D.
+          Takes precedence over --non-words if both are set.
+          Non-digits which are also non-word characters are converted to \D.
 
-          Takes precedence over --non-spaces if both are set. Non-digits which are also non-space characters are converted to \D.
+          Takes precedence over --non-spaces if both are set.
+          Non-digits which are also non-space characters are converted to \D.
 
 Whitespace Options:
   -s, --spaces
           Converts any Unicode whitespace character to \s.
 
-          Takes precedence over --non-digits if both are set. Whitespace is converted to \s, remaining non-digits to \D.
+          Takes precedence over --non-digits if both are set.
+          Whitespace is converted to \s, remaining non-digits to \D.
 
-          Takes precedence over --non-words if both are set. Whitespace is converted to \s, remaining non-word characters to \W.
+          Takes precedence over --non-words if both are set.
+          Whitespace is converted to \s, remaining non-word characters to \W.
 
   -S, --non-spaces
           Converts any character which is not a Unicode whitespace character to \S
@@ -62,14 +68,17 @@ Word Options:
   -w, --words
           Converts any Unicode word character to \w.
 
-          Takes precedence over --non-digits if both are set. Word characters are converted to \w, remaining non-digits to \D.
+          Takes precedence over --non-digits if both are set.
+          Word characters are converted to \w, remaining non-digits to \D.
 
-          Takes precedence over --non-spaces if both are set. Word characters are converted to \w, remaining non-whitespace to \S.
+          Takes precedence over --non-spaces if both are set.
+          Word characters are converted to \w, remaining non-whitespace to \S.
 
   -W, --non-words
           Converts any character which is not a Unicode word character to \W.
 
-          Takes precedence over --non-spaces if both are set. Non-word characters which are also non-whitespace are converted to \W.
+          Takes precedence over --non-spaces if both are set.
+          Non-word characters which are also non-whitespace are converted to \W.
 
 Escaping Options:
   -e, --escape
@@ -85,21 +94,21 @@ Repetition Options:
       --min-repetitions <QUANTITY>
           Specifies the minimum quantity of substring repetitions to be converted if --repetitions is set
 
-          [default: 1]
+          \[default: 1]
 
       --min-substring-length <LENGTH>
           Specifies the minimum length a repeated substring must have in order to be converted if --repetitions is set
 
-          [default: 1]
+          \[default: 1]
 
 Anchor Options:
       --no-start-anchor
           Removes the caret anchor `^` from the resulting regular expression.
 
-          By default, the caret anchor is added to every generated regular expression which guarantees that the expression matches the
-          test cases given as input only at the start of a string.
-
-          This flag removes the anchor, thereby allowing to match the test cases also when they do not occur at the start of a string.
+          By default, the caret anchor is added to every generated regular expression which guarantees that the
+          expression matches the test cases given as input only at the start of a string.
+          This flag removes the anchor, thereby allowing to match the test cases also when they do
+          not occur at the start of a string.
 
       --no-end-anchor
           Removes the dollar sign anchor `$` from the resulting regular expression.
@@ -107,16 +116,17 @@ Anchor Options:
           By default, the dollar sign anchor is added to every generated regular expression which guarantees that the expression
           matches the test cases given as input only at the end of a string.
 
-          This flag removes the anchor, thereby allowing to match the test cases also when they do not occur at the end of a string.
+          This flag removes the anchor, thereby allowing to match the test cases also when they do not
+          occur at the end of a string.
 
       --no-anchors
           Removes the caret and dollar sign anchors from the resulting regular expression.
 
-          By default, anchors are added to every generated regular expression which guarantees that the expression exactly matches
-          only the test cases given as input and nothing else.
+          By default, anchors are added to every generated regular expression which guarantees that the expression
+          exactly matches only the test cases given as input and nothing else.
 
-          This flag removes the anchors, thereby allowing to match the test cases also when they occur within a larger string that
-          contains other content as well.
+          This flag removes the anchors, thereby allowing to match the test cases also when they occur within a larger
+          string that contains other content as well.
 
 Display Options:
   -x, --verbose

@@ -4,7 +4,8 @@ fig is a FIGlet wrapper, with some functionality added.
 
 FIGlet stands for "Frank, Ian and Glenn's LETters".
 
-FIGlet prints its input using large characters a.k.a FIGcharacters. Made up of ordinary screen characters a.k.a sub-characters.
+FIGlet prints its input using large characters a.k.a FIGcharacters.
+Made up of ordinary screen characters a.k.a sub-characters.
 
 Source:
 
@@ -12,7 +13,8 @@ Source:
 - [cmatsuoka/figlet](https://github.com/cmatsuoka/figlet)
 - [The TOIlet project](http://caca.zoy.org/wiki/toilet)
 
-Everything you ever whanted to know about FIGlets: [figfont.txt](https://github.com/cmatsuoka/figlet/blob/master/figfont.txt)
+Everything you ever whanted to know about FIGlets:
+[figfont.txt](https://github.com/cmatsuoka/figlet/blob/master/figfont.txt)
 
 ## Demo
 
@@ -72,21 +74,25 @@ Usage: figlet [ -cklnoprstvxDELNRSWX ] [ -d fontdirectory ]
 
 ## Software
 
-The current version of FIGlet is 2.2.5 (May 2012) When using figlet raw, you can write and end/exit with `EOF` or `CTRL + D`
+The current version of FIGlet is 2.2.5 (May 2012) When using figlet raw,
+you can write and end/exit with `EOF` or `CTRL + D`
 
 ### Scripts
 
 #### figlist
 
-Script that lists available fonts and control files. Usage: `figlist [ -d directory ]`
+Script that lists available fonts and control files.
+Usage: `figlist [ -d directory ]`
 
 #### showfigfonts
 
-Script that gives a sample of each available font. Usage: `showfigfonts [ -d directory ] [ word ]`
+Script that gives a sample of each available font.
+Usage: `showfigfonts [ -d directory ] [ word ]`
 
 #### chkfont
 
-Checks figlet 2.0/2.1 font files for format errors. Usage: chkfont fontfile
+Checks figlet 2.0/2.1 font files for format errors.
+Usage: chkfont fontfile
 
 It gives a lot of errors, but the FIGlet works.
 

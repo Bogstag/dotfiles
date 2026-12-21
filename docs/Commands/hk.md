@@ -20,7 +20,7 @@ Commands:
   read        Serve hk's Pkl modules to pkl as an external module reader
   run         Run a hook [aliases: r]
   sponsors    Show the companies sponsoring hk and the jdx.dev open source tools
-  test        Run step-defined tests
+  `test`        Run step-defined tests
   uninstall   Remove hk hooks
   util        Utility commands for file operations
   validate    Validate the config file
@@ -33,11 +33,13 @@ Flags:
                            [possible values: human, json, jsonl]
                            (default: human)
   -j, --jobs <JOBS>        Number of jobs to run in parallel
-  -p, --profile <PROFILE>  Profiles to enable or disable. Prefix a profile with ! to disable it, e.g. --profile slow --profile !fast
+  -p, --profile <PROFILE>  Profiles to enable or disable. Prefix a profile with ! to disable it,
+                            e.g. --profile slow --profile !fast
   -s, --slow               Shorthand for --profile=slow
   -v, --verbose            Enable verbose (debug) output. Pass twice for trace output
   -n, --no-progress        Disable progress output
-  -q, --quiet              Suppress non-essential output (info messages, progress indicators). Failed-step diagnostics are still shown
+  -q, --quiet              Suppress non-essential output (info messages, progress indicators).
+                            Failed-step diagnostics are still shown
       --silent             Suppress all output except errors, including warnings
       --trace              Enable tracing spans and performance diagnostics
       --json               Output in JSON format

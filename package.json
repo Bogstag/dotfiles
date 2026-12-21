@@ -19,7 +19,8 @@
   "type": "module",
   "scripts": {
     "build": "vpr docs:build",
-    "ci": "vpr check && vpr md:check && vpr build",
+    "ci": "vpr vp:check && vpr md:check && vpr build",
+    "ci:fix": "vpr vp:fix && vpr md:fix && vpr build",
     "dev": "vpr docs:dev",
     "docs:build": "vitepress build",
     "docs:dev": "vitepress --open",

@@ -40,8 +40,15 @@
   exportfs = "exportfs"  # Command
   mke2fs   = "mke2fs"    # Command
   oscap    = "oscap"     # Command OpenSCAP
+  brite    = "brite"     # FIGlet font
+  characte = "characte"  # FIGlet font
+  fireing_ = "fireing_"  # FIGlet font
+  sketchs  = "sketchs"   # FIGlet font
 
 [default.extend-words]
   # More examples of words: typos --words
   # Map word typos to their corrections.
   # <typo> = "<correction>"
+  scap       = "scap"        # Command OpenSCAP
+  caligraphy = "caligraphy"  # FIGlet font
+  ue         = "ue"          # FIGlet font
