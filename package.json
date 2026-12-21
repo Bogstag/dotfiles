@@ -45,18 +45,18 @@
   },
   "devDependencies": {
     "@nolebase/vitepress-plugin-sidebar": "2.21.1",
-    "@shikijs/vitepress-twoslash": "4.7.0",
+    "@shikijs/vitepress-twoslash": "4.6.1",
     "@tsconfig/node-lts": "26.0.1",
     "@tsconfig/node-ts": "23.6.5",
     "@tsconfig/recommended": "1.0.14",
     "@types/node": "26.6.12",
-    "@vitejs/devtools": "0.9.1",
-    "@vitejs/devtools-kit": "0.9.1",
-    "@vitejs/devtools-oxc": "0.9.1",
-    "@vitejs/devtools-rolldown": "0.9.1",
-    "@vitejs/devtools-vite": "0.9.1",
-    "@vitejs/devtools-vite-task": "0.9.1",
-    "@vitejs/devtools-vitest": "0.9.1",
+    "@vitejs/devtools": "0.9.2",
+    "@vitejs/devtools-kit": "0.9.2",
+    "@vitejs/devtools-oxc": "0.9.2",
+    "@vitejs/devtools-rolldown": "0.9.2",
+    "@vitejs/devtools-vite": "0.9.2",
+    "@vitejs/devtools-vite-task": "0.9.2",
+    "@vitejs/devtools-vitest": "0.9.2",
     "@vue/devtools-agent": "9.0.0-rc.1",
     "eslint-plugin-tsdoc": "0.5.4",
     "markdownlint-cli2": "0.25.0",
@@ -72,8 +72,8 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "vite": "$vite",
-    "vitest": "$vitest"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "runtime": {
