@@ -1,1 +1,0 @@
-import{U as e,W as t,nt as n,t as r}from"./chunks/framework.CDMmx2ED.js";var i=JSON.parse(`{"title":".docs","description":"","frontmatter":{},"headers":[],"relativePath":"docs/index.md","filePath":"docs/index.md"}`),a={name:`docs/index.md`};function o(r,i,a,o,s,c){return n(),e(`div`,null,[...i[0]||=[t("",3)]])}var s=r(a,[[`render`,o]]);export{i as __pageData,s as default};
