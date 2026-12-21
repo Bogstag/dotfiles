@@ -1,0 +1,41 @@
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          cache: npm
+          node-version-file: package.json
+
+      - run: npm ci
+      - run: npm run ci
+
+      - if: github.ref == 'refs/heads/main'
+        name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: docs-dist
+          overwrite: true
+          path: .vitepress/dist/
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy-docs.yaml
+
+name: CI docs
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read

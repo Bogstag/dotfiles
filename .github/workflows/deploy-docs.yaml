@@ -1,0 +1,38 @@
+jobs:
+  deploy:
+    concurrency:
+      group: docs-gh-pages
+      queue: max
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - id: main
+        name: Check the current tip of main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: refs/heads/main
+
+      - if: steps.main.outputs.commit == github.sha
+        name: Download built site from this run
+        uses: actions/download-artifact@v5
+        with:
+          name: docs-dist
+          path: ${{ runner.temp }}/docs-dist
+
+      - if: steps.main.outputs.commit == github.sha
+        name: Update gh-pages with the built site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          full_commit_message: "docs: build from ${{ github.sha }}"
+          github_token: ${{ github.token }}
+          publish_branch: gh-pages
+          publish_dir: ${{ runner.temp }}/docs-dist
+
+name: Update gh-pages branch
+
+on:
+  workflow_call:
+  workflow_dispatch:
