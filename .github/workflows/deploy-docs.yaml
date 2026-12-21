@@ -17,7 +17,7 @@ jobs:
 
       - if: steps.main.outputs.commit == github.sha
         name: Download built site from this run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        uses: actions/download-artifact@v5 # v5
         with:
           name: docs-dist
           path: ${{ runner.temp }}/docs-dist
