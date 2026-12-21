@@ -9,39 +9,45 @@ export default defineConfig({
   appearance: "dark",
   base: "/",
   cleanUrls: true,
-  description: "Small, practical notes about this repository.",
+  description: "A man's journey and slow descent into madness",
+
   head,
+
   ignoreDeadLinks: true,
   lang: "en-US",
   markdown: { headers: true },
+
   srcExclude: [
     "**/AGENTS.md",
     "**/node_modules/**",
     "**/dist/**",
     "home/dot_config/yazi/flavors/orlok.yazi/readonly_README.md",
   ],
+
   themeConfig: {
     footer: {
+      copyright:
+        '<a class="footer-cc-link" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA  4.0</a> © 2026-PRESENT The creator of my dotfiles',
       message:
-        "Released under the <a href='https://github.com/Bogstag/dotfiles/blob/main/LICENSE'>GPLv3</a> License.",
+        'Written with <span style="color: #e25555;">&#9829;</span> and madness.',
     },
-    logo: {
-      dark: "/sipping-coffee-by-laptop.svg",
-      light: "/sipping-coffee-by-laptop-light.svg",
-    },
+
+    logo: { src: "/dotfiles.svg" },
+
     nav: [
-      { link: "/home", text: "~" },
+      { link: "/home", text: "Home" },
       { link: "/docs", text: "Docs" },
     ],
-    outline: "deep",
-    sidebar: calculateSidebar(
-      [
-        { folderName: "/", separate: false },
-        { folderName: "home", separate: false },
-        { folderName: "docs", separate: false },
-      ],
-      "/",
-    ),
+
+    outline: { label: "Page Outliers", level: "deep" },
+
+    search: { provider: "local" },
+
+    sidebar: calculateSidebar([
+      { folderName: "home", separate: true },
+      { folderName: "docs", separate: true },
+    ]),
+
     socialLinks: [
       {
         icon: {
@@ -51,7 +57,8 @@ export default defineConfig({
       },
     ],
   },
-  title: "Dotfiles",
+  title: "My dotfiles",
+
   vite: {
     assetsInclude: ["**/*.ico", "**/*.svg"],
     configFile: "./vite.config.mts",
