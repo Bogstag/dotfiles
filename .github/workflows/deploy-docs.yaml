@@ -10,7 +10,7 @@ jobs:
     steps:
       - id: main
         name: Check the current tip of main
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           ref: refs/heads/main
@@ -24,7 +24,7 @@ jobs:
 
       - if: steps.main.outputs.commit == github.sha
         name: Update gh-pages with the built site
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           full_commit_message: "docs: build from ${{ github.sha }}"
           github_token: ${{ github.token }}
