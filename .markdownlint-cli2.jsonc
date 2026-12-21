@@ -6,6 +6,7 @@
     "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-config-schema.json",
 
     "MD010": { "spaces_per_tab": 2 },
+    "MD013": { "line_length": 120, "severity": "warning" },
     "MD033": {
       "allowed_elements": [
         "details",
@@ -21,16 +22,6 @@
     "MD043": false,
     "MD046": { "style": "fenced" },
     "MD060": { "aligned_delimiter": true, "style": "aligned" },
-
-    // region MD013
-    // Line length : https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md
-    // A ceiling for semantic line breaks, not a place to cut: a long line warns and fails nothing.
-    "MD013": {
-      "line_length": 120,
-      "tables": false,
-      "severity": "warning"
-    },
-    // endregion
 
     // region table-format
     // markdownlint-rule-table-format: https://github.com/swirle13/markdownlint-rule-table-format
@@ -63,7 +54,8 @@
     //   - short_sentence: the longest sentence that may share a line, in columns (number, no default). Only semantic-breaks-only reads it.
     "SEMBR003": {
       "style": "one-sentence-per-line",
-      "short_sentence": 40
+      "abbreviations": [],
+      "short_sentence": 58 // Only semantic-breaks-only reads it.
     },
 
     // SEMBR004 - A code span is split across lines
@@ -78,7 +70,7 @@
     // Fixable: no. Moving a break is a reflow; use sembr-format
     // Parameters:
     //   - function_words: words a clause never ends on, added to the built-in English and French list (string[], default [])
-    "SEMBR005": true
+    "SEMBR005": false
     // endregion SemBr
   },
 
@@ -89,13 +81,15 @@
     "markdownlint-rule-sembr"
   ],
 
+  "gitignore": true,
+  "globs": ["**/*.md"],
+
   // Define glob expressions to ignore
   "ignores": [
     ".agents/",
     ".codegraph/",
     ".codex/",
     ".devtools-oxc/",
-    ".vite-hooks/",
     "**/.git",
     "**/*.code-search",
     "**/bower_components",
@@ -105,6 +99,12 @@
     "node_modules/",
     "output/"
   ],
+
+  "modulePaths": [
+    "/home/bogge/.local/share/chezmoi/node_modules/node_modules"
+  ],
+  "noBanner": true,
+  "noInlineConfig": false,
 
   // Use a specific formatter (only valid at root)
   "outputFormatters": [

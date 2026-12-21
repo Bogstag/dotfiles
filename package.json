@@ -18,34 +18,29 @@
   },
   "type": "module",
   "scripts": {
-    "build": "vp run docs:build",
-    "check": "vp check",
-    "ci": "vp run check && vp run md:check && vp run build",
-    "dev": "vp run docs:dev",
+    "build": "vpr docs:build",
+    "ci": "vpr check && vpr md:check && vpr build",
+    "dev": "vpr docs:dev",
     "docs:build": "vitepress build",
     "docs:dev": "vitepress --open",
     "docs:preview": "vitepress preview",
     "docs:serve": "vitepress serve",
-    "docs:update:plugins": "bash scripts/update-plugins-docs.sh",
-    "docs:update:yazi": "bash scripts/update-yazi-docs.sh",
-    "files:extensions": "git ls-files | sed -rn 's|.*/[^/]+\\.([^/.]+)$|\\1|p' | sort -u",
-    "fix": "vp check --fix",
-    "fmt": "vp fmt",
-    "lint": "vp lint",
+    "files:extensions": "  git ls-files | sed -rn 's|.*/[^/]+\\.([^/.]+)$|\\1|p' | sort -u",
     "md:check": "markdownlint-cli2 \"**/*.md\"",
     "md:fix": "markdownlint-cli2 --fix \"**/*.md\"",
-    "preview": "vp run docs:preview",
-    "sembr:check": "sembr-report \"**/*.md\"",
-    "sembr:fix": "sembr-format \"**/*.md\"",
+    "md:sembr:check": "sembr-report \"**/*.md\"",
+    "md:sembr:fix": "sembr-format \"**/*.md\"",
+    "preview": "vpr docs:preview",
     "test": "vp test",
     "test:unit": "vp test",
     "tsgo": "tsc -b tsconfig.json",
     "vp": "vp",
+    "vp:check": "vp check",
     "vp:danger": "vp check --fix-dangerously",
     "vp:fix": "vp check --fix",
+    "vp:fmt": "vp fmt",
     "vp:lint": "vp lint --type-aware --type-check --threads 4",
-    "vp:staged": "vp staged",
-    "vue-devtools": "vue-devtools-agent connect"
+    "vp:staged": "vp staged"
   },
   "devDependencies": {
     "@nolebase/vitepress-plugin-sidebar": "2.21.1",
@@ -78,6 +73,12 @@
   "overrides": {
     "vite": "$vite",
     "vitest": "$vitest"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1"
+    }
   },
   "engines": {
     "node": "26"

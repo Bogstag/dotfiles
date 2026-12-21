@@ -1,8 +1,13 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # tombi: format.rules.table-keys-order = "ascending"
 
+[env]
+  NODE_ENV = { default = "development" }
+
 [settings]
-  experimental = true
+  experimental                        = true
+  idiomatic_version_file_enable_tools = ["node", "npm"]
+  npm.package_manager                 = "npm"
 
 [settings.skills]
   auto_sync = false

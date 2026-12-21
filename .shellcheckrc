@@ -1,8 +1,6 @@
 shell=bash
 enable=all
 
-# TODO: Symlink this file from home
-
 external-sources=true
 source-path=SCRIPTDIR
 source-path=/home/bogge
@@ -22,7 +20,7 @@ enable=avoid-nullary-conditions
 disable=SC2312
 enable=check-set-e-suppressed
 disable=SC2154
-enable=deprecate-which
+disable=SC2230
 enable=quote-safe-variables
 enable=require-double-brackets
 disable=SC2250

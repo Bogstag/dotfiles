@@ -13,10 +13,9 @@ if [[ -f "${OMARCHY_PATH}/default/bash/rc" ]]; then
 	source "${OMARCHY_PATH}/default/bash/rc"
 fi
 
-
 # Source this AFTER bash-completion.
 # shellcheck source=/home/bogge/.bashrc
-source <(usage g completion-init bash || true)
+# source <(usage g completion-init bash || true)
 
 # Aliases.
 if [[ -f "${HOME}/.bash_aliases" ]]; then

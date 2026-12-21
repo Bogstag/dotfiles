@@ -1,1 +1,0 @@
-. "${HOME}/.vite-plus/env"

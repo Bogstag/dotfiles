@@ -33,8 +33,13 @@
   # More examples of identifiers: typos --identifiers
   # Map identifier typos to their corrections.
   # <identifier> = "<correction>"
-  StylLua = "StylLua"
-  arbitre = "arbitre"
+  StylLua  = "StylLua"
+  arbitre  = "arbitre"
+  ot       = "ot"        # Older then
+  chage    = "chage"     # Command
+  exportfs = "exportfs"  # Command
+  mke2fs   = "mke2fs"    # Command
+  oscap    = "oscap"     # Command OpenSCAP
 
 [default.extend-words]
   # More examples of words: typos --words
