@@ -59,7 +59,7 @@
     "@vitejs/devtools-vitest": "0.9.1",
     "@vue/devtools-agent": "9.0.0-rc.1",
     "eslint-plugin-tsdoc": "0.5.4",
-    "markdownlint-cli2": "0.24.2",
+    "markdownlint-cli2": "0.25.0",
     "markdownlint-cli2-formatter-template": "0.0.4",
     "markdownlint-rule-sembr": "0.7.0",
     "markdownlint-rule-table-format": "1.0.3",
