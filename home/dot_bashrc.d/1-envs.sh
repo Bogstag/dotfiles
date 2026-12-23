@@ -1,5 +1,7 @@
 # shellcheck shell=bash
 
+[[ -f "$HOME/.vite-plus/env" ]] && source "$HOME/.vite-plus/env"
+
 export BAT_THEME=Dracula
 
 # Skip if HOME is set

@@ -52,3 +52,4 @@
   scap       = "scap"        # Command OpenSCAP
   caligraphy = "caligraphy"  # FIGlet font
   ue         = "ue"          # FIGlet font
+  HASS       = "HASS"

@@ -197,7 +197,7 @@ scan_timeout = 10
   unhealthy_symbol = ""
 
 [nodejs]
-  format = "[ $symbol( $version) ]($style)"
+  format = "[ $symbol $version ]($style)"
   style  = "fg:txt bg:section5"
   symbol = ""
 
