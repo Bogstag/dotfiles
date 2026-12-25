@@ -2,3 +2,6 @@
 # $HOME/.bash_profile
 #
 [[ -f ~/.bashrc ]] && . "${HOME}"/.bashrc
+
+# Vite+ bin (https://viteplus.dev)
+. "/home/bogge/.vite-plus/env"

@@ -2,12 +2,12 @@
 # https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json
 #
 
-model_reasoning_effort = "medium"
-model_verbosity        = "low"
-sandbox_mode           = "workspace-write"
 approval_policy        = "on-request"
 approvals_reviewer     = "user"
-model                  = "gpt-6.2-astra"
+model                  = "gpt-6.3-astra"
+model_reasoning_effort = "low"
+model_verbosity        = "low"
+sandbox_mode           = "workspace-write"
 
 [apps]
   connector_20205bf7d4e99a89d7154bb849718324 = { enabled = false }
@@ -33,11 +33,12 @@ model                  = "gpt-6.2-astra"
   show-context-window-usage          = true
   browser-show-full-url              = true
   pagesFontSize                      = 13
+  accessibilityHighContrast          = "system"
 
 [desktop.appearanceDarkChromeTheme]
   accent        = "#ff79c6"
   accentSource  = "custom"
-  contrast      = 50
+  contrast      = 60
   ink           = "#f9f9f9"
   opaqueWindows = true
   surface       = "#282a36"
@@ -99,9 +100,13 @@ model                  = "gpt-6.2-astra"
   source      = "https://github.com/max-sixty/worktrunk.git"
 
 [mcp_servers]
-  aperture  = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
-  codegraph = { command = "codegraph", args = ["serve", "--mcp"] }
-  mq        = { command = "mq", args = ["mcp"] }
+  aperture     = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
+  circuitplan  = { url = "https://circuitplan.com/mcp" }
+  fnox         = { command = "fnox", args = ["mcp"] }
+  hk           = { command = "hk", args = ["mcp", "--root", "~/"] }
+  mise         = { command = "mise", args = ["mcp", "--cd", "~/"] }
+  mq           = { command = "mq", args = ["mcp"] }
+  vue-devtools = { command = "npx", args = ["-y", "@vue/devtools-agent", "connect"] }
 
 [mcp_servers.cua_repl]
   command = "/usr/lib/chatgpt/ChatGPT"
@@ -129,8 +134,8 @@ model                  = "gpt-6.2-astra"
   NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER  = "Control the in-app browser in conjunction with the Browser Plugin."
   NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME   = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
   BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
-  BROWSER_USE_CODEX_APP_VERSION            = "26.1212.32238"
-  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1212.32238/scripts/browser-service.mjs"}'
+  BROWSER_USE_CODEX_APP_VERSION            = "26.1218.51550"
+  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1218.51550/scripts/browser-service.mjs"}'
   CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
   NODE_REPL_LAZY_TRUSTED_WORKER            = "0"
 
@@ -147,26 +152,19 @@ model                  = "gpt-6.2-astra"
 [plugins]
   "browser@openai-bundled"                  = { enabled = true }
   "code-review@openai-bundled"              = { enabled = true }
+  "codex-app-tools@openai-bundled"          = { enabled = false }
   "documents@openai-primary-runtime"        = { enabled = true }
   "hk@plugins"                              = { enabled = true }
   "homelab@plugins"                         = { enabled = true }
   "pdf@openai-primary-runtime"              = { enabled = false }
+  "plan@openai-bundled"                     = { enabled = false }
   "presentations@openai-primary-runtime"    = { enabled = false }
   "spreadsheets@openai-primary-runtime"     = { enabled = false }
   "template-creator@openai-primary-runtime" = { enabled = false }
   "unified-computer-use@openai-bundled"     = { enabled = false }
-
-[plugins."visualize@openai-bundled"]
-  enabled = true
-
-[plugins."codex-app-tools@openai-bundled"]
-  enabled = true
-
-[plugins."worktrunk@worktrunk"]
-  enabled = true
-
-[plugins."worktrunk-markers@worktrunk"]
-  enabled = true
+  "visualize@openai-bundled"                = { enabled = false }
+  "worktrunk-markers@worktrunk"             = { enabled = false }
+  "worktrunk@worktrunk"                     = { enabled = false }
 
 [projects]
   "/home/bogge/.local/share/chezmoi"      = { trust_level = "trusted" }
@@ -177,80 +175,96 @@ model                  = "gpt-6.2-astra"
   trust_level = "trusted"
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/archify/SKILL.md"
+  path    = "archify"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/archify-review/SKILL.md"
+  path    = "archify-pr"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/code-review/SKILL.md"
+  path    = "fnox"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/diagnose-crash/SKILL.md"
+  path    = "hk-configure"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/find-skills/SKILL.md"
+  path    = "hk-debug"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/fnox/SKILL.md"
+  path    = "hunk-revie"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/go-testing/SKILL.md"
+  path    = "mise"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/grill-me/SKILL.md"
+  path    = "omarchy"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/grill-with-docs/SKILL.md"
+  path    = "omarchy-contribute"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/grill-with-docs/SKILL.md"
+  path    = "omarchy-diagnose-crash"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/hunk-review/SKILL.md"
+  path    = "omarchy-make-app"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/omarchy/SKILL.md"
+  path    = "omarchy-make-game"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/skill-creator/SKILL.md"
+  path    = "omarchy-make-plugin"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/skill-improver/SKILL.md"
+  path    = "omarchy-make-theme"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/skill-registry/SKILL.md"
+  path    = "pitchfork"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/tailscale/SKILL.md"
+  path    = "stack-diagram"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/wayfinder/SKILL.md"
-  enabled = false
-
-[[skills.config]]
-  path    = "/home/bogge/.agents/skills/writing-for-agents/SKILL.md"
+  path    = "tailscale"
   enabled = true
 
 [[skills.config]]
-  path    = "/home/bogge/.agents/skills/jouet-init/SKILL.md"
-  enabled = false
+  path    = "usage"
+  enabled = true
+
+[[skills.config]]
+  path    = "visualize"
+  enabled = true
+
+[[skills.config]]
+  path    = "worktrunk"
+  enabled = true
+
+[[skills.config]]
+  path    = "writing-for-agents"
+  enabled = true
+
+[[skills.config]]
+  path    = "wt-switch-create"
+  enabled = true
+
+  # [[skills.config]]
+  #   path    = ""
+  #   enabled = true
 
 [tui]
   fullscreen_transcript        = true

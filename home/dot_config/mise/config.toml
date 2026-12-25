@@ -51,7 +51,7 @@
   exec = true
 
 [settings.shims]
-  exclude = ["node", "npm", "npx", "pnpm", "pnpmx", "pn", "pnx", "vpx", "vpr"]
+  exclude = ["bun", "bunx", "node", "npm", "npx", "pn", "pnpm", "pnpx", "pnx", "vpr", "vpx", "yarn", "yarnpkg"]
 
 [settings.skills]
   auto_sync   = true
@@ -104,12 +104,16 @@
   usage                = "packslip:github.com/jdx/usage"                     # Omarchy Core
   worktrunk            = "packslip:max-sixty/worktrunk"
 
+# tombi: format.rules.table-keys-order = "ascending"
 [tools]
   7zip                                    = "latest"
   age                                     = "latest"
+  agy                                     = "latest"
+  "aqua:Kampfkarren/selene/light"         = "latest"
   "aqua:charmbracelet/freeze"             = "latest"
   "aqua:lasantosr/intelli-shell"          = "latest"
-  "aqua:tombi-toml/tombi"                 = "latest"
+  arbitre                                 = "latest"
+  betterleaks                             = "latest"
   bitwarden-secrets-manager               = { version = "latest", bin = "bws" }
   cargo-binstall                          = "latest"
   "cargo:mq-tui"                          = "latest"
@@ -119,6 +123,7 @@
   dasel                                   = "latest"
   edit                                    = "latest"
   editorconfig-checker                    = "latest"
+  fnox                                    = "latest"
   gh                                      = "latest"
   "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
   "github:alltuner/mise-completions-sync" = "latest"
@@ -151,6 +156,7 @@
   "npm:pageres-cli"                       = "latest"
   oxfmt                                   = "latest"
   oxlint                                  = "latest"
+"packslip:jdx/usage" = "latest"
   pitchfork                               = "latest"
   pkl                                     = "latest"
   python                                  = "latest"
@@ -158,17 +164,12 @@
   ripgrep                                 = { version = "latest", bin = "rg" }
   rust                                    = "latest"
   shellcheck                              = "latest"
-  uv                                      = "latest"
-  worktrunk                               = "latest"
-  yazi                                    = "latest"
-  "aqua:Kampfkarren/selene/light"         = "latest"
-  arbitre                                 = "latest"
-  betterleaks                             = "latest"
-  fnox                                    = "latest"
   shellharden                             = "latest"
   shfmt                                   = "latest"
   stylua                                  = "latest"
   tombi                                   = "latest"
   typos                                   = "latest"
+  uv                                      = "latest"
   vite-plus                               = "latest"
-agy = "latest"
+  worktrunk                               = "latest"
+  yazi                                    = "latest"
