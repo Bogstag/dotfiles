@@ -121,7 +121,7 @@ local Pkl = new Group {
       // mise_tools = List("pkl")
       // types = List("pkl")
       fix = new CommandSpec {
-        command = "pkl eval {{files}} >/dev/null"
+        command = "pkl eval --external-module-reader 'hk=hk read' {{files}}"
         effect = "write"
       }
     }
