@@ -39,6 +39,7 @@
   chage    = "chage"     # Command
   exportfs = "exportfs"  # Command
   mke2fs   = "mke2fs"    # Command
+  pn       = "pn"        # Command
   oscap    = "oscap"     # Command OpenSCAP
   brite    = "brite"     # FIGlet font
   characte = "characte"  # FIGlet font

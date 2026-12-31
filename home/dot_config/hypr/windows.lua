@@ -5,7 +5,57 @@
 -- #region MARK: >>>
 --
 -- omafile window
-o.window({ class = "^org.quickshell$", title = "^Omafile$" }, { float = true, size = { 1100, 720 }, center = false })
---
+o.window({ class = "^org.quickshell$", title = "^Omafile$" }, { float = true, size = { 1100, 720 }, center = true })
+-- hl.window_rule({
+-- 	name = "move-resize-chrome-on-ws1",
+-- 	match = {
+-- 		class = "^google-chrome$",
+-- 		float = true,
+-- 		workspace = "1",
+-- 		fullscreen = false
+-- 	},
+-- 	-- Static
+-- 	size = { 1300, 900 },
+-- 	move = { 650, 450 },
+-- 	group = "set",
+-- 	-- Dynamic
+-- 	max_size = { 1300, 900 },
+-- 	persistent_size = true,
+-- })
+-- { size = { 1300, 900 } })
 -- #endregion MARK: <<<
---
+-- physical size (mm): 340x190 164
+-- reserved: 0 26 0 0
+-- Chrome
+-- Window 558a7629e0 -> paudelsamir/switcher: niri inspired alt tab, shift tab and better overview for omarchy. - Google Chrome:
+-- 	mapped: 1
+-- 	hidden: 0
+-- 	visible: 1
+-- 	acceptsInput: 1
+-- 	at: 6,144
+-- 	size: 1380,934
+-- 	workspace: 1 (1)
+-- floating: 1
+-- monitor: 0
+-- class: google-chrome
+-- title: paudelsamir/switcher: niri inspired alt tab, shift tab and better overview for omarchy. - Google Chrome
+-- initialClass: google-chrome
+-- initialTitle: Untitled - Google Chrome
+-- pid: 132558
+-- xwayland: 0
+-- pinned: 0
+-- 	pinFullscreened: 0
+-- 	fullscreen: 0
+-- 	fullscreenClient: 0
+-- 	fullscreenHandler: default
+-- 	allowedOverFullscreen: 1
+-- 	grouped: 0
+-- 	tags: chromium-based-browser*, omarchy-floating-workspace, omarchy-mode-floated, omarchy-mode-opened*, omarchy-titlebar*
+-- 	swallowing: 0
+-- 	focusHistoryID: 1
+-- 	inhibitingIdle: 0
+-- 	xdgTag:
+-- 	xdgDescription:
+-- 	contentType: none
+-- 	tearingHint: 0
+-- 	stableID: 18000015

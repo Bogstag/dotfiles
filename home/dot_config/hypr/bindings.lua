@@ -47,10 +47,13 @@ o.rebind("SUPER + SHIFT + F", "File manager Omafile", "omarchy-shell shell toggl
 hl.unbind("ALT + Alt_R")
 hl.unbind("ISO_Level3_Shift")
 --
--- TODO: remove this config: Repurpose Print Screen for dictation
--- hl.unbind("PRINT")
+-- I binded to pause in app, but keeping this for future needs.
+-- hl.unbind("Pause")
+-- Toggle
+-- hl.bind("Pause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- Push2Talk
 -- o.bind_hold(
--- 	"PRINT",
+-- 	"Pause",
 -- 	"Start dictation (push-to-talk)",
 -- 	"omarchy-dictation start",
 -- 	"Stop dictation (push-to-talk)",

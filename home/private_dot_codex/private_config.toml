@@ -4,8 +4,8 @@
 
 approval_policy        = "on-request"
 approvals_reviewer     = "user"
-model                  = "gpt-6.3-astra"
-model_reasoning_effort = "low"
+model                  = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 model_verbosity        = "low"
 sandbox_mode           = "workspace-write"
 
@@ -18,7 +18,7 @@ sandbox_mode           = "workspace-write"
   appearanceDarkCodeThemeId          = "dracula"
   appearanceTheme                    = "dark"
   codeFontSize                       = 12
-  conversationDetailMode             = "STEPS_PROSE"
+  conversationDetailMode             = "STEPS_COMMANDS"
   external-agent-import-sync-enabled = false
   followUpQueueMode                  = "steer"
   sansFontSize                       = 14
@@ -99,6 +99,10 @@ sandbox_mode           = "workspace-write"
   source_type = "git"
   source      = "https://github.com/max-sixty/worktrunk.git"
 
+[marketplaces.obsidian-skills]
+  source_type = "git"
+  source      = "https://github.com/obsidianmd/obsidian-skills.git"
+
 [mcp_servers]
   aperture     = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
   circuitplan  = { url = "https://circuitplan.com/mcp" }
@@ -134,8 +138,8 @@ sandbox_mode           = "workspace-write"
   NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER  = "Control the in-app browser in conjunction with the Browser Plugin."
   NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME   = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
   BROWSER_USE_CODEX_APP_BUILD_FLAVOR       = "prod"
-  BROWSER_USE_CODEX_APP_VERSION            = "26.1218.51550"
-  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1218.51550/scripts/browser-service.mjs"}'
+  BROWSER_USE_CODEX_APP_VERSION            = "26.1218.102019"
+  NODE_REPL_TRUSTED_SERVICES               = '{"browser":"/home/bogge/.codex/plugins/cache/openai-bundled/browser/26.1218.102019/scripts/browser-service.mjs"}'
   CODEX_CLI_PATH                           = "/usr/lib/chatgpt/resources/codex"
   NODE_REPL_LAZY_TRUSTED_WORKER            = "0"
 
@@ -152,7 +156,6 @@ sandbox_mode           = "workspace-write"
 [plugins]
   "browser@openai-bundled"                  = { enabled = true }
   "code-review@openai-bundled"              = { enabled = true }
-  "codex-app-tools@openai-bundled"          = { enabled = false }
   "documents@openai-primary-runtime"        = { enabled = true }
   "hk@plugins"                              = { enabled = true }
   "homelab@plugins"                         = { enabled = true }
@@ -166,12 +169,18 @@ sandbox_mode           = "workspace-write"
   "worktrunk-markers@worktrunk"             = { enabled = false }
   "worktrunk@worktrunk"                     = { enabled = false }
 
+[plugins."codex-app-tools@openai-bundled"]
+  enabled = false
+
 [projects]
   "/home/bogge/.local/share/chezmoi"      = { trust_level = "trusted" }
   "/home/bogge/Projects/ObsidianRnDVault" = { trust_level = "trusted" }
   "/home/bogge/Projects/Orlok"            = { trust_level = "trusted" }
 
 [projects."/home/bogge/Projects/FikaTime"]
+  trust_level = "trusted"
+
+[projects."/home/bogge/Gulcombe"]
   trust_level = "trusted"
 
 [[skills.config]]

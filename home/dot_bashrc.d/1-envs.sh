@@ -6,6 +6,7 @@ export BAT_THEME=Dracula
 
 # Skip if HOME is set
 # if [[ -n "${HOME:-}" ]]; then
+# HOME = ${HOME:-/home/${USER}}
 # XDG_CACHE_HOME=$HOME/.cache
 # XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-${HOME:-/home/${USER}}/.config}
 # XDG_DATA_HOME=$HOME/.local/share
@@ -33,8 +34,6 @@ export BAT_THEME=Dracula
 # ${XDG_PICTURES_DIR:-${HOME:-/home/${USER}}/Pictures}
 # ${XDG_VIDEOS_DIR:-${HOME:-/home/${USER}}/Videos}
 # ${XDG_PROJECTS_DIR:-${HOME:-/home/${USER}}/Projects}
-
-# HOME = ${HOME:-/home/${USER}}
 
 # Telemetry opt out
 export ANONYMIZED_TELEMETRY=false                  # https://cookbook.chromadb.dev/core/configuration/

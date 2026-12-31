@@ -156,6 +156,7 @@ export default defineConfig({
       "vite-plus/prefer-vite-plus-imports": "error",
     },
   },
+  optimizeDeps: { exclude: ["vitepress"] },
   // pack for tsdown
   pack: {},
   // Standard Vite configuration for dev/build/preview.

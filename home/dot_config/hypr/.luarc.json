@@ -1,8 +1,10 @@
 {
   "workspace": {
-    "runtime.version": "Lua 5.5",
+    "runtime.version": "Lua 5.6",
     "library": ["/usr/share/hypr/stubs"],
     "checkThirdParty": false
   },
-  "diagnostics": { "globals": ["hl", "o"] }
+  "diagnostics": {
+    "globals": ["hl", "o", "omarchy_monitor_panel_settings"]
+  }
 }

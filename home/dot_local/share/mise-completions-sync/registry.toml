@@ -63,6 +63,7 @@ schema_version = 1
     bash            = "wt config shell init bash",
     powershell      = "wt config shell init powershell"
   }
+  socket                    = { completion_name = "socket", bash = "socket install completion" }
   #
   # Tools Without Completion Support
   #

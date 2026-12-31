@@ -79,16 +79,18 @@
     path    = "skills/productivity/writing-for-agents",
     version = "1.3.2"
   }
+  obsidian-skills    = {
+    source = "github:obsidianmd/obsidian-skills",
+    path   = "plugins/obsidian/skills/*",
+    ref    = "main"
+  }
 
 # tombi: format.rules.table-keys-order = "ascending"
 [tool_alias]
   dagu                 = "packslip:dagucloud/dagu"
   editorconfig-checker = "github:editorconfig-checker/editorconfig-checker"
-  fnox                 = "packslip:github.com/jdx/fnox"
-  hk                   = "packslip:github.com/jdx/hk"
-  jactionlint          = "packslip:github.com/jdx/jactionlint"
+  jactionlint          = "packslip:jdx/jactionlint"
   java                 = "core:java"
-  jouet                = "packslip:github.com/jdx/jouet"
   mq                   = "github:harehare/mq"
   mq-check             = "github:harehare/mq"
   mq-crawl             = "github:harehare/mq"
@@ -98,17 +100,14 @@
   mq-lsp               = "github:harehare/mq"
   mq-test              = "github:harehare/mq"
   node                 = "core:node"
-  pitchfork            = "packslip:github.com/jdx/pitchfork"
   python               = "core:python"
-  rust                 = "core:rust"
-  usage                = "packslip:github.com/jdx/usage"                     # Omarchy Core
+  rust                 = "core:rust"                                         # Omarchy Core
   worktrunk            = "packslip:max-sixty/worktrunk"
 
 # tombi: format.rules.table-keys-order = "ascending"
 [tools]
   7zip                                    = "latest"
   age                                     = "latest"
-  agy                                     = "latest"
   "aqua:Kampfkarren/selene/light"         = "latest"
   "aqua:charmbracelet/freeze"             = "latest"
   "aqua:lasantosr/intelli-shell"          = "latest"
@@ -123,7 +122,6 @@
   dasel                                   = "latest"
   edit                                    = "latest"
   editorconfig-checker                    = "latest"
-  fnox                                    = "latest"
   gh                                      = "latest"
   "github:Boeing/config-file-validator"   = { version = "latest", bin = "cfv" }
   "github:alltuner/mise-completions-sync" = "latest"
@@ -134,7 +132,6 @@
   "github:ivankovic/omnidiff"             = "latest"
   go                                      = "latest"
   grex                                    = "latest"
-  hk                                      = "latest"
   hunk                                    = "latest"
   java                                    = "latest"
   jnv                                     = "latest"
@@ -154,10 +151,14 @@
   "npm:chrome-devtools-mcp"               = "latest"
   "npm:emoj"                              = "latest"
   "npm:pageres-cli"                       = "latest"
+  "npm:socket"                            = "latest"
   oxfmt                                   = "latest"
   oxlint                                  = "latest"
-"packslip:jdx/usage" = "latest"
-  pitchfork                               = "latest"
+  "packslip:jdx/fnox"                     = "latest"
+  "packslip:jdx/hk"                       = "latest"
+  "packslip:jdx/mise"                     = "latest"
+  "packslip:jdx/pitchfork"                = "latest"
+  "packslip:jdx/usage"                    = "latest"
   pkl                                     = "latest"
   python                                  = "latest"
   resvg                                   = "latest"

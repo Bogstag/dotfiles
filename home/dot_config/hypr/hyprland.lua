@@ -29,7 +29,19 @@ require("hypr.qconsole")
 --
 -- WIP: Make it more like niri
 -- Target: file:///home/bogge/.config/hypr/niri.lua
--- require("hypr.niri")
+require("hypr.niri")
 --
 -- #endregion MARK: >>>
 --
+-- #region MARK: Omarchy Workspace Layout plugin
+-- Added by the Omarchy Workspace Layout plugin: registers its Lua tiling layouts.
+do
+	local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config")
+		.. "/hypr/omarchy-workspace-layout.lua"
+	local file = io.open(path, "r")
+	if file then
+		file:close()
+		dofile(path)
+	end
+end
+-- #endregion Omarchy Workspace Layout plugin
