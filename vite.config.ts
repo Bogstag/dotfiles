@@ -1,6 +1,10 @@
 import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
 
+declare module "vite-plus/test";
+/// <reference types="vite-plus/test" />
+/// <reference types="vite-plus/test/globals" />
+
 export default defineConfig({
   base: "/dotfiles/",
   build: {},
@@ -166,5 +170,5 @@ export default defineConfig({
   // "vp staged" configuration.
   staged: { "*": "vp check --fix" },
   // Vitest configuration.
-  test: { include: ["src/**/*.test.ts"] },
+  test: { globals: true },
 });

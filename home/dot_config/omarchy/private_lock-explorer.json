@@ -4,17 +4,13 @@
   "boot": "video:orlok-deer_long.mp4",
   "clipWallpaper": true,
   "design": "my-orlok-deer-long",
-  "favorites": [
-    "my-mylayout"
-  ],
+  "favorites": ["my-mylayout"],
   "followTheme": true,
   "keepDisplaysOnWithHdmi": true,
   "mediaControls": true,
   "openAs": "full",
   "powerActions": true,
-  "themeDesigns": {
-    "orlok-v2": "my-orlok-deer-long"
-  },
+  "themeDesigns": { "orlok-v2": "my-orlok-deer-long" },
   "tourSeen": true,
   "unlock": "rise",
   "wakeGraceMs": 2000

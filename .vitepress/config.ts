@@ -3,7 +3,7 @@ import type { UserConfig } from "vitepress";
 import { calculateSidebar } from "@nolebase/vitepress-plugin-sidebar";
 import { defineConfig } from "vitepress";
 
-import head from "./head.mts";
+import head from "./head";
 
 export default defineConfig({
   appearance: "dark",
@@ -61,6 +61,6 @@ export default defineConfig({
 
   vite: {
     assetsInclude: ["**/*.ico", "**/*.svg"],
-    configFile: "./vite.config.mts",
+    configFile: "./vite.config.ts",
   },
 }) satisfies UserConfig;

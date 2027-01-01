@@ -59,8 +59,7 @@
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
 
-    // From nole
-    "types": ["vite/client"],
+    "types": ["node", "vite/client", "vite-plus/test/globals"],
     "allowJs": true
   },
 
@@ -70,23 +69,7 @@
     "@tsconfig/node-ts/tsconfig.json"
   ],
 
-  "include": [
-    ".vitepress/**/*.md",
-    ".vitepress/**/*.mts",
-    ".vitepress/**/*.ts",
-    ".vitepress/**/*.tsx",
-    ".vitepress/**/*.vue",
-    "*.md",
-    "**/*.d.ts",
-    "**/*.md",
-    "**/*.mts",
-    "**/*.ts",
-    "**/*.tsx",
-    "**/*.vue",
-    "tests/**/*.ts",
-    "vite-env.d.mts",
-    "vite.config.mts"
-  ],
+  "include": [".vitepress/**/*", "*.config.ts", "**/*.md"],
 
-  "exclude": ["node_modules", ".vitepress/cache", ".vitepress/dist"]
+  "exclude": [".vitepress/cache/", ".vitepress/dist/"]
 }
