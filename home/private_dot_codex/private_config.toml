@@ -104,13 +104,19 @@ sandbox_mode           = "workspace-write"
   source      = "https://github.com/obsidianmd/obsidian-skills.git"
 
 [mcp_servers]
-  aperture     = { url = "https://ai.goldeye-monster.ts.net/v1/mcp" }
-  circuitplan  = { url = "https://circuitplan.com/mcp" }
   fnox         = { command = "fnox", args = ["mcp"] }
   hk           = { command = "hk", args = ["mcp", "--root", "~/"] }
   mise         = { command = "mise", args = ["mcp", "--cd", "~/"] }
   mq           = { command = "mq", args = ["mcp"] }
   vue-devtools = { command = "npx", args = ["-y", "@vue/devtools-agent", "connect"] }
+
+[mcp_servers.circuitplan]
+  url     = "https://circuitplan.com/mcp"
+  enabled = false
+
+[mcp_servers.aperture]
+  url     = "https://ai.goldeye-monster.ts.net/v1/mcp"
+  enabled = false
 
 [mcp_servers.cua_repl]
   command = "/usr/lib/chatgpt/ChatGPT"
@@ -126,6 +132,7 @@ sandbox_mode           = "workspace-write"
     "CODEX_APP_RUNTIME_CLI_PATH"
   ]
   startup_timeout_sec = 120
+  enabled             = false
 
 [mcp_servers.node_repl.env]
   NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
@@ -292,3 +299,12 @@ sandbox_mode           = "workspace-write"
     "five-hour-limit",
     "weekly-limit",
   ]
+
+[browser_use.origins."http://localhost:4000"]
+  access = "allow"
+
+[browser_use.origins."http://127.0.0.1:4000"]
+  access = "allow"
+
+[browser_use.origins."http://localhost:5173"]
+  access = "allow"
