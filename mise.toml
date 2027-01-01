@@ -44,7 +44,7 @@
   }
   hk                              = "latest"
   ls-lint                         = "latest"
-  node                            = "26"
+  node                            = "v26.15.1"
   npm                             = "12"
   "npm:typescript"                = "latest"
   pkl                             = "latest"
