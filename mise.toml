@@ -45,7 +45,7 @@
   hk                              = "latest"
   ls-lint                         = "latest"
   node                            = "26"
-  npm                             = "11"
+  npm                             = "12"
   "npm:typescript"                = "latest"
   pkl                             = "latest"
   shellcheck                      = "latest"
